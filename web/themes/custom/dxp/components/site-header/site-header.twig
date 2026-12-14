@@ -97,7 +97,7 @@
         <label class="relative block">
           <span class="sr-only">{{ 'Пошук по каталогу'|t }}</span>
           <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input name="q" type="search" placeholder="{{ 'FLUTEC, OptiFlex, артикул…'|t }}" class="w-56 rounded-card border border-line bg-bg py-2 pl-9 pr-3 text-sm placeholder:text-muted focus:border-primary focus:outline-none">
+          <input name="keys" type="search" placeholder="{{ 'FLUTEC, OptiFlex, артикул…'|t }}" class="w-56 rounded-card border border-line bg-bg py-2 pl-9 pr-3 text-sm placeholder:text-muted focus:border-primary focus:outline-none">
         </label>
       </form>
       {% if phone.tel %}
@@ -122,7 +122,7 @@
   </div>
   <form action="{{ search_url }}" method="get" class="px-5 pt-4" role="search">
     <label class="sr-only" for="drw-q">{{ 'Пошук'|t }}</label>
-    <input id="drw-q" name="q" type="search" placeholder="{{ 'Пошук по каталогу'|t }}" class="w-full rounded-card border border-line bg-bg px-3 py-2.5 text-sm focus:border-primary focus:outline-none">
+    <input id="drw-q" name="keys" type="search" placeholder="{{ 'Пошук по каталогу'|t }}" class="w-full rounded-card border border-line bg-bg px-3 py-2.5 text-sm focus:border-primary focus:outline-none">
   </form>
   <nav class="flex-1 px-3 py-4 text-[15px]" aria-label="{{ 'Мобільне меню'|t }}">
     {% for item in menu %}

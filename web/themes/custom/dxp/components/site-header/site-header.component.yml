@@ -26,7 +26,7 @@ props:
     search_url:
       type: string
       title: Search page URL
-      default: /poshuk
+      default: /search
     consult_url:
       type: string
       title: Consultation URL

@@ -103,3 +103,11 @@
   /* Grid children may shrink below their content width. */
   .grid > * { min-width: 0; }
 }
+
+/* Card grids for Views listings (Views strips ":" from classes; outside @layer so Tailwind keeps them). */
+.dxp-grid { @apply grid list-none gap-4 p-0; }
+.dxp-grid > li { @apply m-0 min-w-0; }
+.dxp-grid--2 { @apply lg:grid-cols-2; }
+.dxp-grid--3 { @apply sm:grid-cols-2 xl:grid-cols-3; }
+.dxp-grid--4 { @apply sm:grid-cols-2 lg:grid-cols-4; }
+.dxp-grid--8 { @apply grid-cols-2 sm:grid-cols-4 lg:grid-cols-8; }

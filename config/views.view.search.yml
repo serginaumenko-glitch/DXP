@@ -1,0 +1,142 @@
+uuid: 4b49d1eb-8e08-4a80-b80f-402ec61a4796
+langcode: uk
+status: true
+dependencies:
+  config:
+    - search_api.index.products
+  module:
+    - search_api
+    - user
+id: search
+label: 'Пошук по каталогу'
+module: search_api
+description: ''
+tag: ''
+base_table: search_api_index_products
+base_field: search_api_id
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Пошук по каталогу'
+      pager:
+        type: mini
+        options:
+          offset: 0
+          items_per_page: 24
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Шукати
+          reset_button: false
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: search_api_tag
+        options: {}
+      empty:
+        empty:
+          id: empty
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<div class="rounded-card border border-line bg-surface p-10 text-center"><p class="font-display text-xl font-semibold">Нічого не знайдено</p><p class="mt-2 text-muted">Спробуйте код препарату, модель або артикул: FLUTEC, OptiFlex, 1010752, пасивація, RAL 9005.</p></div>'
+          tokenize: false
+      sorts:
+        search_api_relevance:
+          id: search_api_relevance
+          table: search_api_index_products
+          field: search_api_relevance
+          plugin_id: search_api
+          order: DESC
+      filters:
+        search_api_fulltext:
+          id: search_api_fulltext
+          table: search_api_index_products
+          field: search_api_fulltext
+          plugin_id: search_api_fulltext
+          operator: and
+          group: 1
+          exposed: true
+          expose:
+            operator_id: search_api_fulltext_op
+            label: 'Що шукаєте'
+            identifier: keys
+            required: false
+            remember: false
+            placeholder: 'FLUTEC, OptiFlex, 1010752, пасивація, RAL 9005'
+          parse_mode: terms
+          min_length: 2
+          fields: {}
+        status:
+          id: status
+          table: search_api_index_products
+          field: status
+          plugin_id: search_api_boolean
+          value: '1'
+          group: 1
+      style:
+        type: html_list
+        options:
+          grouping: {}
+          row_class: ''
+          type: ul
+          wrapper_class: ''
+          class: 'dxp-grid dxp-grid--3'
+      row:
+        type: search_api
+        options:
+          view_modes:
+            'entity:node':
+              chemical: card
+              equipment: card
+              powder_paint: card
+              spare_part: card
+      query:
+        type: search_api_query
+        options: {}
+      css_class: 'dxp-catalog dxp-search'
+      header:
+        result:
+          id: result
+          table: views
+          field: result
+          plugin_id: result
+          content: '<p class="text-sm text-muted">Знайдено: @total</p>'
+      display_extenders: {}
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:search_api.index.products'
+        - 'search_api_list:products'
+  page:
+    id: page
+    display_title: Сторінка
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {}
+      path: search
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:search_api.index.products'
+        - 'search_api_list:products'

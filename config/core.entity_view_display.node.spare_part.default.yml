@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.spare_part.field_article
+    - field.field.node.spare_part.field_category
     - field.field.node.spare_part.field_compatibility_text
     - field.field.node.spare_part.field_compatible_equipment
     - field.field.node.spare_part.field_image
@@ -13,6 +14,7 @@ dependencies:
     - dhp_catalog
     - dhp_site
     - layout_builder
+    - user
 third_party_settings:
   layout_builder:
     enabled: true
@@ -87,6 +89,7 @@ mode: default
 content: {}
 hidden:
   field_article: true
+  field_category: true
   field_compatibility_text: true
   field_compatible_equipment: true
   field_image: true

@@ -98,7 +98,7 @@ final class DhpSiteHooks {
           'contacts' => [],
           'menu' => [],
           'front_url' => '/',
-          'search_url' => '/poshuk',
+          'search_url' => '/search',
           'consult_url' => '/kontakty#zayavka',
         ],
       ],
