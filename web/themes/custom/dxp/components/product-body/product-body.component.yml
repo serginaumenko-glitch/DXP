@@ -1,0 +1,23 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Product body'
+status: stable
+description: 'Product description: paragraphs, key benefits (bold lead + text), bullet lists, technologist tip. Plain text in, markup from the theme.'
+props:
+  type: object
+  properties:
+    paragraphs:
+      type: array
+      items:
+        type: string
+    benefits:
+      type: array
+      items:
+        type: object
+    lists:
+      type: array
+      items:
+        type: object
+    tip:
+      type: [string, "null"]
+    tip_label:
+      type: [string, "null"]

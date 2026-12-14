@@ -24,166 +24,125 @@ dependencies:
     - node.type.equipment
   module:
     - dhp_catalog
-    - entity_reference_revisions
-    - options
-    - user
+    - dhp_site
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: dxp_one_col
+        layout_settings:
+          label: ''
+          background: none
+          width: full
+          split: '60_40'
+          spacing: none
+        components:
+          9d1437bd-fe34-47c3-b0c2-833e7434791f:
+            uuid: 9d1437bd-fe34-47c3-b0c2-833e7434791f
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: hero'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: hero
+            weight: 0
+            additional: {}
+          c9682d9c-1dca-4af1-b8b0-06af72ba615a:
+            uuid: c9682d9c-1dca-4af1-b8b0-06af72ba615a
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: tabs'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: tabs
+            weight: 1
+            additional: {}
+          ef84869c-2559-4e8e-acdd-38c7a2c504d6:
+            uuid: ef84869c-2559-4e8e-acdd-38c7a2c504d6
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: body'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: body
+            weight: 2
+            additional: {}
+          0cfcf1c3-6434-466b-8077-8ebf1dbbb0cb:
+            uuid: 0cfcf1c3-6434-466b-8077-8ebf1dbbb0cb
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: specs'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: specs
+            weight: 3
+            additional: {}
+          e6d85688-309d-4f43-b707-f2f376685f04:
+            uuid: e6d85688-309d-4f43-b707-f2f376685f04
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: related'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: related
+            weight: 4
+            additional: {}
+          a691693e-b410-4ade-a701-3ff11d184293:
+            uuid: a691693e-b410-4ade-a701-3ff11d184293
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: cta'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: cta
+            weight: 5
+            additional: {}
+        third_party_settings: {}
 id: node.equipment.default
 targetEntityType: node
 bundle: equipment
 mode: default
-content:
-  field_applications:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {}
-    weight: 14
-    region: content
-  field_badge:
-    type: list_default
-    label: above
-    settings: {}
-    third_party_settings: {}
-    weight: 8
-    region: content
-  field_benefits:
-    type: entity_reference_revisions_entity_view
-    label: above
-    settings:
-      view_mode: default
-      link: ''
-    third_party_settings: {}
-    weight: 13
-    region: content
-  field_category:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {}
-    weight: 5
-    region: content
-  field_choose_when:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {}
-    weight: 19
-    region: content
-  field_compatible_parts:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {}
-    weight: 17
-    region: content
-  field_extra_sections:
-    type: entity_reference_revisions_entity_view
-    label: above
-    settings:
-      view_mode: default
-      link: ''
-    third_party_settings: {}
-    weight: 15
-    region: content
-  field_gallery:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {}
-    weight: 9
-    region: content
-  field_key_specs:
-    type: spec_row_table
-    label: above
-    settings: {}
-    third_party_settings: {}
-    weight: 10
-    region: content
-  field_lead:
-    type: basic_string
-    label: above
-    settings: {}
-    third_party_settings: {}
-    weight: 12
-    region: content
-  field_popular:
-    type: boolean
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {}
-    weight: 20
-    region: content
-  field_powder_intake:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {}
-    weight: 7
-    region: content
-  field_price_note:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {}
-    weight: 21
-    region: content
-  field_related:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {}
-    weight: 18
-    region: content
-  field_series:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {}
-    weight: 6
-    region: content
-  field_specs:
-    type: spec_row_table
-    label: above
-    settings: {}
-    third_party_settings: {}
-    weight: 11
-    region: content
-  field_subtitle:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {}
-    weight: 4
-    region: content
-  field_tip:
-    type: basic_string
-    label: above
-    settings: {}
-    third_party_settings: {}
-    weight: 16
-    region: content
-  links:
-    settings: {}
-    third_party_settings: {}
-    weight: 100
-    region: content
+content: {}
 hidden:
+  field_applications: true
+  field_badge: true
+  field_benefits: true
+  field_category: true
+  field_choose_when: true
+  field_compatible_parts: true
+  field_extra_sections: true
+  field_gallery: true
+  field_key_specs: true
+  field_lead: true
+  field_popular: true
+  field_powder_intake: true
+  field_price_note: true
+  field_related: true
+  field_series: true
+  field_specs: true
+  field_subtitle: true
+  field_tip: true
   langcode: true
+  links: true
   search_api_excerpt: true
