@@ -1,10 +1,10 @@
 uuid: d88fb55b-1218-4965-bcea-b87bbaef7ae5
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: faq_item
 label: 'Питання і відповідь'
 icon_uuid: null
 icon_default: null
 description: null
-behavior_plugins: {}
+behavior_plugins: {  }

@@ -1,7 +1,7 @@
 uuid: 9768a909-7505-4c44-a32b-b6271717c69c
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: 'Обладнання Gema'
 type: equipment
 description: 'Установки, компоненти, автоматика, кабіни Gema.'

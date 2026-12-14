@@ -13,7 +13,7 @@ id: block_content.lead_form.default
 targetEntityType: block_content
 bundle: lead_form
 mode: default
-content: {}
+content: {  }
 hidden:
   field_anchor: true
   field_background: true

@@ -8,7 +8,7 @@ id: taxonomy_term.equipment_series.default
 targetEntityType: taxonomy_term
 bundle: equipment_series
 mode: default
-content: {}
+content: {  }
 hidden:
   description: true
   langcode: true

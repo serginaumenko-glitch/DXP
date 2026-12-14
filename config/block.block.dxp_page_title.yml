@@ -15,4 +15,4 @@ settings:
   label: 'Заголовок сторінки'
   label_display: '0'
   provider: core
-visibility: {}
+visibility: {  }

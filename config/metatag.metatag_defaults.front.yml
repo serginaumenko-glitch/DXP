@@ -1,7 +1,7 @@
 uuid: 142d17c4-ff05-436f-8a5b-a401a27cdd5a
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: 1noCXlegCr5HFehQRF1ViXy1jhU1jZ_sNN99a8Sj5jo
 id: front

@@ -20,4 +20,4 @@ selection_criteria:
       spare_part: spare_part
 selection_logic: and
 weight: 0
-relationships: {}
+relationships: {  }

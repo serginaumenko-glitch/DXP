@@ -13,7 +13,7 @@ label: 'Показувати в «Фарби з ціною»'
 description: ''
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   on_label: Увімкнено

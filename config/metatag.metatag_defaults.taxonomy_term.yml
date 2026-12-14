@@ -1,7 +1,7 @@
 uuid: a4fac8c5-69d2-4bd3-9cf9-28689daadcf8
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: 92bXZdyYJ5xqukdfmGRr_CYcwm1vfuS8b8aJ7X_G7E0
 id: taxonomy_term

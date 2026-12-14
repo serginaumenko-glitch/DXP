@@ -9,11 +9,11 @@ id: node.field_params
 field_name: field_params
 entity_type: node
 type: spec_row
-settings: {}
+settings: {  }
 module: dhp_catalog
 locked: false
 cardinality: -1
 translatable: true
-indexes: {}
+indexes: {  }
 persist_with_no_fields: false
 custom_storage: false

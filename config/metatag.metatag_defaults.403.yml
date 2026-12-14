@@ -1,7 +1,7 @@
 uuid: 6594ef5b-0d2a-4b35-ae01-e64b059dc314
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: LvxVjof3cIMtLiLuTX7RwrzDMkzztGz8snF66lipmZw
 id: '403'

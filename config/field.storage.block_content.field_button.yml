@@ -9,11 +9,11 @@ id: block_content.field_button
 field_name: field_button
 entity_type: block_content
 type: link
-settings: {}
+settings: {  }
 module: link
 locked: false
 cardinality: 1
 translatable: true
-indexes: {}
+indexes: {  }
 persist_with_no_fields: false
 custom_storage: false

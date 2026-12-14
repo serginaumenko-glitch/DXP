@@ -2,7 +2,7 @@ name: 'DHP Site'
 type: module
 description: 'Site-wide settings for the DHP site: contacts, header and footer blocks, main menu extras.'
 package: DHP
-core_version_requirement: ^12
+core_version_requirement: ^11.5 || ^12
 dependencies:
   - drupal:block
   - drupal:link

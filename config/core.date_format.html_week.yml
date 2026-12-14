@@ -1,7 +1,7 @@
 uuid: eaa4e059-03a3-4d36-87d2-a6a3621c1975
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: wKD4WsoV_wFgv2vgI4mcAAFSIzrye17ykzdwrnApkfY
 id: html_week

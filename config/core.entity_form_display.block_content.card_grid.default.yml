@@ -20,14 +20,14 @@ content:
     type: options_select
     weight: 50
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_columns:
     type: options_select
     weight: 5
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_heading:
     type: string_textfield
     weight: -10
@@ -35,7 +35,7 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_intro:
     type: string_textarea
     weight: 4
@@ -43,7 +43,7 @@ content:
     settings:
       rows: 5
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_items:
     type: paragraphs
     weight: 6
@@ -61,13 +61,13 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
-    third_party_settings: {}
+    third_party_settings: {  }
   langcode:
     type: language_select
     weight: 2
     region: content
     settings:
       include_locked: true
-    third_party_settings: {}
+    third_party_settings: {  }
 hidden:
   info: true

@@ -1,7 +1,7 @@
 uuid: fd6a6091-9d9e-4f01-854a-76dfe18e591b
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: 'Забір порошку'
 vid: powder_intake
 description: null

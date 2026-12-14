@@ -1,7 +1,7 @@
 uuid: aeb32fe1-186c-415c-ae1b-d8b99210cb4c
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: node__chemical
 label: 'Вміст: Хімія'
 tags:

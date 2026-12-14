@@ -20,4 +20,4 @@ selection_criteria:
       equipment: equipment
 selection_logic: and
 weight: 0
-relationships: {}
+relationships: {  }

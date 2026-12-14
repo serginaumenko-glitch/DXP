@@ -16,7 +16,7 @@ label: Питання
 description: 'До 12 питань.'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   handler: 'default:paragraph'

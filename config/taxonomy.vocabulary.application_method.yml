@@ -1,7 +1,7 @@
 uuid: 5477e3d0-e394-44e5-aad7-a1676b82cd68
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: 'Способи нанесення'
 vid: application_method
 description: null

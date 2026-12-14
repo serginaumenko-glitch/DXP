@@ -47,7 +47,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: hero
             weight: 0
-            additional: {}
+            additional: {  }
           99ccc6bc-0fcb-41b6-8051-b18b9d8de4d9:
             uuid: 99ccc6bc-0fcb-41b6-8051-b18b9d8de4d9
             region: content
@@ -60,7 +60,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: tabs
             weight: 1
-            additional: {}
+            additional: {  }
           5f21ff8b-6afa-4e80-8c90-6bfb5e74268a:
             uuid: 5f21ff8b-6afa-4e80-8c90-6bfb5e74268a
             region: content
@@ -73,7 +73,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: line
             weight: 2
-            additional: {}
+            additional: {  }
           c8ca8a1b-0e53-4985-977c-abf6de0adcf1:
             uuid: c8ca8a1b-0e53-4985-977c-abf6de0adcf1
             region: content
@@ -86,7 +86,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: body
             weight: 3
-            additional: {}
+            additional: {  }
           80ebfdcd-1f94-4a00-a248-e5ada509fb1e:
             uuid: 80ebfdcd-1f94-4a00-a248-e5ada509fb1e
             region: content
@@ -99,7 +99,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: specs
             weight: 4
-            additional: {}
+            additional: {  }
           f394f270-2831-4d8e-8a73-d4f05b33153c:
             uuid: f394f270-2831-4d8e-8a73-d4f05b33153c
             region: content
@@ -112,7 +112,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: related
             weight: 5
-            additional: {}
+            additional: {  }
           f43b0253-89ec-4267-9c22-d410a2ec8502:
             uuid: f43b0253-89ec-4267-9c22-d410a2ec8502
             region: content
@@ -125,13 +125,13 @@ third_party_settings:
                 node: layout_builder.entity
               section: cta
             weight: 6
-            additional: {}
-        third_party_settings: {}
+            additional: {  }
+        third_party_settings: {  }
 id: node.chemical.default
 targetEntityType: node
 bundle: chemical
 mode: default
-content: {}
+content: {  }
 hidden:
   field_application: true
   field_benefits: true

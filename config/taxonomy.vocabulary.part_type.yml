@@ -1,7 +1,7 @@
 uuid: 825bedae-5be0-400d-91a2-450955e7408c
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: 'Типи запчастин'
 vid: part_type
 description: null

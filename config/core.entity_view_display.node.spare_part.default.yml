@@ -41,7 +41,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: hero
             weight: 0
-            additional: {}
+            additional: {  }
           dc7655c5-31a7-4eab-9c5f-18dcb0151afe:
             uuid: dc7655c5-31a7-4eab-9c5f-18dcb0151afe
             region: content
@@ -54,7 +54,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: specs
             weight: 1
-            additional: {}
+            additional: {  }
           0cdbb2fd-2220-4930-861e-7dfe4f26edfb:
             uuid: 0cdbb2fd-2220-4930-861e-7dfe4f26edfb
             region: content
@@ -67,7 +67,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: related
             weight: 2
-            additional: {}
+            additional: {  }
           3e686a76-9f67-458c-8e00-2e2bcfccf68c:
             uuid: 3e686a76-9f67-458c-8e00-2e2bcfccf68c
             region: content
@@ -80,13 +80,13 @@ third_party_settings:
                 node: layout_builder.entity
               section: cta
             weight: 3
-            additional: {}
-        third_party_settings: {}
+            additional: {  }
+        third_party_settings: {  }
 id: node.spare_part.default
 targetEntityType: node
 bundle: spare_part
 mode: default
-content: {}
+content: {  }
 hidden:
   field_article: true
   field_category: true

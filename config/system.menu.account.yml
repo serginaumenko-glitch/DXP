@@ -1,7 +1,7 @@
 uuid: eb570d89-5f10-4934-a6b6-6aae0eca2bdc
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: M_Bh81osDyUQ4wV0GgU_NdBNqkzM87sLxjaCdFj9mnw
 id: account

@@ -1,7 +1,7 @@
 uuid: 53edfbe0-789d-4e58-b384-26ee0e7d9496
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: node__powder_paint
 label: 'Вміст: Порошкова фарба'
 tags:

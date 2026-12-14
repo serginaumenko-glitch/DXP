@@ -18,7 +18,7 @@ label: Опис
 description: 'Порожній рядок починає новий абзац. Без HTML.'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
-settings: {}
+settings: {  }
 field_type: string_long

@@ -12,7 +12,7 @@ id: block_content.process_line.default
 targetEntityType: block_content
 bundle: process_line
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

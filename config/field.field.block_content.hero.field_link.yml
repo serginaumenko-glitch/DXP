@@ -15,7 +15,7 @@ label: 'Основна кнопка'
 description: ''
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   title: 2

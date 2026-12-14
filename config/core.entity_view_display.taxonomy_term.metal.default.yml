@@ -16,7 +16,7 @@ content:
     settings:
       link_to_entity: false
       link_rel: canonical
-    third_party_settings: {}
+    third_party_settings: {  }
     weight: 1
     region: content
 hidden:

@@ -17,4 +17,4 @@ settings:
   label: Повідомлення
   label_display: '0'
   provider: system
-visibility: {}
+visibility: {  }

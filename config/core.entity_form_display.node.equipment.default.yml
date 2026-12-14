@@ -36,8 +36,8 @@ content:
     type: datetime_timestamp
     weight: 10
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_applications:
     type: string_textfield
     weight: 17
@@ -45,13 +45,13 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_badge:
     type: options_select
     weight: 11
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_benefits:
     type: paragraphs
     weight: 16
@@ -69,13 +69,13 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
-    third_party_settings: {}
+    third_party_settings: {  }
   field_category:
     type: options_select
     weight: 8
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_choose_when:
     type: string_textfield
     weight: 25
@@ -83,7 +83,7 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_compatible_parts:
     type: entity_reference_autocomplete
     weight: 20
@@ -93,7 +93,7 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_extra_sections:
     type: paragraphs
     weight: 18
@@ -111,20 +111,20 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
-    third_party_settings: {}
+    third_party_settings: {  }
   field_gallery:
     type: media_library_widget
     weight: 12
     region: content
     settings:
-      media_types: {}
-    third_party_settings: {}
+      media_types: {  }
+    third_party_settings: {  }
   field_key_specs:
     type: spec_row_default
     weight: 13
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_lead:
     type: string_textarea
     weight: 15
@@ -132,20 +132,20 @@ content:
     settings:
       rows: 5
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_popular:
     type: boolean_checkbox
     weight: 23
     region: content
     settings:
       display_label: true
-    third_party_settings: {}
+    third_party_settings: {  }
   field_powder_intake:
     type: options_select
     weight: 10
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_price_note:
     type: string_textfield
     weight: 24
@@ -153,7 +153,7 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_related:
     type: entity_reference_autocomplete
     weight: 21
@@ -163,19 +163,19 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_series:
     type: options_select
     weight: 9
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_specs:
     type: spec_row_default
     weight: 14
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   field_subtitle:
     type: string_textfield
     weight: 7
@@ -183,7 +183,7 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   field_tip:
     type: string_textarea
     weight: 19
@@ -191,27 +191,27 @@ content:
     settings:
       rows: 5
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   langcode:
     type: language_select
     weight: 2
     region: content
     settings:
       include_locked: true
-    third_party_settings: {}
+    third_party_settings: {  }
   path:
     type: path
     weight: 30
     region: content
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 120
     region: content
     settings:
       display_label: true
-    third_party_settings: {}
+    third_party_settings: {  }
   title:
     type: string_textfield
     weight: -5
@@ -219,7 +219,7 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
   uid:
     type: entity_reference_autocomplete
     weight: 5
@@ -229,7 +229,12 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
-    third_party_settings: {}
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   promote: true
   sticky: true

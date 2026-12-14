@@ -1,3 +1,4 @@
 label: Глобальне
 tags:
+  canonical_url: '[current-page:url:absolute]'
   title: '[current-page:title] | [site:name]'

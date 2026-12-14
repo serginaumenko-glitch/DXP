@@ -16,7 +16,7 @@ id: block_content.text_media.default
 targetEntityType: block_content
 bundle: text_media
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_bullets: true

@@ -1,7 +1,7 @@
 uuid: e85e3c6b-ff73-4767-b082-b5eec9c78532
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: EOQltUQPmgc6UQ2rcJ4Xi_leCEJj5ui0TR-12duS-Tk
 id: html_date

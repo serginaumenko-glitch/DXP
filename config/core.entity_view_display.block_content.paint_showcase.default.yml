@@ -14,7 +14,7 @@ id: block_content.paint_showcase.default
 targetEntityType: block_content
 bundle: paint_showcase
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

@@ -8,7 +8,7 @@ id: taxonomy_term.application_method.default
 targetEntityType: taxonomy_term
 bundle: application_method
 mode: default
-content: {}
+content: {  }
 hidden:
   description: true
   langcode: true

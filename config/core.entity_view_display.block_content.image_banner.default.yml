@@ -10,7 +10,7 @@ id: block_content.image_banner.default
 targetEntityType: block_content
 bundle: image_banner
 mode: default
-content: {}
+content: {  }
 hidden:
   field_caption: true
   field_image: true

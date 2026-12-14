@@ -19,5 +19,5 @@ default_value:
   -
     value: popular_equipment
 default_value_callback: ''
-settings: {}
+settings: {  }
 field_type: list_string

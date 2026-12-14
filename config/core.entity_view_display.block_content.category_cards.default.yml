@@ -13,7 +13,7 @@ id: block_content.category_cards.default
 targetEntityType: block_content
 bundle: category_cards
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

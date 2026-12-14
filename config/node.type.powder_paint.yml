@@ -1,7 +1,7 @@
 uuid: 889df01d-308e-4122-a1e8-87c18afdf516
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: 'Порошкова фарба'
 type: powder_paint
 description: 'Колір RAL.'

@@ -12,7 +12,7 @@ id: block_content.cta_band.default
 targetEntityType: block_content
 bundle: cta_band
 mode: default
-content: {}
+content: {  }
 hidden:
   field_heading: true
   field_link: true

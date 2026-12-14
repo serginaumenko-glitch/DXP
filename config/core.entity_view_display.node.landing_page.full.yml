@@ -31,15 +31,15 @@ third_party_settings:
               context_mapping:
                 entity: layout_builder.entity
             weight: 0
-            additional: {}
-        third_party_settings: {}
+            additional: {  }
+        third_party_settings: {  }
   layout_builder_restrictions:
-    allowed_block_categories: {}
+    allowed_block_categories: {  }
     entity_view_mode_restriction:
       allowed_layouts:
         - dxp_one_col
         - dxp_two_col
-      denylisted_blocks: {}
+      denylisted_blocks: {  }
       allowlisted_blocks:
         'Inline blocks':
           - 'inline_block:hero'
@@ -61,24 +61,24 @@ third_party_settings:
           - 'inline_block:locations'
           - 'inline_block:contacts'
           - 'inline_block:lead_form'
-        'Content fields': {}
-        'Chaos Tools': {}
-        DHP: {}
-        Forms: {}
-        Help: {}
-        'Lists (Views)': {}
-        Menus: {}
-        System: {}
-        Navigation: {}
-        core: {}
-        User: {}
-        Views: {}
-      restricted_categories: {}
+        'Content fields': {  }
+        'Chaos Tools': {  }
+        DHP: {  }
+        Forms: {  }
+        Help: {  }
+        'Lists (Views)': {  }
+        Menus: {  }
+        System: {  }
+        Navigation: {  }
+        core: {  }
+        User: {  }
+        Views: {  }
+      restricted_categories: {  }
 id: node.landing_page.full
 targetEntityType: node
 bundle: landing_page
 mode: full
-content: {}
+content: {  }
 hidden:
   field_description: true
   langcode: true

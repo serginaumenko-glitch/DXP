@@ -18,7 +18,7 @@ sections:
           level: 1
           depth: 2
         weight: 1
-        additional: {}
+        additional: {  }
       3f2f743f-856f-404a-9c28-57ee83af4691:
         uuid: 3f2f743f-856f-404a-9c28-57ee83af4691
         region: content
@@ -30,7 +30,7 @@ sections:
           level: 2
           depth: 2
         weight: 2
-        additional: {}
+        additional: {  }
       283da777-e051-4571-8089-47633a9ce706:
         uuid: 283da777-e051-4571-8089-47633a9ce706
         region: footer
@@ -40,7 +40,7 @@ sections:
           label_display: '0'
           provider: navigation
         weight: 0
-        additional: {}
+        additional: {  }
       6d7080a7-abab-4bad-b960-2459ca892a54:
         uuid: 6d7080a7-abab-4bad-b960-2459ca892a54
         region: footer
@@ -49,10 +49,10 @@ sections:
           label: Help
           label_display: '0'
           provider: navigation
-          context_mapping: {}
+          context_mapping: {  }
           title: Help
           uri: 'internal:/admin/help'
           icon_class: help
         weight: -2
-        additional: {}
-    third_party_settings: {}
+        additional: {  }
+    third_party_settings: {  }

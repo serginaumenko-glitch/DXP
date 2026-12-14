@@ -1,7 +1,7 @@
 uuid: 3e565df4-c78b-4c95-a5c4-44754fc41d36
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: Процеси
 vid: chem_process
 description: null

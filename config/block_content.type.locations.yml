@@ -1,7 +1,7 @@
 uuid: f1409de6-a8af-432b-962c-b1768fe2cade
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: locations
 label: Адреси
 revision: true

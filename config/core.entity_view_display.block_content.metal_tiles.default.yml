@@ -11,7 +11,7 @@ id: block_content.metal_tiles.default
 targetEntityType: block_content
 bundle: metal_tiles
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

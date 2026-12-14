@@ -21,7 +21,7 @@ content:
     label: above
     settings:
       link: true
-    third_party_settings: {}
+    third_party_settings: {  }
     weight: 0
     region: content
   field_link:
@@ -33,7 +33,7 @@ content:
       url_plain: false
       rel: ''
       target: ''
-    third_party_settings: {}
+    third_party_settings: {  }
     weight: 4
     region: content
   field_tags:
@@ -42,14 +42,14 @@ content:
     settings:
       link_to_entity: false
       link_rel: canonical
-    third_party_settings: {}
+    third_party_settings: {  }
     weight: 3
     region: content
   field_text:
     type: basic_string
     label: above
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
     weight: 2
     region: content
   field_title:
@@ -58,7 +58,7 @@ content:
     settings:
       link_to_entity: false
       link_rel: canonical
-    third_party_settings: {}
+    third_party_settings: {  }
     weight: 1
     region: content
 hidden:

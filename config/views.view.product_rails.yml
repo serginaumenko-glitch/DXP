@@ -31,7 +31,7 @@ display:
           perm: 'access content'
       cache:
         type: tag
-        options: {}
+        options: {  }
       filters:
         status:
           id: status
@@ -45,7 +45,7 @@ display:
       style:
         type: html_list
         options:
-          grouping: {}
+          grouping: {  }
           row_class: ''
           type: ul
           wrapper_class: ''
@@ -54,7 +54,7 @@ display:
         type: 'entity:node'
         options:
           view_mode: card
-      display_extenders: {}
+      display_extenders: {  }
     cache_metadata:
       max-age: -1
       contexts:
@@ -62,7 +62,7 @@ display:
         - url.query_args
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }
   chemistry:
     id: chemistry
     display_title: Хімія
@@ -118,7 +118,7 @@ display:
       style:
         type: html_list
         options:
-          grouping: {}
+          grouping: {  }
           row_class: ''
           type: ul
           wrapper_class: ''
@@ -134,7 +134,7 @@ display:
         sorts: false
         filters: false
         filter_groups: false
-      display_extenders: {}
+      display_extenders: {  }
       block_description: 'Добірка: Хімія'
       block_category: DHP
     cache_metadata:
@@ -143,7 +143,7 @@ display:
         - 'languages:language_interface'
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }
   paints_featured:
     id: paints_featured
     display_title: 'Фарби з ціною'
@@ -198,7 +198,7 @@ display:
       style:
         type: html_list
         options:
-          grouping: {}
+          grouping: {  }
           row_class: ''
           type: ul
           wrapper_class: ''
@@ -214,7 +214,7 @@ display:
         sorts: false
         filters: false
         filter_groups: false
-      display_extenders: {}
+      display_extenders: {  }
       block_description: 'Добірка: Фарби з ціною'
       block_category: DHP
     cache_metadata:
@@ -223,7 +223,7 @@ display:
         - 'languages:language_interface'
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }
   popular_equipment:
     id: popular_equipment
     display_title: 'Популярне обладнання'
@@ -286,7 +286,7 @@ display:
       style:
         type: html_list
         options:
-          grouping: {}
+          grouping: {  }
           row_class: ''
           type: ul
           wrapper_class: ''
@@ -302,7 +302,7 @@ display:
         sorts: false
         filters: false
         filter_groups: false
-      display_extenders: {}
+      display_extenders: {  }
       block_description: 'Добірка: Популярне обладнання'
       block_category: DHP
     cache_metadata:
@@ -311,7 +311,7 @@ display:
         - 'languages:language_interface'
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }
   ral_colors:
     id: ral_colors
     display_title: 'Кольори RAL'
@@ -359,7 +359,7 @@ display:
       style:
         type: html_list
         options:
-          grouping: {}
+          grouping: {  }
           row_class: ''
           type: ul
           wrapper_class: ''
@@ -375,7 +375,7 @@ display:
         sorts: false
         filters: false
         filter_groups: false
-      display_extenders: {}
+      display_extenders: {  }
       block_description: 'Добірка: Кольори RAL'
       block_category: DHP
     cache_metadata:
@@ -384,7 +384,7 @@ display:
         - 'languages:language_interface'
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }
   spare_parts:
     id: spare_parts
     display_title: Запчастини
@@ -440,7 +440,7 @@ display:
       style:
         type: html_list
         options:
-          grouping: {}
+          grouping: {  }
           row_class: ''
           type: ul
           wrapper_class: ''
@@ -456,7 +456,7 @@ display:
         sorts: false
         filters: false
         filter_groups: false
-      display_extenders: {}
+      display_extenders: {  }
       block_description: 'Добірка: Запчастини'
       block_category: DHP
     cache_metadata:
@@ -465,4 +465,4 @@ display:
         - 'languages:language_interface'
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }

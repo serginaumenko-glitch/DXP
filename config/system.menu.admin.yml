@@ -1,7 +1,7 @@
 uuid: daa553d2-b0ff-4a84-86e3-bf9ed985b519
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: sapEi2YDGoI9yQIT_WgIV2vUdQ6DScH0V3fAyTadAL0
 id: admin

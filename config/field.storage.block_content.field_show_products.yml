@@ -8,11 +8,11 @@ id: block_content.field_show_products
 field_name: field_show_products
 entity_type: block_content
 type: boolean
-settings: {}
+settings: {  }
 module: core
 locked: false
 cardinality: 1
 translatable: true
-indexes: {}
+indexes: {  }
 persist_with_no_fields: false
 custom_storage: false

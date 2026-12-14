@@ -15,7 +15,7 @@ id: block_content.hero.default
 targetEntityType: block_content
 bundle: hero
 mode: default
-content: {}
+content: {  }
 hidden:
   field_eyebrow: true
   field_heading: true
