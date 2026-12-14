@@ -1,0 +1,18 @@
+uuid: d82a6dbd-4903-4995-9812-239c8bf0be42
+langcode: uk
+status: true
+dependencies:
+  config:
+    - node.type.equipment
+id: node.equipment.title
+field_name: title
+entity_type: node
+bundle: equipment
+label: Модель
+description: ''
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

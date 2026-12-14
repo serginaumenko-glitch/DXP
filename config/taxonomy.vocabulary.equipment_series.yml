@@ -1,0 +1,9 @@
+uuid: 3ae6afd8-faa3-4b08-9352-4c3624cffe28
+langcode: uk
+status: true
+dependencies: {}
+name: 'Серії обладнання'
+vid: equipment_series
+description: null
+weight: 0
+new_revision: false

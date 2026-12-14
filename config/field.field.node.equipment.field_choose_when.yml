@@ -1,0 +1,19 @@
+uuid: 7152f9a2-8835-49b3-80d9-210768d53931
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_choose_when
+    - node.type.equipment
+id: node.equipment.field_choose_when
+field_name: field_choose_when
+entity_type: node
+bundle: equipment
+label: 'Коли обирати'
+description: 'Для таблиці порівняння моделей.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

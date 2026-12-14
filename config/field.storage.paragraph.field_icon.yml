@@ -1,0 +1,39 @@
+uuid: fa418dd4-d03e-43b5-8621-1c7068ea3f1b
+langcode: uk
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_icon
+field_name: field_icon
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: wrench
+      label: 'Ключ (ремонт)'
+    -
+      value: parts
+      label: 'Деталі (запчастини)'
+    -
+      value: sliders
+      label: 'Повзунки (налаштування)'
+    -
+      value: check
+      label: 'Галочка (підбір)'
+    -
+      value: search
+      label: 'Лупа (аудит)'
+    -
+      value: beaker
+      label: 'Колба (контроль ванн)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

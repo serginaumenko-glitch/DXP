@@ -1,0 +1,19 @@
+uuid: 27537ef6-f98f-4a26-9b3a-10d2777e5457
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ral_code
+    - node.type.powder_paint
+id: node.powder_paint.field_ral_code
+field_name: field_ral_code
+entity_type: node
+bundle: powder_paint
+label: 'Код RAL'
+description: 'Лише число, наприклад 9005.'
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,24 @@
+uuid: ee6bbc11-e661-421c-bd8f-c6519dd99f26
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.service_item
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 250
+id: paragraph.service_item.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: service_item
+label: Текст
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,25 @@
+uuid: 3b00537f-dead-45db-b8d5-c137f264c284
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.chem_process.field_line_step
+    - taxonomy.vocabulary.chem_process
+id: taxonomy_term.chem_process.default
+targetEntityType: taxonomy_term
+bundle: chem_process
+mode: default
+content:
+  field_line_step:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {}
+    weight: 1
+    region: content
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,21 @@
+uuid: 8e5b4847-93d9-473b-85ce-54e122ead6b1
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured
+    - node.type.powder_paint
+id: node.powder_paint.field_featured
+field_name: field_featured
+entity_type: node
+bundle: powder_paint
+label: 'Показувати в «Фарби з ціною»'
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  on_label: Увімкнено
+  off_label: Вимкнено
+field_type: boolean

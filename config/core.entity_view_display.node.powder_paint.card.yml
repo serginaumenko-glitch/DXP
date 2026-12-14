@@ -1,0 +1,36 @@
+uuid: 9932d9cd-948b-45e6-9780-794893307917
+langcode: uk
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.powder_paint.field_bullets
+    - field.field.node.powder_paint.field_featured
+    - field.field.node.powder_paint.field_finish
+    - field.field.node.powder_paint.field_hex
+    - field.field.node.powder_paint.field_image
+    - field.field.node.powder_paint.field_price_per_kg
+    - field.field.node.powder_paint.field_ral_code
+    - node.type.powder_paint
+  module:
+    - user
+id: node.powder_paint.card
+targetEntityType: node
+bundle: powder_paint
+mode: card
+content:
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden:
+  field_bullets: true
+  field_featured: true
+  field_finish: true
+  field_hex: true
+  field_image: true
+  field_price_per_kg: true
+  field_ral_code: true
+  langcode: true
+  search_api_excerpt: true

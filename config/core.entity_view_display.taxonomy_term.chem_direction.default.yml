@@ -1,0 +1,42 @@
+uuid: 75da1492-d022-49eb-9bf9-530ac3b3b1cc
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.chem_direction.field_image
+    - field.field.taxonomy_term.chem_direction.field_short_text
+    - field.field.taxonomy_term.chem_direction.field_slug
+    - taxonomy.vocabulary.chem_direction
+id: taxonomy_term.chem_direction.default
+targetEntityType: taxonomy_term
+bundle: chem_direction
+mode: default
+content:
+  field_image:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 3
+    region: content
+  field_short_text:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 2
+    region: content
+  field_slug:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 1
+    region: content
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true

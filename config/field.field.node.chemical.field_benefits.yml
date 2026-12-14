@@ -1,0 +1,27 @@
+uuid: 8a16fad8-6683-46da-9c67-f76264cf5a50
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_benefits
+    - node.type.chemical
+    - paragraphs.paragraphs_type.feature_item
+  module:
+    - entity_reference_revisions
+id: node.chemical.field_benefits
+field_name: field_benefits
+entity_type: node
+bundle: chemical
+label: 'Ключові переваги'
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      feature_item: feature_item
+    negate: 0
+field_type: entity_reference_revisions

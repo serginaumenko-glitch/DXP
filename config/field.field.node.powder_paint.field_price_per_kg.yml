@@ -1,0 +1,23 @@
+uuid: df106be3-6748-46fc-a984-5136c7d71b98
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_price_per_kg
+    - node.type.powder_paint
+id: node.powder_paint.field_price_per_kg
+field_name: field_price_per_kg
+entity_type: node
+bundle: powder_paint
+label: 'Ціна, грн/кг'
+description: 'Порожньо: ціна за запитом.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

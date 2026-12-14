@@ -1,0 +1,68 @@
+uuid: 1fdc1e3d-26fb-44ac-a9d9-91cc894e4e67
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.node.spare_part.field_article
+    - field.field.node.spare_part.field_compatibility_text
+    - field.field.node.spare_part.field_compatible_equipment
+    - field.field.node.spare_part.field_image
+    - field.field.node.spare_part.field_part_type
+    - node.type.spare_part
+  module:
+    - user
+id: node.spare_part.default
+targetEntityType: node
+bundle: spare_part
+mode: default
+content:
+  field_article:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 4
+    region: content
+  field_compatibility_text:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_compatible_equipment:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 7
+    region: content
+  field_image:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 8
+    region: content
+  field_part_type:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 5
+    region: content
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

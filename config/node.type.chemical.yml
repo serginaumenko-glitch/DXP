@@ -1,0 +1,11 @@
+uuid: aec53723-f691-477c-8254-3d911bba8be3
+langcode: uk
+status: true
+dependencies: {}
+name: Хімія
+type: chemical
+description: 'Препарат ДХП.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

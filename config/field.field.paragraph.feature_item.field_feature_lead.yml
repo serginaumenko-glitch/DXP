@@ -1,0 +1,19 @@
+uuid: d02ea1a7-cda8-443c-b9f5-21c13eccf294
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_feature_lead
+    - paragraphs.paragraphs_type.feature_item
+id: paragraph.feature_item.field_feature_lead
+field_name: field_feature_lead
+entity_type: paragraph
+bundle: feature_item
+label: 'Жирний початок'
+description: 'Наприклад «Висока адгезія.»'
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,141 @@
+uuid: 4737507d-a728-4d3c-a8c9-5ad6deb9648a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.node.chemical.field_application
+    - field.field.node.chemical.field_benefits
+    - field.field.node.chemical.field_direction
+    - field.field.node.chemical.field_extra_sections
+    - field.field.node.chemical.field_image
+    - field.field.node.chemical.field_lead
+    - field.field.node.chemical.field_metals
+    - field.field.node.chemical.field_params
+    - field.field.node.chemical.field_process
+    - field.field.node.chemical.field_recommendations
+    - field.field.node.chemical.field_subtitle
+    - field.field.node.chemical.field_tip
+    - field.field.node.chemical.field_works_with
+    - node.type.chemical
+  module:
+    - dhp_catalog
+    - entity_reference_revisions
+    - user
+id: node.chemical.default
+targetEntityType: node
+bundle: chemical
+mode: default
+content:
+  field_application:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 8
+    region: content
+  field_benefits:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {}
+    weight: 11
+    region: content
+  field_direction:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 5
+    region: content
+  field_extra_sections:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {}
+    weight: 13
+    region: content
+  field_image:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 9
+    region: content
+  field_lead:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 10
+    region: content
+  field_metals:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 7
+    region: content
+  field_params:
+    type: spec_row_table
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 15
+    region: content
+  field_process:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_recommendations:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 12
+    region: content
+  field_subtitle:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 4
+    region: content
+  field_tip:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 14
+    region: content
+  field_works_with:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 16
+    region: content
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

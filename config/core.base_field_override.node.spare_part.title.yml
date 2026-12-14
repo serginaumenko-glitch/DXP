@@ -1,0 +1,18 @@
+uuid: 432d99b1-2a97-431d-b41f-1c5b52fe7b7b
+langcode: uk
+status: true
+dependencies:
+  config:
+    - node.type.spare_part
+id: node.spare_part.title
+field_name: title
+entity_type: node
+bundle: spare_part
+label: Назва
+description: ''
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

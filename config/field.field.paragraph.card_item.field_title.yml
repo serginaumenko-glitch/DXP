@@ -1,0 +1,19 @@
+uuid: 400049ae-c18d-4ac9-a2d3-16c7ae356c0c
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.card_item
+id: paragraph.card_item.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: card_item
+label: Заголовок
+description: ''
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

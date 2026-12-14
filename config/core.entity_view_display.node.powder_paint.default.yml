@@ -1,0 +1,92 @@
+uuid: f06bc8e0-eb46-48b7-9c00-d854f4e35a2d
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.node.powder_paint.field_bullets
+    - field.field.node.powder_paint.field_featured
+    - field.field.node.powder_paint.field_finish
+    - field.field.node.powder_paint.field_hex
+    - field.field.node.powder_paint.field_image
+    - field.field.node.powder_paint.field_price_per_kg
+    - field.field.node.powder_paint.field_ral_code
+    - node.type.powder_paint
+  module:
+    - options
+    - user
+id: node.powder_paint.default
+targetEntityType: node
+bundle: powder_paint
+mode: default
+content:
+  field_bullets:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 8
+    region: content
+  field_featured:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {}
+    weight: 9
+    region: content
+  field_finish:
+    type: list_default
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_hex:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 5
+    region: content
+  field_image:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 10
+    region: content
+  field_price_per_kg:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {}
+    weight: 7
+    region: content
+  field_ral_code:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 4
+    region: content
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

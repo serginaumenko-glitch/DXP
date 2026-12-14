@@ -1,0 +1,19 @@
+uuid: 64debc45-aeac-4d88-9a0a-136f2a399444
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_slug
+    - taxonomy.vocabulary.equipment_category
+id: taxonomy_term.equipment_category.field_slug
+field_name: field_slug
+entity_type: taxonomy_term
+bundle: equipment_category
+label: 'Машинна назва для URL'
+description: 'Латиницею, наприклад ruchni-ustanovky. Використовується у фільтрах каталогу (?category=…).'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

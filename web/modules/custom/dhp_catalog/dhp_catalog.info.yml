@@ -1,0 +1,9 @@
+name: 'DHP Catalog'
+type: module
+description: 'DHP catalog: spec-row field, plain-text length limits, no-rich-text check.'
+package: DHP
+core_version_requirement: ^12
+dependencies:
+  - drupal:field
+  - drupal:node
+  - drupal:taxonomy

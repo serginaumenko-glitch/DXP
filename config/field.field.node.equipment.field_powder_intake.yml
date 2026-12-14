@@ -1,0 +1,25 @@
+uuid: 92e2cc81-17ed-40ef-9a4a-5e9af9f764d5
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_powder_intake
+    - node.type.equipment
+    - taxonomy.vocabulary.powder_intake
+id: node.equipment.field_powder_intake
+field_name: field_powder_intake
+entity_type: node
+bundle: equipment
+label: 'Забір порошку'
+description: 'Лише для ручних установок.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      powder_intake: powder_intake
+    auto_create: false
+field_type: entity_reference

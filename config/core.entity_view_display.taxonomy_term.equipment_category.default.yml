@@ -1,0 +1,42 @@
+uuid: a9a86be1-b0ce-4d56-bea4-b2f791ddecc0
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.equipment_category.field_image
+    - field.field.taxonomy_term.equipment_category.field_short_text
+    - field.field.taxonomy_term.equipment_category.field_slug
+    - taxonomy.vocabulary.equipment_category
+id: taxonomy_term.equipment_category.default
+targetEntityType: taxonomy_term
+bundle: equipment_category
+mode: default
+content:
+  field_image:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 3
+    region: content
+  field_short_text:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 2
+    region: content
+  field_slug:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 1
+    region: content
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,21 @@
+uuid: dc5e7d05-60a7-49f5-b6a3-1a3a2ea78958
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_finish
+    - node.type.powder_paint
+  module:
+    - options
+id: node.powder_paint.field_finish
+field_name: field_finish
+entity_type: node
+bundle: powder_paint
+label: Фактура
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: list_string

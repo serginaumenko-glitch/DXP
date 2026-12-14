@@ -1,0 +1,11 @@
+uuid: 44264728-5cfd-4ada-b9f6-6f25c06e372d
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+id: node.card
+label: Картка
+description: null
+targetEntityType: node
+cache: true

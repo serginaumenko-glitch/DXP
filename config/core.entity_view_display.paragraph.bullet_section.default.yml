@@ -1,0 +1,33 @@
+uuid: c74abd41-08a1-4ebd-927a-67a5f850d8ae
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.bullet_section.field_bullets
+    - field.field.paragraph.bullet_section.field_heading
+    - paragraphs.paragraphs_type.bullet_section
+id: paragraph.bullet_section.default
+targetEntityType: paragraph
+bundle: bullet_section
+mode: default
+content:
+  field_bullets:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 1
+    region: content
+  field_heading:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

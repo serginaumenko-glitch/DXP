@@ -1,0 +1,24 @@
+uuid: 378aff14-beb6-4728-af73-5a0c31d9f6e5
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.card_item
+id: paragraph.card_item.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: card_item
+label: Зображення
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

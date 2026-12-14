@@ -1,0 +1,20 @@
+uuid: 884e7612-1af8-427f-9985-ac1d72371256
+langcode: uk
+status: true
+dependencies:
+  module:
+    - media
+    - node
+id: node.field_gallery
+field_name: field_gallery
+entity_type: node
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

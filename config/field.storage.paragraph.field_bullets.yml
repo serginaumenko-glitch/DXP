@@ -1,0 +1,21 @@
+uuid: 63b185e3-1e6e-4b2e-ba75-8155e78ef6af
+langcode: uk
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_bullets
+field_name: field_bullets
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false
