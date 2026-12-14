@@ -14,6 +14,7 @@ module:
   dblog: 0
   dhp_blocks: 0
   dhp_catalog: 0
+  dhp_leads: 0
   dhp_site: 0
   dynamic_page_cache: 0
   editor: 0

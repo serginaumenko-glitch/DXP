@@ -1,0 +1,5 @@
+entity.dhp_lead.collection:
+  title: 'Заявки'
+  route_name: entity.dhp_lead.collection
+  parent: system.admin_content
+  weight: 5

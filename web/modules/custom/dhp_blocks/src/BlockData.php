@@ -9,6 +9,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\dhp_catalog\ProductData;
+use Drupal\dhp_leads\Form\LeadForm;
 use Drupal\dhp_site\SiteData;
 use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
@@ -363,12 +364,13 @@ final class BlockData {
    */
   private function leadForm(BlockContentInterface $b, CacheableMetadata $cache): array {
     $c = $this->siteData->contacts($cache);
-    return $this->c('dxp:cta-band', [
-      'title' => 'Форма заявки',
-      'text' => $this->str($b, 'field_text') ?: 'Опишіть задачу — відповімо протягом робочого дня.',
-      'button_title' => 'Написати на email',
-      'button_url' => 'mailto:' . $c['email'],
+    $anchor = $this->str($b, 'field_anchor') ?: 'zayavka';
+    return $this->c('dxp:lead-section', [
+      'text' => $this->str($b, 'field_text'),
       'phone' => $c['main_phone'],
+      'email' => $c['email'],
+    ], [
+      'form' => \Drupal::formBuilder()->getForm(LeadForm::class, $anchor, $this->str($b, 'field_need') ?: NULL),
     ]);
   }
 
