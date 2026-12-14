@@ -1,0 +1,27 @@
+uuid: 09ba0211-e01a-47a9-b419-2438929ea6c2
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.steps
+    - field.storage.block_content.field_items
+    - paragraphs.paragraphs_type.step_item
+  module:
+    - entity_reference_revisions
+id: block_content.steps.field_items
+field_name: field_items
+entity_type: block_content
+bundle: steps
+label: Кроки
+description: 'До 6 кроків. Номери додаються автоматично.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      step_item: step_item
+    negate: 0
+field_type: entity_reference_revisions

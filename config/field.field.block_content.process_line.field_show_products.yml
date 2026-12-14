@@ -1,0 +1,23 @@
+uuid: 84bd97a1-b22a-4d72-b9ed-b255effe2bcd
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - field.storage.block_content.field_show_products
+id: block_content.process_line.field_show_products
+field_name: field_show_products
+entity_type: block_content
+bundle: process_line
+label: 'Показувати препарати на кроках'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: Увімкнено
+  off_label: Вимкнено
+field_type: boolean

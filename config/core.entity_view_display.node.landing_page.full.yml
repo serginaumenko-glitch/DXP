@@ -8,6 +8,7 @@ dependencies:
     - node.type.landing_page
   module:
     - layout_builder
+    - layout_builder_restrictions
     - layout_discovery
     - user
 third_party_settings:
@@ -31,6 +32,47 @@ third_party_settings:
             weight: 0
             additional: {}
         third_party_settings: {}
+  layout_builder_restrictions:
+    allowed_block_categories: {}
+    entity_view_mode_restriction:
+      allowed_layouts:
+        - dxp_one_col
+        - dxp_two_col
+      denylisted_blocks: {}
+      allowlisted_blocks:
+        'Inline blocks':
+          - 'inline_block:hero'
+          - 'inline_block:image_banner'
+          - 'inline_block:card_grid'
+          - 'inline_block:category_cards'
+          - 'inline_block:process_line'
+          - 'inline_block:product_rail'
+          - 'inline_block:metal_tiles'
+          - 'inline_block:text_media'
+          - 'inline_block:stat_strip'
+          - 'inline_block:comparison'
+          - 'inline_block:callout'
+          - 'inline_block:faq'
+          - 'inline_block:service_cards'
+          - 'inline_block:steps'
+          - 'inline_block:paint_showcase'
+          - 'inline_block:cta_band'
+          - 'inline_block:locations'
+          - 'inline_block:contacts'
+          - 'inline_block:lead_form'
+        'Content fields': {}
+        'Chaos Tools': {}
+        DHP: {}
+        Forms: {}
+        Help: {}
+        'Lists (Views)': {}
+        Menus: {}
+        System: {}
+        Navigation: {}
+        core: {}
+        User: {}
+        Views: {}
+      restricted_categories: {}
 id: node.landing_page.full
 targetEntityType: node
 bundle: landing_page
@@ -40,3 +82,4 @@ hidden:
   langcode: true
   layout_builder__layout: true
   links: true
+  search_api_excerpt: true

@@ -1,0 +1,8 @@
+uuid: b80a0225-695d-436e-8fc6-e317a1aae6b7
+langcode: uk
+status: true
+dependencies: {}
+id: hero
+label: 'Перший екран'
+revision: true
+description: 'DHP: Перший екран'

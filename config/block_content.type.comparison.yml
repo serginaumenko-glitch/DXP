@@ -1,0 +1,8 @@
+uuid: 965074a5-cae2-4eb9-8938-66814f4f6cf0
+langcode: uk
+status: true
+dependencies: {}
+id: comparison
+label: 'Порівняння моделей'
+revision: true
+description: 'DHP: Порівняння моделей'

@@ -1,0 +1,19 @@
+uuid: 4b7860df-5cfa-4aa3-a598-33cbc869afec
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - link
+id: block_content.field_link_secondary
+field_name: field_link_secondary
+entity_type: block_content
+type: link
+settings: {}
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

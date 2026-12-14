@@ -1,0 +1,27 @@
+uuid: ea14e5de-48a6-4c07-a685-1180d46059a8
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.card_grid
+    - field.storage.block_content.field_items
+    - paragraphs.paragraphs_type.card_item
+  module:
+    - entity_reference_revisions
+id: block_content.card_grid.field_items
+field_name: field_items
+entity_type: block_content
+bundle: card_grid
+label: Картки
+description: 'До 8 карток.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      card_item: card_item
+    negate: 0
+field_type: entity_reference_revisions

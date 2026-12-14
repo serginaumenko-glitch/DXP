@@ -1,0 +1,23 @@
+uuid: a1c45893-1eb5-4a2a-b87f-8c096d713074
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.steps
+    - field.storage.block_content.field_background
+  module:
+    - options
+id: block_content.steps.field_background
+field_name: field_background
+entity_type: block_content
+bundle: steps
+label: Фон
+description: 'Фон розділу.'
+required: false
+translatable: true
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {}
+field_type: list_string

@@ -1,0 +1,27 @@
+uuid: 934a5421-555b-485f-b21c-815cc865ef0b
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.service_cards
+    - field.storage.block_content.field_items
+    - paragraphs.paragraphs_type.service_item
+  module:
+    - entity_reference_revisions
+id: block_content.service_cards.field_items
+field_name: field_items
+entity_type: block_content
+bundle: service_cards
+label: Послуги
+description: 'До 9 карток.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      service_item: service_item
+    negate: 0
+field_type: entity_reference_revisions

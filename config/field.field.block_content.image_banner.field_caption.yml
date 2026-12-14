@@ -1,0 +1,19 @@
+uuid: eec32bcf-ebf1-4860-b4bd-48c3524e0b35
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.image_banner
+    - field.storage.block_content.field_caption
+id: block_content.image_banner.field_caption
+field_name: field_caption
+entity_type: block_content
+bundle: image_banner
+label: Підпис
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

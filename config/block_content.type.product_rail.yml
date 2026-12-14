@@ -1,0 +1,8 @@
+uuid: a47f25ab-5d05-4b59-b4f6-2920d4f320b5
+langcode: uk
+status: true
+dependencies: {}
+id: product_rail
+label: 'Добірка товарів'
+revision: true
+description: 'DHP: Добірка товарів'

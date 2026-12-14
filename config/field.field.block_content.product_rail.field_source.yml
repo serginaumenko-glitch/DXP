@@ -1,0 +1,23 @@
+uuid: 03530f82-5ce8-4970-86a5-d0e7c94571a5
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.product_rail
+    - field.storage.block_content.field_source
+  module:
+    - options
+id: block_content.product_rail.field_source
+field_name: field_source
+entity_type: block_content
+bundle: product_rail
+label: Джерело
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: popular_equipment
+default_value_callback: ''
+settings: {}
+field_type: list_string

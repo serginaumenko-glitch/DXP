@@ -78,7 +78,7 @@ content:
     third_party_settings: {}
   field_choose_when:
     type: string_textfield
-    weight: 22
+    weight: 25
     region: content
     settings:
       size: 60

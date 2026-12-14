@@ -1,0 +1,20 @@
+uuid: f4aa3071-6349-46d2-9e91-0798da2983ea
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.faq
+    - field.field.block_content.faq.field_background
+    - field.field.block_content.faq.field_heading
+    - field.field.block_content.faq.field_items
+id: block_content.faq.default
+targetEntityType: block_content
+bundle: faq
+mode: default
+content: {}
+hidden:
+  field_background: true
+  field_heading: true
+  field_items: true
+  langcode: true
+  search_api_excerpt: true

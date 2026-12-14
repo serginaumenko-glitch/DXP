@@ -1,0 +1,19 @@
+uuid: 80bcda92-1d67-4806-814b-6804c52c046b
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.text_media
+    - field.storage.block_content.field_heading
+id: block_content.text_media.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: text_media
+label: Заголовок
+description: 'Заголовок розділу. Порожньо: без заголовка.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

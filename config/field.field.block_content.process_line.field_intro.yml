@@ -1,0 +1,24 @@
+uuid: 53805c2a-7104-4408-9e8c-002ad5412c55
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - field.storage.block_content.field_intro
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 300
+id: block_content.process_line.field_intro
+field_name: field_intro
+entity_type: block_content
+bundle: process_line
+label: Вступ
+description: 'Короткий текст під заголовком, 1–2 речення.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

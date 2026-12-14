@@ -1,0 +1,21 @@
+uuid: 205c36ba-4442-40dd-aca8-17ddb810477e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.lead_form
+    - field.storage.block_content.field_need
+  module:
+    - options
+id: block_content.lead_form.field_need
+field_name: field_need
+entity_type: block_content
+bundle: lead_form
+label: 'Що потрібно (за замовчуванням)'
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: list_string

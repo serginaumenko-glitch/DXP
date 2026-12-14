@@ -1,0 +1,22 @@
+uuid: 377e3402-b8fb-466f-b86e-878be5ae312c
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_band
+    - field.field.block_content.cta_band.field_heading
+    - field.field.block_content.cta_band.field_link
+    - field.field.block_content.cta_band.field_show_phone
+    - field.field.block_content.cta_band.field_text
+id: block_content.cta_band.default
+targetEntityType: block_content
+bundle: cta_band
+mode: default
+content: {}
+hidden:
+  field_heading: true
+  field_link: true
+  field_show_phone: true
+  field_text: true
+  langcode: true
+  search_api_excerpt: true

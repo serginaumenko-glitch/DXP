@@ -1,0 +1,10 @@
+<div class="overflow-x-auto rounded-card border border-line">
+  <table class="w-full min-w-[560px] text-left text-sm">
+    <thead class="bg-surface2 text-xs uppercase tracking-wide text-muted"><tr><th class="p-4">{{ 'Модель'|t }}</th><th class="p-4">{{ 'Забір порошку'|t }}</th><th class="p-4">{{ 'Коли обрати'|t }}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+        <tr class="border-t border-line"><td class="p-4 font-semibold"><a href="{{ r.url }}" class="hover:text-primary">{{ r.model }}</a></td><td class="p-4">{{ r.intake }}</td><td class="p-4 text-muted">{{ r.when }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

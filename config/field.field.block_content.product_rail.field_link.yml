@@ -1,0 +1,23 @@
+uuid: 996431a9-f93d-4ec5-bc80-0d1e49474989
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.product_rail
+    - field.storage.block_content.field_link
+  module:
+    - link
+id: block_content.product_rail.field_link
+field_name: field_link
+entity_type: block_content
+bundle: product_rail
+label: 'Посилання «Усі»'
+description: 'Наприклад «Весь каталог» → /katalog-obladnannya'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

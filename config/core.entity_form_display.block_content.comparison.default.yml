@@ -1,0 +1,65 @@
+uuid: 002aef61-1b6d-4bdb-b592-fe0d20512587
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.comparison
+    - field.field.block_content.comparison.field_background
+    - field.field.block_content.comparison.field_heading
+    - field.field.block_content.comparison.field_intro
+    - field.field.block_content.comparison.field_nodes
+    - field.field.block_content.comparison.field_tip
+id: block_content.comparison.default
+targetEntityType: block_content
+bundle: comparison
+mode: default
+content:
+  field_background:
+    type: options_select
+    weight: 50
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_heading:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_intro:
+    type: string_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {}
+  field_nodes:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_tip:
+    type: string_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {}
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {}
+hidden:
+  info: true

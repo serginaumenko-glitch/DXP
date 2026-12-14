@@ -1,0 +1,18 @@
+uuid: 50fde383-0855-43dd-abe6-f198d01a6607
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.field_show_featured
+field_name: field_show_featured
+entity_type: block_content
+type: boolean
+settings: {}
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

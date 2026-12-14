@@ -1,0 +1,36 @@
+uuid: f9768a9f-dbaa-4edc-8f79-a57772f14a44
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.contacts
+    - field.field.block_content.contacts.field_background
+    - field.field.block_content.contacts.field_heading
+id: block_content.contacts.default
+targetEntityType: block_content
+bundle: contacts
+mode: default
+content:
+  field_background:
+    type: options_select
+    weight: 50
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_heading:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {}
+hidden:
+  info: true

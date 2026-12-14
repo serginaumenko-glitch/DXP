@@ -1,0 +1,19 @@
+uuid: 93ec4ce9-fb92-48a9-bf25-4c9b5ef59201
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.metal_tiles
+    - field.storage.block_content.field_heading
+id: block_content.metal_tiles.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: metal_tiles
+label: Заголовок
+description: 'Заголовок розділу. Порожньо: без заголовка.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

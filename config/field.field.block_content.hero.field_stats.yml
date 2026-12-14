@@ -1,0 +1,27 @@
+uuid: e16fab22-a41e-41fb-9a02-9023947124ab
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_stats
+    - paragraphs.paragraphs_type.stat_item
+  module:
+    - entity_reference_revisions
+id: block_content.hero.field_stats
+field_name: field_stats
+entity_type: block_content
+bundle: hero
+label: Показники
+description: 'До 3 показників під кнопками.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      stat_item: stat_item
+    negate: 0
+field_type: entity_reference_revisions

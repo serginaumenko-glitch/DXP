@@ -1,0 +1,19 @@
+uuid: f27a4e0d-27d8-478c-b527-f21d7114c436
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_heading
+id: block_content.paint_showcase.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: paint_showcase
+label: Заголовок
+description: 'Заголовок розділу. Порожньо: без заголовка.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

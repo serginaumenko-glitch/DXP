@@ -1,0 +1,8 @@
+uuid: 44be3cbc-61f5-41be-8f7e-d36ba3ea0ad2
+langcode: uk
+status: true
+dependencies: {}
+id: contacts
+label: Контакти
+revision: true
+description: 'DHP: Контакти'

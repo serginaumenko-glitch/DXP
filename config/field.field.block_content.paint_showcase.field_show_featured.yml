@@ -1,0 +1,23 @@
+uuid: 2c0ee7cb-aed3-4c41-bb37-d35c8d91cf5b
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_show_featured
+id: block_content.paint_showcase.field_show_featured
+field_name: field_show_featured
+entity_type: block_content
+bundle: paint_showcase
+label: 'Показувати фарби з ціною'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: Увімкнено
+  off_label: Вимкнено
+field_type: boolean

@@ -1,0 +1,8 @@
+uuid: 349a2df8-5803-4ab7-8893-ba79724af96f
+langcode: uk
+status: true
+dependencies: {}
+id: service_cards
+label: 'Картки послуг'
+revision: true
+description: 'DHP: Картки послуг'

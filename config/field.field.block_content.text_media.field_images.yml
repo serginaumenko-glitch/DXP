@@ -1,0 +1,24 @@
+uuid: b38e4f5a-107d-4c5a-87df-13ca7455d5bc
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.text_media
+    - field.storage.block_content.field_images
+    - media.type.image
+id: block_content.text_media.field_images
+field_name: field_images
+entity_type: block_content
+bundle: text_media
+label: Зображення
+description: 'До 3 зображень.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference
