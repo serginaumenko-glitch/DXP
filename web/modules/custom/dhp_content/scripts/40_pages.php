@@ -1,6 +1,6 @@
 <?php
 // Skipped when the pages already exist (content is never overwritten).
-if (preg_match('#^/node/\d+$#', \Drupal::service('path_alias.manager')->getPathByAlias('/golovna'))) {
+if (preg_match('#^/node/\d+$#', \Drupal::service('path_alias.manager')->getPathByAlias('/home'))) {
   echo "Landing pages exist, skipping\n";
   return;
 }
@@ -54,20 +54,20 @@ $page = function (string $title, string $alias, array $blocks) use ($uuid) {
   return $node;
 };
 
-$home = $page('Головна', '/golovna', [
+$home = $page('Головна', '/home', [
   ['hero', ['field_eyebrow' => 'Хімія власних рецептур · обладнання Gema', 'field_heading' => 'Покриття тримається, коли метал підготовлено правильно',
     'field_text' => 'Знежирення, фосфатування й пасивація від ДХП, гальванічні процеси, порошкові фарби та швейцарське обладнання Gema для нанесення. Підбираємо процес під ваш метал і вашу лінію.',
-    'field_link' => $link('Підібрати хімію', '/katalog-khimiyi'), 'field_link_secondary' => $link('Обладнання Gema', '/obladnannya-gema'),
+    'field_link' => $link('Підібрати хімію', '/chemistry-catalog'), 'field_link_secondary' => $link('Обладнання Gema', '/gema-equipment'),
     'field_stats' => [$stat('Метали', 'Fe · Al · Zn'), $stat('Полімеризація', '180–200°C'), $stat('Фосфатний шар', '0,4–1 г/м²')]]],
   ['card_grid', ['field_heading' => 'Усе для лінії фарбування з одних рук', 'field_columns' => '4', 'field_items' => [
-    $card('Обладнання Gema', 'Ручні установки OptiFlex, пістолети, автоматика, кабіни та запчастини', 'OptiFlex · OptiCenter · MagicCylinder', '/obladnannya-gema'),
-    $card('Хімія підготовки', 'Знежирення, фосфатування, активація та пасивація перед фарбуванням', 'FLUTEC · FLUPASS · STANDART', '/katalog-khimiyi?direction=pidhotovka'),
-    $card('Гальваніка', 'Цинкування, пасивація цинку, мідь-нікель-хром, анодування', 'LOKOS · BRIGHTZINC · BLUTONE', '/katalog-khimiyi?direction=galvanika'),
-    $card('Порошкові фарби', 'Фарби власного виробництва за каталогом RAL', 'RAL 9005 муар · 220 грн/кг', '/poroshkovi-farby'),
+    $card('Обладнання Gema', 'Ручні установки OptiFlex, пістолети, автоматика, кабіни та запчастини', 'OptiFlex · OptiCenter · MagicCylinder', '/gema-equipment'),
+    $card('Хімія підготовки', 'Знежирення, фосфатування, активація та пасивація перед фарбуванням', 'FLUTEC · FLUPASS · STANDART', '/chemistry-catalog?direction=pidgotovka-pid-farbuvannya'),
+    $card('Гальваніка', 'Цинкування, пасивація цинку, мідь-нікель-хром, анодування', 'LOKOS · BRIGHTZINC · BLUTONE', '/chemistry-catalog?direction=galvanika'),
+    $card('Порошкові фарби', 'Фарби власного виробництва за каталогом RAL', 'RAL 9005 муар · 220 грн/кг', '/powder-paints'),
   ]]],
   ['process_line', ['field_heading' => 'Лінія підготовки сталі перед порошковим фарбуванням', 'field_intro' => 'П’ять етапів, на кожному з яких у нас є препарат або обладнання. Натисніть етап, щоб побачити, чим його виконати.', 'field_show_products' => 1, 'field_background' => 'surface']],
-  ['product_rail', ['field_heading' => 'Популярне обладнання', 'field_source' => 'popular_equipment', 'field_link' => $link('Весь каталог', '/katalog-obladnannya')]],
-  ['product_rail', ['field_heading' => 'Запчастини Gema за артикулом', 'field_source' => 'spare_parts', 'field_link' => $link('Усі запчастини', '/katalog-obladnannya?category=zapchastyny'), 'field_background' => 'surface']],
+  ['product_rail', ['field_heading' => 'Популярне обладнання', 'field_source' => 'popular_equipment', 'field_link' => $link('Весь каталог', '/equipment-catalog')]],
+  ['product_rail', ['field_heading' => 'Запчастини Gema за артикулом', 'field_source' => 'spare_parts', 'field_link' => $link('Усі запчастини', '/equipment-catalog?category=zapchastini'), 'field_background' => 'surface']],
   ['text_media', ['field_heading' => 'Препарати ДХП виробляються в Дніпрі', 'field_text' => 'Лінійки FLUTEC, FLUPASS, LOKOS, FLUSTRIP і STANDART — це рецептури Дніпрохімпрому. Тому ми підбираємо режими й сумісні препарати під ваш метал і обладнання.',
     'field_features' => [
       $p('feature_item', ['field_feature_lead' => 'Технологічна підтримка.', 'field_text' => 'Порадимо режими та послідовність ванн.']),
@@ -76,27 +76,27 @@ $home = $page('Головна', '/golovna', [
       $p('feature_item', ['field_feature_lead' => 'Контроль ванн.', 'field_text' => 'pH-метри та тестери якості води в каталозі.']),
     ]]],
   ['metal_tiles', ['field_heading' => 'Препарати за металом і процесом', 'field_intro' => 'З яким металом працюєте?', 'field_background' => 'surface']],
-  ['product_rail', ['field_heading' => 'Хімія ДХП', 'field_source' => 'chemistry', 'field_link' => $link('Каталог хімії', '/katalog-khimiyi')]],
-  ['paint_showcase', ['field_heading' => 'Фарби Dniprohimprom за каталогом RAL', 'field_intro' => 'Полімерне покриття для металевих виробів, для зовнішніх і внутрішніх робіт. Полімеризація 180–200°C, 10–15 хвилин, витрата 80–120 г/м².', 'field_show_featured' => 1, 'field_show_ral' => 0, 'field_link' => $link('Усі фарби', '/poroshkovi-farby'), 'field_background' => 'surface']],
+  ['product_rail', ['field_heading' => 'Хімія ДХП', 'field_source' => 'chemistry', 'field_link' => $link('Каталог хімії', '/chemistry-catalog')]],
+  ['paint_showcase', ['field_heading' => 'Фарби Dniprohimprom за каталогом RAL', 'field_intro' => 'Полімерне покриття для металевих виробів, для зовнішніх і внутрішніх робіт. Полімеризація 180–200°C, 10–15 хвилин, витрата 80–120 г/м².', 'field_show_featured' => 1, 'field_show_ral' => 0, 'field_link' => $link('Усі фарби', '/powder-paints'), 'field_background' => 'surface']],
   $cta('Не впевнені, який процес вам потрібен?', 'Опишіть метал, деталі й обсяги. Технолог ДХП запропонує препарати, режими та обладнання.'),
 ]);
 
-$page('Обладнання Gema', '/obladnannya-gema', [
+$page('Обладнання Gema', '/gema-equipment', [
   ['hero', ['field_eyebrow' => 'Gema Switzerland GmbH', 'field_heading' => 'Обладнання Gema для порошкового фарбування',
     'field_text' => 'Ручні установки OptiFlex Pro, пістолети й блоки керування, автоматичні системи, кабіни та оригінальні запчастини. Допоможемо обрати модель під ваші деталі, обсяги й частоту зміни кольору.',
-    'field_link' => $link('Каталог обладнання', '/katalog-obladnannya'), 'field_link_secondary' => $link('Запит ціни', '/kontakty#zayavka')]],
+    'field_link' => $link('Каталог обладнання', '/equipment-catalog'), 'field_link_secondary' => $link('Запит ціни', '/contacts#request')]],
   ['category_cards', ['field_heading' => 'Що шукаєте?', 'field_vocabulary' => 'equipment_category']],
   ['comparison', ['field_heading' => 'Яку OptiFlex Pro обрати', 'field_intro' => 'Головна різниця між моделями — звідки установка забирає порошок. Від цього залежить швидкість зміни кольору і те, скільки порошку йде в роботу за зміну.', 'field_tip' => 'Якщо змінюєте колір більше 3–4 разів на день, обирайте забір з коробки — B або Q.', 'field_background' => 'surface']],
-  ['product_rail', ['field_heading' => 'OptiFlex Pro', 'field_source' => 'popular_equipment', 'field_link' => $link('Усі ручні установки', '/katalog-obladnannya?category=ruchni-ustanovky')]],
-  ['text_media', ['field_heading' => 'Автоматичні лінії Gema', 'field_text' => 'Кабіни MagicCylinder з EquiFlow, порошкові центри OptiCenter, вертикальні маніпулятори серії ZA та системи керування. Допоможемо підібрати компоненти для вашої лінії.', 'field_button' => $link('Автоматика в каталозі', '/katalog-obladnannya?category=avtomatyka'), 'field_background' => 'surface']],
-  ['product_rail', ['field_heading' => 'Оригінальні запчастини за артикулом', 'field_intro' => 'Форсунки, втулки інжекторів, електроди й шланги для пістолетів OptiSelect і установок OptiFlex. Назвіть артикул — перевіримо наявність.', 'field_source' => 'spare_parts', 'field_link' => $link('Усі запчастини', '/katalog-obladnannya?category=zapchastyny')]],
+  ['product_rail', ['field_heading' => 'OptiFlex Pro', 'field_source' => 'popular_equipment', 'field_link' => $link('Усі ручні установки', '/equipment-catalog?category=ruchni-ustanovki')]],
+  ['text_media', ['field_heading' => 'Автоматичні лінії Gema', 'field_text' => 'Кабіни MagicCylinder з EquiFlow, порошкові центри OptiCenter, вертикальні маніпулятори серії ZA та системи керування. Допоможемо підібрати компоненти для вашої лінії.', 'field_button' => $link('Автоматика в каталозі', '/equipment-catalog?category=avtomatika'), 'field_background' => 'surface']],
+  ['product_rail', ['field_heading' => 'Оригінальні запчастини за артикулом', 'field_intro' => 'Форсунки, втулки інжекторів, електроди й шланги для пістолетів OptiSelect і установок OptiFlex. Назвіть артикул — перевіримо наявність.', 'field_source' => 'spare_parts', 'field_link' => $link('Усі запчастини', '/equipment-catalog?category=zapchastini')]],
   $cta('Потрібна консультація з вибору?', 'Опишіть деталі, обсяги й кабіну — порівняємо моделі та надішлемо пропозицію.'),
 ]);
 
-$page('Хімія', '/khimiya', [
+$page('Хімія', '/chemistry', [
   ['hero', ['field_eyebrow' => 'Власні рецептури ДХП', 'field_heading' => 'Хімія для підготовки поверхні металу',
     'field_text' => 'Препарати для знежирення, фосфатування, активації й пасивації перед фарбуванням, гальванічні процеси, підготовка до гарячого цинкування та зняття фарб.',
-    'field_link' => $link('Каталог хімії', '/katalog-khimiyi'), 'field_link_secondary' => $link('Запитати технолога', '/kontakty#zayavka')]],
+    'field_link' => $link('Каталог хімії', '/chemistry-catalog'), 'field_link_secondary' => $link('Запитати технолога', '/contacts#request')]],
   ['category_cards', ['field_heading' => 'Оберіть задачу', 'field_vocabulary' => 'chem_direction']],
   ['process_line', ['field_heading' => 'Лінія підготовки сталі перед порошковим фарбуванням', 'field_intro' => 'Типова послідовність для сталевих деталей. Для алюмінію та оцинковки набір ванн інший — підкажемо під ваш метал.', 'field_show_products' => 1, 'field_background' => 'surface']],
   ['callout', ['field_label' => 'Порада технолога', 'field_text' => 'Між хімічними ваннами — промивка водою. Контролюйте pH та якість води портативними приладами з нашого каталогу: pH-метр AZ-86021, тестер AZ86031.']],
@@ -110,10 +110,10 @@ $page('Хімія', '/khimiya', [
   $cta('Не впевнені, який процес вам потрібен?', 'Опишіть метал, деталі й обсяги. Технолог ДХП запропонує препарати, режими та обладнання.'),
 ]);
 
-$page('Порошкові фарби', '/poroshkovi-farby', [
+$page('Порошкові фарби', '/powder-paints', [
   ['hero', ['field_eyebrow' => 'Dniprohimprom', 'field_heading' => 'Порошкові фарби за каталогом RAL',
     'field_text' => 'Високоякісне полімерне покриття для металевих виробів: стійкий захисний шар, що протистоїть механічним пошкодженням і корозії. Для зовнішніх і внутрішніх робіт.',
-    'field_link' => $link('Запитати ціну', '/kontakty#zayavka')]],
+    'field_link' => $link('Запитати ціну', '/contacts#request')]],
   ['stat_strip', ['field_items' => [$stat('Полімеризація', '180–200°C'), $stat('Час запікання', '10–15 хв'), $stat('Витрата', '80–120 г/м²'), $stat('Застосування', 'зовні та всередині')]]],
   ['paint_showcase', ['field_heading' => 'Фарби з ціною', 'field_show_featured' => 1, 'field_show_ral' => 0]],
   ['paint_showcase', ['field_heading' => 'Популярні кольори RAL', 'field_intro' => 'Ціну на ці кольори уточнюйте в менеджера. Відтінок на екрані наближений — для точного підбору використовуйте фізичний віяло-каталог RAL.', 'field_show_featured' => 0, 'field_show_ral' => 1, 'field_background' => 'surface']],
@@ -122,10 +122,10 @@ $page('Порошкові фарби', '/poroshkovi-farby', [
   $cta('Підберемо фарбу й підготовку разом', 'Опишіть виріб і умови експлуатації. Запропонуємо колір, фактуру та препарати для підготовки.'),
 ]);
 
-$page('Сервіс', '/servis', [
+$page('Сервіс', '/service', [
   ['hero', ['field_eyebrow' => 'Обладнання Gema', 'field_heading' => 'Сервіс, ремонт і налаштування обладнання Gema',
     'field_text' => 'Ремонтуємо ручні установки й пістолети, замінюємо зношені форсунки, втулки та електроди, допомагаємо налаштувати режими нанесення під ваші деталі й порошки.',
-    'field_link' => $link('Заявка на сервіс', '#zayavka-servis')]],
+    'field_link' => $link('Заявка на сервіс', '#service-request')]],
   ['service_cards', ['field_heading' => 'Чим допомагаємо', 'field_items' => [
     $service('wrench', 'Діагностика й ремонт', 'Ручні установки OptiFlex, пістолети OptiSelect, блоки керування OptiStar, інжектори OptiFlow.'),
     $service('parts', 'Заміна зношених деталей', 'Форсунки, втулки інжекторів PTFE, електроди, шланги подачі порошку за артикулом Gema.'),
@@ -140,28 +140,28 @@ $page('Сервіс', '/servis', [
     $step('Погодження', 'Узгоджуємо вартість і строки до початку робіт.'),
     $step('Ремонт і перевірка', 'Ремонтуємо, перевіряємо роботу й повертаємо обладнання.'),
   ]]],
-  ['lead_form', ['field_heading' => 'Опишіть, що сталося', 'field_text' => 'Вкажіть модель і симптоми: не заряджає, нерівна подача, зношена форсунка тощо.', 'field_anchor' => 'zayavka-servis', 'field_need' => 'service']],
+  ['lead_form', ['field_heading' => 'Опишіть, що сталося', 'field_text' => 'Вкажіть модель і симптоми: не заряджає, нерівна подача, зношена форсунка тощо.', 'field_anchor' => 'service-request', 'field_need' => 'service']],
 ]);
 
-$page('Про компанію', '/pro-kompaniyu', [
+$page('Про компанію', '/about', [
   ['hero', ['field_eyebrow' => 'Дніпрохімпром · ДХП', 'field_heading' => 'Експерт з антикорозійного захисту та фарбувального обладнання',
     'field_text' => 'Наша спеціалізація охоплює повний цикл підготовки та покриття поверхонь: від препаратів власних рецептур — знежирення, пасивація, інгібітори — до впровадження обладнання для порошкового фарбування.',
-    'field_link' => $link('Контакти', '/kontakty')]],
+    'field_link' => $link('Контакти', '/contacts')]],
   ['card_grid', ['field_heading' => 'Чотири напрямки, одна система', 'field_columns' => '4', 'field_items' => [
-    $card('Хімія власних рецептур', 'FLUTEC, FLUPASS, LOKOS, STANDART, FLUSTRIP: знежирення, фосфатування, активація, пасивація, зняття фарб.', '', '/khimiya'),
-    $card('Гальванічні технології', 'Знежирення, травлення, цинкування, пасивація цинку, мідь-нікель-хром, анодування алюмінію.', '', '/katalog-khimiyi?direction=galvanika'),
-    $card('Обладнання Gema', 'Ручні установки OptiFlex Pro, компоненти, автоматичні системи, кабіни та запчастини.', '', '/obladnannya-gema'),
-    $card('Порошкові фарби', 'Фарби Dniprohimprom за каталогом RAL і власний завод порошкових покриттів на етапі проєктування.', '', '/poroshkovi-farby'),
+    $card('Хімія власних рецептур', 'FLUTEC, FLUPASS, LOKOS, STANDART, FLUSTRIP: знежирення, фосфатування, активація, пасивація, зняття фарб.', '', '/chemistry'),
+    $card('Гальванічні технології', 'Знежирення, травлення, цинкування, пасивація цинку, мідь-нікель-хром, анодування алюмінію.', '', '/chemistry-catalog?direction=galvanika'),
+    $card('Обладнання Gema', 'Ручні установки OptiFlex Pro, компоненти, автоматичні системи, кабіни та запчастини.', '', '/gema-equipment'),
+    $card('Порошкові фарби', 'Фарби Dniprohimprom за каталогом RAL і власний завод порошкових покриттів на етапі проєктування.', '', '/powder-paints'),
   ]]],
   ['locations', ['field_heading' => 'Дві локації', 'field_background' => 'surface']],
   $cta('Працюймо разом', 'Розкажіть про ваше виробництво. Запропонуємо препарати, обладнання й фарби, що працюють як одна система.'),
 ]);
 
-$page('Контакти', '/kontakty', [
+$page('Контакти', '/contacts', [
   ['hero', ['field_heading' => 'Контакти', 'field_text' => 'Зателефонуйте, напишіть у Viber чи Telegram або залиште заявку — підберемо препарати, обладнання чи запчастини.']],
   ['contacts', []],
   ['locations', ['field_heading' => 'Адреси', 'field_background' => 'surface']],
-  ['lead_form', ['field_heading' => 'Розкажіть про задачу', 'field_text' => 'Метал, деталі, обсяги, модель обладнання або артикул — що знаєте.', 'field_anchor' => 'zayavka']],
+  ['lead_form', ['field_heading' => 'Розкажіть про задачу', 'field_text' => 'Метал, деталі, обсяги, модель обладнання або артикул — що знаєте.', 'field_anchor' => 'request']],
 ]);
 
 \Drupal::configFactory()->getEditable('system.site')->set('page.front', '/node/' . $home->id())->save();

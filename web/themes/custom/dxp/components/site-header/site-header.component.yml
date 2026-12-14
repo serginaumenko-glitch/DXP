@@ -30,7 +30,7 @@ props:
     consult_url:
       type: string
       title: Consultation URL
-      default: /kontakty#zayavka
+      default: /contacts#request
 libraryOverrides:
   dependencies:
     - core/drupal

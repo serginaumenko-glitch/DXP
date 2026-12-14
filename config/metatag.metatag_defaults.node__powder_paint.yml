@@ -7,4 +7,4 @@ label: 'Вміст: Порошкова фарба'
 tags:
   title: 'RAL [node:field_ral_code] [node:title] | [site:name]'
   robots: 'noindex, follow'
-  canonical_url: '[site:url]poroshkovi-farby'
+  canonical_url: '[site:url]powder-paints'

@@ -9,3 +9,4 @@ dependencies:
   - drupal:taxonomy
   - dhp_site:dhp_site
   - drupal:layout_builder
+  - pathauto:pathauto

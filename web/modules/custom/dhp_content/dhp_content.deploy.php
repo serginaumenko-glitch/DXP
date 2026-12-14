@@ -10,6 +10,8 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Entity\RevisionableInterface;
+use Drupal\dhp_catalog\TermSlug;
 use Drupal\dhp_content\ContentImporter;
 
 /**
@@ -23,4 +25,182 @@ function dhp_content_deploy_initial_content(): string {
   echo implode("\n", \Drupal::service(ContentImporter::class)->import()), "\n";
   require $dir . '/40_pages.php';
   return trim((string) ob_get_clean());
+}
+
+/**
+ * English URLs: aliases, anchors and stored links.
+ *
+ * Old aliases get 301 redirects (redirect module, auto_redirect). Runs after
+ * config import, so the new pathauto patterns and view paths are in place.
+ */
+function dhp_content_deploy_english_urls(): string {
+  $etm = \Drupal::entityTypeManager();
+  $log = [];
+
+  // Landing page aliases (set by hand, not by pathauto).
+  $pages = [
+    '/golovna' => '/home',
+    '/obladnannya-gema' => '/gema-equipment',
+    '/khimiya' => '/chemistry',
+    '/poroshkovi-farby' => '/powder-paints',
+    '/servis' => '/service',
+    '/pro-kompaniyu' => '/about',
+    '/kontakty' => '/contacts',
+  ];
+  foreach ($pages as $old => $new) {
+    foreach ($etm->getStorage('path_alias')->loadByProperties(['alias' => $old]) as $alias) {
+      $alias->setAlias($new)->save();
+      $log[] = "$old -> $new";
+    }
+  }
+
+  // Links stored in menus, inline blocks and paragraphs: the landing page
+  // path is mapped as a whole, then catalog paths and anchors.
+  $replace = [
+    '/katalog-obladnannya' => '/equipment-catalog',
+    '/katalog-khimiyi' => '/chemistry-catalog',
+    '#zayavka-servis' => '#service-request',
+    '#zayavka' => '#request',
+    '#pidbir' => '#compare',
+  ];
+  $fix = function (?string $uri) use ($pages, $replace): ?string {
+    if ($uri === NULL || !str_starts_with($uri, 'internal:')) {
+      return $uri;
+    }
+    $path = substr($uri, 9);
+    $path = preg_replace_callback('#^/[a-z-]+(?=$|[?\#])#', fn($m) => $pages[$m[0]] ?? $m[0], $path);
+    return 'internal:' . strtr($path, $replace);
+  };
+  $fields = \Drupal::service('entity_field.manager');
+  foreach (['menu_link_content', 'block_content', 'paragraph'] as $et) {
+    $link_fields = $anchor_fields = [];
+    foreach ($fields->getFieldStorageDefinitions($et) as $name => $def) {
+      if ($def->getType() === 'link') {
+        $link_fields[] = $name;
+      }
+    }
+    if ($et === 'block_content') {
+      $anchor_fields[] = 'field_anchor';
+    }
+    $storage = $etm->getStorage($et);
+    $count = 0;
+    foreach ($storage->loadMultiple() as $entity) {
+      $changed = FALSE;
+      foreach ($link_fields as $name) {
+        if (!$entity->hasField($name)) {
+          continue;
+        }
+        foreach ($entity->get($name) as $item) {
+          $new = $fix($item->uri);
+          if ($new !== $item->uri) {
+            $item->uri = $new;
+            $changed = TRUE;
+          }
+        }
+      }
+      foreach ($anchor_fields as $name) {
+        if ($entity->hasField($name) && ($v = $entity->get($name)->value) && ($new = ['zayavka' => 'request', 'zayavka-servis' => 'service-request'][$v] ?? NULL)) {
+          $entity->set($name, $new);
+          $changed = TRUE;
+        }
+      }
+      if ($changed) {
+        // Same revision: layouts and paragraph parents keep their references.
+        if ($entity instanceof RevisionableInterface) {
+          $entity->setNewRevision(FALSE);
+        }
+        $entity->save();
+        $count++;
+      }
+    }
+    $log[] = "$et: $count updated";
+  }
+
+  // Product aliases from the new pathauto patterns (old ones redirect).
+  $generator = \Drupal::service('pathauto.generator');
+  $nodes = $etm->getStorage('node')->loadByProperties(['type' => ['equipment', 'chemical', 'spare_part', 'powder_paint']]);
+  foreach ($nodes as $node) {
+    $generator->updateEntityAlias($node, 'bulkupdate');
+  }
+  $log[] = count($nodes) . ' product aliases regenerated';
+
+  // Catalog views are routes, not aliases: redirect the old paths by hand.
+  if (\Drupal::moduleHandler()->moduleExists('redirect')) {
+    $redirects = $etm->getStorage('redirect');
+    foreach (['katalog-obladnannya' => '/equipment-catalog', 'katalog-khimiyi' => '/chemistry-catalog'] as $from => $to) {
+      if (!$redirects->loadByProperties(['redirect_source__path' => $from])) {
+        $redirects->create(['redirect_source' => $from, 'redirect_redirect' => "internal:$to", 'status_code' => 301, 'language' => 'und'])->save();
+        $log[] = "redirect /$from -> $to";
+      }
+    }
+  }
+
+  return implode("\n", $log);
+}
+
+/**
+ * Catalog filter slugs come from term names: ?category=ruchni-ustanovki.
+ *
+ * Rewrites stored links that use the earlier field_slug values (Ukrainian
+ * or English) to TermSlug. Runs after english_urls.
+ */
+function dhp_content_deploy_term_slugs(): string {
+  $old = [
+    'category' => [
+      'Ручні установки' => ['ruchni-ustanovky', 'manual'],
+      'Компоненти' => ['komponenty', 'components'],
+      'Автоматика' => ['avtomatyka', 'automation'],
+      'Кабіни' => ['kabiny', 'booths'],
+      'Запчастини' => ['zapchastyny', 'spare-parts'],
+    ],
+    'direction' => [
+      'Підготовка під фарбування' => ['pidhotovka', 'pretreatment'],
+      'Гальваніка' => ['galvanika', 'electroplating'],
+      'Перед гарячим цинкуванням' => ['garyachyi-tsynk', 'hot-dip'],
+      'Зняття фарб' => ['znyattya-farb', 'paint-stripping'],
+    ],
+  ];
+  $map = [];
+  foreach ($old as $key => $terms) {
+    foreach ($terms as $name => $slugs) {
+      foreach ($slugs as $slug) {
+        $map[$key][$slug] = TermSlug::fromName($name);
+      }
+    }
+  }
+  $fix = function (string $uri) use ($map): string {
+    return preg_replace_callback('#([?&])(category|direction)=([a-z0-9-]+)#', fn($m) => $m[1] . $m[2] . '=' . ($map[$m[2]][$m[3]] ?? $m[3]), $uri);
+  };
+
+  $etm = \Drupal::entityTypeManager();
+  $fields = \Drupal::service('entity_field.manager');
+  $log = [];
+  foreach (['menu_link_content', 'block_content', 'paragraph'] as $et) {
+    $link_fields = array_keys(array_filter($fields->getFieldStorageDefinitions($et), fn($d) => $d->getType() === 'link'));
+    $count = 0;
+    foreach ($etm->getStorage($et)->loadMultiple() as $entity) {
+      $changed = FALSE;
+      foreach ($link_fields as $name) {
+        if (!$entity->hasField($name)) {
+          continue;
+        }
+        foreach ($entity->get($name) as $item) {
+          if ($item->uri && ($new = $fix($item->uri)) !== $item->uri) {
+            $item->uri = $new;
+            $changed = TRUE;
+          }
+        }
+      }
+      if ($changed) {
+        // Same revision: layouts and paragraph parents keep their references.
+        if ($entity instanceof RevisionableInterface) {
+          $entity->setNewRevision(FALSE);
+        }
+        $entity->save();
+        $count++;
+      }
+    }
+    $log[] = "$et: $count updated";
+  }
+  return implode("\n", $log);
 }

@@ -99,7 +99,7 @@ final class DhpSiteHooks {
           'menu' => [],
           'front_url' => '/',
           'search_url' => '/search',
-          'consult_url' => '/kontakty#zayavka',
+          'consult_url' => '/contacts#request',
         ],
       ],
       'dhp_site_footer' => [

@@ -9,6 +9,7 @@ use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Hook\Order\Order;
 use Drupal\dhp_catalog\ProductData;
+use Drupal\dhp_catalog\TermSlug;
 use Drupal\node\NodeInterface;
 use Drupal\views\ViewExecutable;
 
@@ -39,14 +40,14 @@ final class DhpCatalogViewHooks {
   /**
    * Implements hook_node_presave(): spare parts always sit in «Запчастини».
    *
-   * Lets the equipment catalog filter ?category=zapchastyny find them.
+   * Lets the equipment catalog filter ?category=zapchastini find them.
    */
   #[Hook('node_presave')]
   public function nodePresave(NodeInterface $node): void {
     if ($node->bundle() !== 'spare_part' || !$node->hasField('field_category') || !$node->get('field_category')->isEmpty()) {
       return;
     }
-    $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'equipment_category', 'field_slug' => 'zapchastyny']);
+    $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'equipment_category', 'name' => 'Запчастини']);
     if ($terms) {
       $node->set('field_category', reset($terms));
     }
@@ -56,7 +57,9 @@ final class DhpCatalogViewHooks {
   /**
    * Implements hook_views_pre_view(): catalog filters accept term slugs.
    *
-   * Menu links use readable URLs (?category=ruchni-ustanovky,
+   * The slug is the transliterated term name (TermSlug).
+   *
+   * Menu links use readable URLs (?category=ruchni-ustanovki,
    * ?direction=galvanika); the exposed filters need term IDs.
    */
   #[Hook('views_pre_view')]
@@ -68,9 +71,9 @@ final class DhpCatalogViewHooks {
     $input = $view->getExposedInput();
     foreach ($map as $key => $vid) {
       if (!empty($input[$key]) && is_string($input[$key]) && !ctype_digit($input[$key])) {
-        $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => $vid, 'field_slug' => $input[$key]]);
-        if ($terms) {
-          $input[$key] = (string) reset($terms)->id();
+        $tid = TermSlug::find($vid, $input[$key]);
+        if ($tid) {
+          $input[$key] = (string) $tid;
         }
         else {
           // Unknown slug (old or mistyped link): show the unfiltered list.
@@ -86,22 +89,12 @@ final class DhpCatalogViewHooks {
   /**
    * Implements hook_preprocess_HOOK() for bef_links.
    *
-   * Filter chips link to readable URLs: ?category=ruchni-ustanovky instead
+   * Filter chips link to readable URLs: ?category=ruchni-ustanovki instead
    * of ?category=1 (slugs are turned back into IDs in viewsPreView()).
    */
   #[Hook('preprocess_bef_links', order: Order::Last)]
   public function preprocessBefLinks(array &$variables): void {
-    static $slugs = NULL;
-    if ($slugs === NULL) {
-      $slugs = [];
-      foreach (['category' => 'equipment_category', 'direction' => 'chem_direction'] as $key => $vid) {
-        foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => $vid]) as $term) {
-          if ($slug = $term->get('field_slug')->value) {
-            $slugs[$key][$term->id()] = $slug;
-          }
-        }
-      }
-    }
+    $slugs = ['category' => TermSlug::map('equipment_category'), 'direction' => TermSlug::map('chem_direction')];
     foreach ($variables['links'] ?? [] as $value => $link) {
       $url = $link['#attributes']['data-url'] ?? NULL;
       if (!$url || !str_contains($url, '?')) {

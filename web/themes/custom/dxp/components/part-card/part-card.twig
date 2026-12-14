@@ -8,7 +8,7 @@
       <span class="num font-mono text-sm text-muted">{{ 'арт.'|t }} {{ article }}</span>
       <h3 class="mt-1 font-display text-lg font-semibold leading-snug"><a href="{{ url }}" class="hover:text-primary">{{ title }}</a></h3>
       {% if compatibility %}<p class="mt-1 text-sm text-muted">{{ compatibility }}</p>{% endif %}
-      <div class="mt-auto pt-5"><a href="{{ request_url|default('/kontakty#zayavka') }}" class="block rounded-card border border-line px-4 py-2.5 text-center text-sm font-semibold hover:border-ink">{{ 'Перевірити наявність'|t }}</a></div>
+      <div class="mt-auto pt-5"><a href="{{ request_url|default('/contacts#request') }}" class="block rounded-card border border-line px-4 py-2.5 text-center text-sm font-semibold hover:border-ink">{{ 'Перевірити наявність'|t }}</a></div>
     </div>
   </article>
 {% else %}

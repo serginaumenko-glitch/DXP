@@ -12,7 +12,7 @@ field_name: field_link
 entity_type: block_content
 bundle: cta_band
 label: Кнопка
-description: 'Порожньо: «Залишити заявку» → /kontakty#zayavka'
+description: 'Порожньо: «Залишити заявку» → /contacts#request'
 required: false
 translatable: true
 default_value: {}

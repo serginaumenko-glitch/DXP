@@ -118,12 +118,12 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
 
       case 'body':
         $body = $this->products->body($node, $cache);
-        return $body ? $c('dxp:product-section', ['id' => 'opys', 'title' => 'Опис'], ['content' => $c('dxp:product-body', $body)]) : [];
+        return $body ? $c('dxp:product-section', ['id' => 'description', 'title' => 'Опис'], ['content' => $c('dxp:product-body', $body)]) : [];
 
       case 'specs':
         $rows = $this->products->specs($node, $cache);
         $title = $node->bundle() === 'chemical' ? 'Параметри процесу' : 'Технічні характеристики';
-        return $rows ? $c('dxp:product-section', ['id' => 'kharakterystyky', 'title' => $title], ['content' => $c('dxp:spec-table', ['rows' => $rows, 'caption' => $title])]) : [];
+        return $rows ? $c('dxp:product-section', ['id' => 'specs', 'title' => $title], ['content' => $c('dxp:spec-table', ['rows' => $rows, 'caption' => $title])]) : [];
 
       case 'related':
         $build = [];
@@ -142,7 +142,7 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
 
       case 'cta':
         $contacts = $this->siteData->contacts($cache);
-        return $c('dxp:product-section', ['id' => 'zapyt'], ['content' => $c('dxp:cta-band', [
+        return $c('dxp:product-section', ['id' => 'quote'], ['content' => $c('dxp:cta-band', [
           'title' => $this->t('Запит ціни: @name', ['@name' => $node->label()])->__toString(),
           'text' => (string) $this->t('Опишіть задачу: метал, деталі, обсяги. Надішлемо пропозицію та технічні дані.'),
           'button_title' => (string) $this->t('Надіслати запит'),

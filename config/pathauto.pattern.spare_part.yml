@@ -9,7 +9,7 @@ dependencies:
 id: spare_part
 label: 'Запчастина Gema'
 type: 'canonical_entities:node'
-pattern: '/zapchastyny/[node:field_article]'
+pattern: '/spare-parts/[node:field_article]'
 selection_criteria:
   b98b6a3f-0440-45d4-b78e-0c442f27b591:
     id: 'entity_bundle:node'

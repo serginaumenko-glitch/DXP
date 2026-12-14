@@ -9,7 +9,7 @@ dependencies:
 id: equipment
 label: 'Обладнання Gema'
 type: 'canonical_entities:node'
-pattern: '/obladnannya/[node:title]'
+pattern: '/equipment/[node:title]'
 selection_criteria:
   d0ba6341-38bf-45ec-b16b-1a095d77ca1f:
     id: 'entity_bundle:node'

@@ -10,6 +10,6 @@
       <ul class="mt-4 grid gap-1.5 text-sm text-muted">{% for b in bullets %}<li>{{ b.text }}</li>{% endfor %}</ul>
     {% endif %}
     {% if price %}<p class="num mt-auto pt-6 font-display text-4xl font-semibold">{{ price }} <span class="text-base font-normal text-muted">{{ unit|default('грн/кг'|t) }}</span></p>{% endif %}
-    <a href="{{ order_url|default('/kontakty#zayavka') }}" class="mt-4 rounded-card bg-primary px-4 py-3 text-center font-semibold text-primary-ink hover:opacity-90">{{ 'Замовити'|t }}</a>
+    <a href="{{ order_url|default('/contacts#request') }}" class="mt-4 rounded-card bg-primary px-4 py-3 text-center font-semibold text-primary-ink hover:opacity-90">{{ 'Замовити'|t }}</a>
   </div>
 </article>

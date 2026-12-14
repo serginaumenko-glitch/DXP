@@ -9,6 +9,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\dhp_catalog\ProductData;
+use Drupal\dhp_catalog\TermSlug;
 use Drupal\dhp_leads\Form\LeadForm;
 use Drupal\dhp_site\SiteData;
 use Drupal\media\MediaInterface;
@@ -140,14 +141,14 @@ final class BlockData {
       $terms = $this->entityTypeManager->getStorage('taxonomy_term')->loadTree($vid, 0, 1, TRUE);
     }
     $cache->addCacheTags(['taxonomy_term_list:' . $vid, 'node_list']);
-    [$path, $key, $field] = $vid === 'chem_direction' ? ['/katalog-khimiyi', 'direction', 'field_direction'] : ['/katalog-obladnannya', 'category', 'field_category'];
+    [$path, $key, $field] = $vid === 'chem_direction' ? ['/chemistry-catalog', 'direction', 'field_direction'] : ['/equipment-catalog', 'category', 'field_category'];
     $cards = [];
     foreach ($terms as $term) {
       $cache->addCacheableDependency($term);
       $count = (int) $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(TRUE)
         ->condition('status', 1)->condition($field, $term->id())->count()->execute();
       $cards[] = $this->c('dxp:direction-card', [
-        'url' => $path . '?' . $key . '=' . $term->get('field_slug')->value,
+        'url' => $path . '?' . $key . '=' . TermSlug::of($term),
         'title' => $term->label(),
         'text' => (string) $term->get('field_short_text')->value,
         'image' => $this->images($term, 'field_image', 'large', $cache)[0]['src'] ?? NULL,
@@ -211,7 +212,7 @@ final class BlockData {
     foreach ($this->entityTypeManager->getStorage('taxonomy_term')->loadTree('metal', 0, 1, TRUE) as $term) {
       $count = (int) $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(TRUE)
         ->condition('type', 'chemical')->condition('status', 1)->condition('field_metals', $term->id())->count()->execute();
-      $items[] = ['symbol' => (string) $term->get('field_symbol')->value, 'name' => $term->label(), 'count' => $count, 'url' => '/katalog-khimiyi?metal=' . $term->id()];
+      $items[] = ['symbol' => (string) $term->get('field_symbol')->value, 'name' => $term->label(), 'count' => $count, 'url' => '/chemistry-catalog?metal=' . $term->id()];
     }
     return $this->c('dxp:metal-tiles', ['items' => $items]);
   }
@@ -328,7 +329,7 @@ final class BlockData {
    * CTA band.
    */
   private function ctaBand(BlockContentInterface $b, CacheableMetadata $cache): array {
-    $button = $this->link($b, 'field_link') ?? ['title' => 'Залишити заявку', 'url' => '/kontakty#zayavka'];
+    $button = $this->link($b, 'field_link') ?? ['title' => 'Залишити заявку', 'url' => '/contacts#request'];
     return $this->c('dxp:cta-band', [
       'title' => $this->str($b, 'field_heading'),
       'text' => $this->str($b, 'field_text'),
@@ -364,7 +365,7 @@ final class BlockData {
    */
   private function leadForm(BlockContentInterface $b, CacheableMetadata $cache): array {
     $c = $this->siteData->contacts($cache);
-    $anchor = $this->str($b, 'field_anchor') ?: 'zayavka';
+    $anchor = $this->str($b, 'field_anchor') ?: 'request';
     return $this->c('dxp:lead-section', [
       'text' => $this->str($b, 'field_text'),
       'phone' => $c['main_phone'],

@@ -6,7 +6,7 @@
     {% if text %}<p class="mt-2 max-w-xl opacity-85">{{ text }}</p>{% endif %}
   </div>
   <div class="relative flex flex-wrap gap-3">
-    <a href="{{ button_url|default('/kontakty#zayavka') }}" class="rounded-card bg-surface px-5 py-3 font-semibold text-ink hover:opacity-90">{{ button_title|default('Отримати консультацію'|t) }}</a>
+    <a href="{{ button_url|default('/contacts#request') }}" class="rounded-card bg-surface px-5 py-3 font-semibold text-ink hover:opacity-90">{{ button_title|default('Отримати консультацію'|t) }}</a>
     {% if phone.tel %}<a href="{{ phone.tel }}" class="num rounded-card border px-5 py-3 font-semibold hover:bg-white/10" style="border-color:rgb(var(--primary-ink)/.35)">{{ phone.label }}</a>{% endif %}
   </div>
 </div>

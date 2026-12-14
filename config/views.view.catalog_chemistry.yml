@@ -207,7 +207,7 @@ display:
           field: area_text_custom
           plugin_id: text_custom
           empty: true
-          content: '<div class="mt-8 flex flex-col gap-3 rounded-card border border-dashed border-line p-6 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-semibold">Не знайшли потрібний препарат?</p><p class="text-sm text-muted">Опишіть метал і процес — технолог ДХП підбере рішення.</p></div><a href="/kontakty#zayavka" class="shrink-0 rounded-card border border-line px-5 py-3 font-semibold hover:border-ink">Запитати технолога</a></div>'
+          content: '<div class="mt-8 flex flex-col gap-3 rounded-card border border-dashed border-line p-6 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-semibold">Не знайшли потрібний препарат?</p><p class="text-sm text-muted">Опишіть метал і процес — технолог ДХП підбере рішення.</p></div><a href="/contacts#request" class="shrink-0 rounded-card border border-line px-5 py-3 font-semibold hover:border-ink">Запитати технолога</a></div>'
           tokenize: false
       display_extenders: {}
     cache_metadata:
@@ -227,7 +227,7 @@ display:
     position: 1
     display_options:
       display_extenders: {}
-      path: katalog-khimiyi
+      path: chemistry-catalog
     cache_metadata:
       max-age: -1
       contexts:

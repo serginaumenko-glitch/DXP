@@ -28,10 +28,10 @@ final class ProductData {
    * Product types and their section hub.
    */
   public const HUBS = [
-    'equipment' => ['Обладнання Gema', '/obladnannya-gema'],
-    'spare_part' => ['Запчастини', '/katalog-obladnannya?category=zapchastyny'],
-    'chemical' => ['Хімія', '/khimiya'],
-    'powder_paint' => ['Порошкові фарби', '/poroshkovi-farby'],
+    'equipment' => ['Обладнання Gema', '/gema-equipment'],
+    'spare_part' => ['Запчастини', '/equipment-catalog?category=zapchastini'],
+    'chemical' => ['Хімія', '/chemistry'],
+    'powder_paint' => ['Порошкові фарби', '/powder-paints'],
   ];
 
   public function __construct(
@@ -122,7 +122,7 @@ final class ProductData {
       'tags' => [],
       'article' => '',
       'cta_title' => 'Запит ціни',
-      'cta_url' => '#zapyt',
+      'cta_url' => '#quote',
       'phone' => $contacts['main_phone'],
       'note' => '',
     ];
@@ -131,7 +131,7 @@ final class ProductData {
         $category = $this->term($node, 'field_category', $cache);
         $props['eyebrow'] = $category?->label() ?? '';
         if ($category) {
-          $props['breadcrumb'][] = ['title' => $category->label(), 'url' => '/katalog-obladnannya?category=' . $category->get('field_slug')->value];
+          $props['breadcrumb'][] = ['title' => $category->label(), 'url' => '/equipment-catalog?category=' . TermSlug::of($category)];
         }
         $props['images'] = $this->images($node, 'field_gallery', 'wide', $cache, 'medium');
         $props['origin'] = 'Gema · Швейцарія';
@@ -143,7 +143,7 @@ final class ProductData {
         $direction = $this->term($node, 'field_direction', $cache);
         $props['eyebrow'] = $this->termLabel($node, 'field_process', $cache) ?: ($direction?->label() ?? '');
         if ($direction) {
-          $props['breadcrumb'][] = ['title' => $direction->label(), 'url' => '/katalog-khimiyi?direction=' . $direction->get('field_slug')->value];
+          $props['breadcrumb'][] = ['title' => $direction->label(), 'url' => '/chemistry-catalog?direction=' . TermSlug::of($direction)];
         }
         $props['images'] = $this->images($node, 'field_image', 'wide', $cache);
         $props['specs'] = array_values(array_filter([
@@ -266,9 +266,9 @@ final class ProductData {
    */
   public static function relatedFields(string $bundle): array {
     return match ($bundle) {
-      'equipment' => ['field_compatible_parts' => ['zapchastyny', 'Сумісні запчастини'], 'field_related' => ['skhozhi', 'Схожі моделі']],
-      'chemical' => ['field_works_with' => ['razom', 'Працює разом з']],
-      'spare_part' => ['field_compatible_equipment' => ['obladnannya', 'Для якого обладнання']],
+      'equipment' => ['field_compatible_parts' => ['compatible-parts', 'Сумісні запчастини'], 'field_related' => ['similar', 'Схожі моделі']],
+      'chemical' => ['field_works_with' => ['works-with', 'Працює разом з']],
+      'spare_part' => ['field_compatible_equipment' => ['compatible-equipment', 'Для якого обладнання']],
       default => [],
     };
   }
@@ -282,17 +282,17 @@ final class ProductData {
   public function tabs(NodeInterface $node, CacheableMetadata $cache): array {
     $tabs = [];
     if ($this->body($node, $cache)) {
-      $tabs[] = ['title' => 'Опис', 'anchor' => 'opys'];
+      $tabs[] = ['title' => 'Опис', 'anchor' => 'description'];
     }
     if ($this->specs($node, $cache)) {
-      $tabs[] = ['title' => $node->bundle() === 'chemical' ? 'Параметри' : 'Характеристики', 'anchor' => 'kharakterystyky'];
+      $tabs[] = ['title' => $node->bundle() === 'chemical' ? 'Параметри' : 'Характеристики', 'anchor' => 'specs'];
     }
     foreach (self::relatedFields($node->bundle()) as $field => [$anchor, $title]) {
       if (!$node->get($field)->isEmpty()) {
         $tabs[] = ['title' => $title, 'anchor' => $anchor];
       }
     }
-    $tabs[] = ['title' => 'Запит ціни', 'anchor' => 'zapyt'];
+    $tabs[] = ['title' => 'Запит ціни', 'anchor' => 'quote'];
     return $tabs;
   }
 
@@ -300,7 +300,7 @@ final class ProductData {
    * Contact URL for a price request about this product (prefill: Phase 7).
    */
   public function requestUrl(NodeInterface $node): string {
-    return Url::fromUserInput('/kontakty', ['query' => ['product' => $node->label()], 'fragment' => 'zayavka'])->toString();
+    return Url::fromUserInput('/contacts', ['query' => ['product' => $node->label()], 'fragment' => 'request'])->toString();
   }
 
   /**

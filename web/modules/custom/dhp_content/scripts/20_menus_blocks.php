@@ -9,6 +9,7 @@
  */
 
 use Drupal\block\Entity\Block;
+use Drupal\dhp_catalog\TermSlug;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 
 // Branding.
@@ -43,58 +44,58 @@ else {
   };
 
   // Main menu.
-  $gema = $link('main', 'Обладнання Gema', 'internal:/obladnannya-gema', 0, NULL, [
+  $gema = $link('main', 'Обладнання Gema', 'internal:/gema-equipment', 0, NULL, [
     'dhp_overview_label' => 'Усе обладнання',
     'dhp_promo_eyebrow' => 'Gema · Швейцарія',
     'dhp_promo_title' => 'Не знаєте, яку установку обрати?',
-    'dhp_promo_link' => ['uri' => 'internal:/obladnannya-gema#pidbir', 'title' => 'Порівняти моделі OptiFlex'],
+    'dhp_promo_link' => ['uri' => 'internal:/gema-equipment#compare', 'title' => 'Порівняти моделі OptiFlex'],
   ]);
   $equipment = [
-    ['Ручні установки', 'ruchni-ustanovky', 'OptiFlex Pro: забір з коробки, з бака, настінні та лабораторні версії'],
-    ['Компоненти', 'komponenty', 'Пістолети OptiSelect, блоки керування OptiStar, інжектори OptiFlow'],
-    ['Автоматика', 'avtomatyka', 'Маніпулятори, порошкові центри OptiCenter, системи керування'],
-    ['Кабіни', 'kabiny', 'Ручні кабіни та автоматичні MagicCylinder з EquiFlow'],
-    ['Запчастини', 'zapchastyny', 'Форсунки, втулки, електроди, шланги — за артикулом Gema'],
+    ['Ручні установки', 'OptiFlex Pro: забір з коробки, з бака, настінні та лабораторні версії'],
+    ['Компоненти', 'Пістолети OptiSelect, блоки керування OptiStar, інжектори OptiFlow'],
+    ['Автоматика', 'Маніпулятори, порошкові центри OptiCenter, системи керування'],
+    ['Кабіни', 'Ручні кабіни та автоматичні MagicCylinder з EquiFlow'],
+    ['Запчастини', 'Форсунки, втулки, електроди, шланги — за артикулом Gema'],
   ];
-  foreach ($equipment as $i => [$title, $slug, $description]) {
-    $link('main', $title, 'internal:/katalog-obladnannya?category=' . $slug, $i, $gema, ['description' => $description]);
+  foreach ($equipment as $i => [$title, $description]) {
+    $link('main', $title, 'internal:/equipment-catalog?category=' . TermSlug::fromName($title), $i, $gema, ['description' => $description]);
   }
 
-  $chem = $link('main', 'Хімія', 'internal:/khimiya', 1, NULL, [
+  $chem = $link('main', 'Хімія', 'internal:/chemistry', 1, NULL, [
     'dhp_overview_label' => 'Огляд і процес',
-    'dhp_promo_link' => ['uri' => 'internal:/khimiya#process', 'title' => 'Лінія підготовки сталі крок за кроком'],
+    'dhp_promo_link' => ['uri' => 'internal:/chemistry#process', 'title' => 'Лінія підготовки сталі крок за кроком'],
   ]);
   $directions = [
-    ['Підготовка під фарбування', 'pidhotovka', 'Знежирення, фосфатування, активація та пасивація перед порошковим чи рідким фарбуванням'],
-    ['Гальваніка', 'galvanika', 'Знежирення, травлення, цинкування, пасивація цинку, мідь-нікель-хром, анодування'],
-    ['Перед гарячим цинкуванням', 'garyachyi-tsynk', 'Кислі знежирювачі, інгібітори травлення, антивипаровувачі'],
-    ['Зняття фарб', 'znyattya-farb', 'Змивки для підвісок, браку та автомобільних дисків'],
+    ['Підготовка під фарбування', 'Знежирення, фосфатування, активація та пасивація перед порошковим чи рідким фарбуванням'],
+    ['Гальваніка', 'Знежирення, травлення, цинкування, пасивація цинку, мідь-нікель-хром, анодування'],
+    ['Перед гарячим цинкуванням', 'Кислі знежирювачі, інгібітори травлення, антивипаровувачі'],
+    ['Зняття фарб', 'Змивки для підвісок, браку та автомобільних дисків'],
   ];
-  foreach ($directions as $i => [$title, $slug, $description]) {
-    $link('main', $title, 'internal:/katalog-khimiyi?direction=' . $slug, $i, $chem, ['description' => $description]);
+  foreach ($directions as $i => [$title, $description]) {
+    $link('main', $title, 'internal:/chemistry-catalog?direction=' . TermSlug::fromName($title), $i, $chem, ['description' => $description]);
   }
 
-  $link('main', 'Порошкові фарби', 'internal:/poroshkovi-farby', 2);
-  $link('main', 'Сервіс', 'internal:/servis', 3);
-  $link('main', 'Про нас', 'internal:/pro-kompaniyu', 4);
-  $link('main', 'Контакти', 'internal:/kontakty', 5);
+  $link('main', 'Порошкові фарби', 'internal:/powder-paints', 2);
+  $link('main', 'Сервіс', 'internal:/service', 3);
+  $link('main', 'Про нас', 'internal:/about', 4);
+  $link('main', 'Контакти', 'internal:/contacts', 5);
 
   // Footer menu: top-level items are column headings.
   $catalog = $link('footer', 'Каталог', 'route:<nolink>', 0);
   foreach ([
-    ['Обладнання Gema', 'internal:/obladnannya-gema'],
-    ['Хімія підготовки', 'internal:/khimiya'],
-    ['Гальваніка', 'internal:/katalog-khimiyi?direction=galvanika'],
-    ['Порошкові фарби', 'internal:/poroshkovi-farby'],
-    ['Запчастини Gema', 'internal:/katalog-obladnannya?category=zapchastyny'],
+    ['Обладнання Gema', 'internal:/gema-equipment'],
+    ['Хімія підготовки', 'internal:/chemistry'],
+    ['Гальваніка', 'internal:/chemistry-catalog?direction=galvanika'],
+    ['Порошкові фарби', 'internal:/powder-paints'],
+    ['Запчастини Gema', 'internal:/equipment-catalog?category=zapchastini'],
   ] as $i => [$title, $uri]) {
     $link('footer', $title, $uri, $i, $catalog);
   }
   $company = $link('footer', 'Компанія', 'route:<nolink>', 1);
   foreach ([
-    ['Про нас', 'internal:/pro-kompaniyu'],
-    ['Сервіс і ремонт', 'internal:/servis'],
-    ['Контакти', 'internal:/kontakty'],
+    ['Про нас', 'internal:/about'],
+    ['Сервіс і ремонт', 'internal:/service'],
+    ['Контакти', 'internal:/contacts'],
   ] as $i => [$title, $uri]) {
     $link('footer', $title, $uri, $i, $company);
   }

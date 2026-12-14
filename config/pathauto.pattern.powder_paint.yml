@@ -9,7 +9,7 @@ dependencies:
 id: powder_paint
 label: 'Порошкова фарба'
 type: 'canonical_entities:node'
-pattern: '/poroshkovi-farby/ral-[node:field_ral_code]'
+pattern: '/powder-paints/ral-[node:field_ral_code]'
 selection_criteria:
   fa6248d0-5e33-4d06-adb0-9a11faccab86:
     id: 'entity_bundle:node'

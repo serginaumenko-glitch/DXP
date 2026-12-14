@@ -12,7 +12,7 @@ field_name: field_link
 entity_type: block_content
 bundle: product_rail
 label: 'Посилання «Усі»'
-description: 'Наприклад «Весь каталог» → /katalog-obladnannya'
+description: 'Наприклад «Весь каталог» → /equipment-catalog'
 required: false
 translatable: true
 default_value: {}

@@ -20,9 +20,9 @@ use Drupal\paragraphs\Entity\Paragraph;
  */
 final class ContentImporter {
 
-  private const CATEGORY = ['manual' => 'ruchni-ustanovky', 'components' => 'komponenty', 'automation' => 'avtomatyka', 'booths' => 'kabiny'];
+  private const CATEGORY = ['manual' => 'Ручні установки', 'components' => 'Компоненти', 'automation' => 'Автоматика', 'booths' => 'Кабіни'];
   private const INTAKE = ['box' => 'З коробки', 'tank' => 'З бака', 'container' => 'З контейнера', 'wall' => 'Настінна', 'lab' => 'Лабораторна'];
-  private const DIRECTION = ['paint' => 'pidhotovka', 'galv' => 'galvanika', 'hdg' => 'garyachyi-tsynk', 'strip' => 'znyattya-farb'];
+  private const DIRECTION = ['paint' => 'Підготовка під фарбування', 'galv' => 'Гальваніка', 'hdg' => 'Перед гарячим цинкуванням', 'strip' => 'Зняття фарб'];
   private const METAL = ['fe' => 'Fe', 'al' => 'Al', 'zn' => 'Zn'];
   private const SERIES = ['OptiFlex Pro', 'OptiSelect', 'OptiStar', 'OptiFlow', 'OptiCenter', 'OptiSpray', 'MagicCylinder', 'ZA', 'MultiStar', 'Classic'];
   private const POPULAR = ['OptiFlex Pro B', 'OptiFlex Pro F', 'OptiFlex Pro C', 'OptiFlex Pro Q'];
@@ -135,7 +135,7 @@ final class ContentImporter {
       $series = current(array_filter(self::SERIES, fn($s) => str_contains($e['title'], $s))) ?: NULL;
       $images = array_unique(array_filter(array_merge([$e['img']], $d['detail_imgs'] ?? $e['detail_imgs'] ?? [])));
       $node->set('field_subtitle', $e['subtitle']);
-      $node->set('field_category', $this->term('equipment_category', NULL, self::CATEGORY[$e['cat']] ?? 'komponenty'));
+      $node->set('field_category', $this->term('equipment_category', self::CATEGORY[$e['cat']] ?? 'Компоненти'));
       $node->set('field_powder_intake', $intake ? $this->term('powder_intake', self::INTAKE[$intake]) : NULL);
       $node->set('field_series', $series ? $this->term('equipment_series', $series) : NULL);
       $node->set('field_badge', ['Хіт' => 'hit', 'Новинка' => 'new'][$e['badge']] ?? NULL);
@@ -170,9 +170,9 @@ final class ContentImporter {
       $node = $this->node('chemical', ['title' => $c['code']], $c['code']);
       $lists = $this->splitLists($d['lists'] ?? [], 'Рекомендації щодо використання');
       $node->set('field_subtitle', $c['title']);
-      $node->set('field_direction', $this->term('chem_direction', NULL, self::DIRECTION[$c['group']] ?? 'pidhotovka'));
+      $node->set('field_direction', $this->term('chem_direction', self::DIRECTION[$c['group']] ?? 'Підготовка під фарбування'));
       $node->set('field_process', $c['process'] ? $this->term('chem_process', $c['process']) : NULL);
-      $node->set('field_metals', array_map(fn($m) => $this->term('metal', NULL, NULL, self::METAL[$m] ?? $m), $c['metals']));
+      $node->set('field_metals', array_map(fn($m) => $this->term('metal', NULL, self::METAL[$m] ?? $m), $c['metals']));
       $node->set('field_application', array_map(fn($m) => $this->term('application_method', $m), array_filter($c['methods'])));
       $node->set('field_lead', implode("\n\n", array_merge($d['lead'] ?? [$c['text']], $d['notes'] ?? [])));
       $node->set('field_benefits', $this->benefits($d['benefits'] ?? []));
@@ -222,11 +222,11 @@ final class ContentImporter {
   }
 
   /**
-   * Term ID by name, slug or symbol (created by name when missing).
+   * Term ID by name or symbol (created by name when missing).
    */
-  private function term(string $vid, ?string $name, ?string $slug = NULL, ?string $symbol = NULL): ?int {
+  private function term(string $vid, ?string $name, ?string $symbol = NULL): ?int {
     $storage = $this->entityTypeManager->getStorage('taxonomy_term');
-    $props = ['vid' => $vid] + array_filter(['name' => $name, 'field_slug' => $slug, 'field_symbol' => $symbol]);
+    $props = ['vid' => $vid] + array_filter(['name' => $name, 'field_symbol' => $symbol]);
     $found = $storage->loadByProperties($props);
     if ($found) {
       return (int) reset($found)->id();

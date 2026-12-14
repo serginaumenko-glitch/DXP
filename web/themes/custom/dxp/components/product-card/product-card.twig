@@ -18,7 +18,7 @@
       </dl>
     {% endif %}
     <div class="mt-auto flex gap-2 pt-5">
-      <a href="{{ request_url|default('/kontakty#zayavka') }}" class="flex-1 rounded-card bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-ink hover:opacity-90">{{ 'Запит ціни'|t }}</a>
+      <a href="{{ request_url|default('/contacts#request') }}" class="flex-1 rounded-card bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-ink hover:opacity-90">{{ 'Запит ціни'|t }}</a>
       <a href="{{ url }}" class="rounded-card border border-line px-4 py-2.5 text-sm font-medium hover:border-ink" aria-label="{{ 'Детальніше про @name'|t({'@name': title}) }}">{{ 'Деталі'|t }}</a>
     </div>
   </div>

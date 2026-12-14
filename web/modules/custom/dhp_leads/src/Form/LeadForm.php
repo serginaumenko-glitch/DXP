@@ -17,7 +17,7 @@ use Drupal\dhp_leads\Entity\Lead;
 use Drupal\dhp_site\SiteData;
 
 /**
- * The lead form (#zayavka, #zayavka-servis).
+ * The lead form (#request, #service-request).
  *
  * Spam protection without contrib: a hidden trap field, a signed form
  * timestamp (min. fill time) and a flood limit per IP.
@@ -52,7 +52,7 @@ final class LeadForm extends FormBase {
    * @param string|null $need
    *   Preselected «Що потрібно».
    */
-  public function buildForm(array $form, FormStateInterface $form_state, string $anchor = 'zayavka', ?string $need = NULL): array {
+  public function buildForm(array $form, FormStateInterface $form_state, string $anchor = 'request', ?string $need = NULL): array {
     $product = mb_substr(trim((string) $this->getRequest()->query->get('product', '')), 0, 255);
     $form['#attributes']['class'][] = 'dhp-lead-form';
     $form['#cache']['contexts'][] = 'url.query_args:product';
@@ -123,7 +123,7 @@ final class LeadForm extends FormBase {
       $this->mailManager->mail('dhp_leads', 'lead', $to, 'uk', ['lead' => $lead], $lead->get('email')->value ?: NULL);
     }
     $this->messenger()->addStatus($this->t('Дякуємо! Заявку отримано — зателефонуємо найближчим часом.'));
-    $form_state->setRedirectUrl(Url::fromUserInput($page, ['fragment' => $form_state->get('anchor') ?: 'zayavka']));
+    $form_state->setRedirectUrl(Url::fromUserInput($page, ['fragment' => $form_state->get('anchor') ?: 'request']));
   }
 
   /**

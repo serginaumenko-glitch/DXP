@@ -83,26 +83,26 @@ if ($body = FieldConfig::loadByName('block_content', 'basic', 'body')) {
 // 1. Vocabularies and terms.
 $vocabs = [
   'equipment_category' => ['Розділи обладнання', [
-    ['Ручні установки', 'ruchni-ustanovky', 'OptiFlex Pro: забір з коробки, з бака, настінні та лабораторні версії'],
-    ['Компоненти', 'komponenty', 'Пістолети OptiSelect, блоки керування OptiStar, інжектори OptiFlow'],
-    ['Автоматика', 'avtomatyka', 'Маніпулятори, порошкові центри OptiCenter, системи керування'],
-    ['Кабіни', 'kabiny', 'Ручні кабіни та автоматичні MagicCylinder з EquiFlow'],
-    ['Запчастини', 'zapchastyny', 'Форсунки, втулки, електроди, шланги — за артикулом Gema'],
+    ['Ручні установки', 'OptiFlex Pro: забір з коробки, з бака, настінні та лабораторні версії'],
+    ['Компоненти', 'Пістолети OptiSelect, блоки керування OptiStar, інжектори OptiFlow'],
+    ['Автоматика', 'Маніпулятори, порошкові центри OptiCenter, системи керування'],
+    ['Кабіни', 'Ручні кабіни та автоматичні MagicCylinder з EquiFlow'],
+    ['Запчастини', 'Форсунки, втулки, електроди, шланги — за артикулом Gema'],
   ]],
   'equipment_series' => ['Серії обладнання', array_map(fn($t) => [$t], ['OptiFlex Pro', 'OptiSelect', 'OptiStar', 'OptiFlow', 'OptiCenter', 'OptiSpray', 'MagicCylinder', 'ZA', 'MultiStar', 'Classic'])],
   'powder_intake' => ['Забір порошку', array_map(fn($t) => [$t], ['З коробки', 'З бака', 'З контейнера', 'Настінна', 'Лабораторна'])],
   'part_type' => ['Типи запчастин', array_map(fn($t) => [$t], ['Форсунки', 'Шланги', 'Втулки', 'Електроди'])],
   'chem_direction' => ['Напрямки хімії', [
-    ['Підготовка під фарбування', 'pidhotovka', 'Знежирення, фосфатування, активація та пасивація перед порошковим чи рідким фарбуванням'],
-    ['Гальваніка', 'galvanika', 'Знежирення, травлення, цинкування, пасивація цинку, мідь-нікель-хром, анодування'],
-    ['Перед гарячим цинкуванням', 'garyachyi-tsynk', 'Кислі знежирювачі, інгібітори травлення, антивипаровувачі'],
-    ['Зняття фарб', 'znyattya-farb', 'Змивки для підвісок, браку та автомобільних дисків'],
+    ['Підготовка під фарбування', 'Знежирення, фосфатування, активація та пасивація перед порошковим чи рідким фарбуванням'],
+    ['Гальваніка', 'Знежирення, травлення, цинкування, пасивація цинку, мідь-нікель-хром, анодування'],
+    ['Перед гарячим цинкуванням', 'Кислі знежирювачі, інгібітори травлення, антивипаровувачі'],
+    ['Зняття фарб', 'Змивки для підвісок, браку та автомобільних дисків'],
   ]],
   'chem_process' => ['Процеси', [
-    ['Знежирення', NULL, NULL, 1], ['Фосфатування', NULL, NULL, 3], ['Активація'], ['Пасивація', NULL, NULL, 4],
+    ['Знежирення', NULL, 1], ['Фосфатування', NULL, 3], ['Активація'], ['Пасивація', NULL, 4],
     ['Цинкування'], ['Анодування'], ['Травлення'], ['Зняття фарб'],
   ]],
-  'metal' => ['Метали', [['Сталь і залізо', NULL, NULL, NULL, 'Fe'], ['Алюміній', NULL, NULL, NULL, 'Al'], ['Цинк і оцинковка', NULL, NULL, NULL, 'Zn']]],
+  'metal' => ['Метали', [['Сталь і залізо', NULL, NULL, 'Fe'], ['Алюміній', NULL, NULL, 'Al'], ['Цинк і оцинковка', NULL, NULL, 'Zn']]],
   'application_method' => ['Способи нанесення', array_map(fn($t) => [$t], ['розпилення', 'занурення', 'вручну', 'гальванічна ванна', 'добавка', 'електрохімічно'])],
 ];
 foreach ($vocabs as $vid => [$label]) {
@@ -118,7 +118,6 @@ foreach ($vocabs as $vid => [$label]) {
   }
 }
 foreach (['equipment_category', 'chem_direction'] as $vid) {
-  $field('taxonomy_term', $vid, 'field_slug', 'string', 'Машинна назва для URL', ['storage' => ['max_length' => 60], 'desc' => 'Латиницею, наприклад ruchni-ustanovky. Використовується у фільтрах каталогу (?category=…).']);
   $field('taxonomy_term', $vid, 'field_short_text', 'string_long', 'Короткий опис', ['max' => 200, 'desc' => '1–2 речення для карток розділів. Без HTML.']);
   $field('taxonomy_term', $vid, 'field_image', 'entity_reference', 'Зображення', $media_ref);
 }
@@ -132,10 +131,9 @@ foreach ($vocabs as $vid => [, $terms]) {
       continue;
     }
     $values = ['vid' => $vid, 'name' => $t[0], 'weight' => $w];
-    if (!empty($t[1])) $values['field_slug'] = $t[1];
-    if (!empty($t[2])) $values['field_short_text'] = $t[2];
-    if (!empty($t[3])) $values['field_line_step'] = $t[3];
-    if (!empty($t[4])) $values['field_symbol'] = $t[4];
+    if (!empty($t[1])) $values['field_short_text'] = $t[1];
+    if (!empty($t[2])) $values['field_line_step'] = $t[2];
+    if (!empty($t[3])) $values['field_symbol'] = $t[3];
     Term::create($values)->save();
   }
 }
@@ -262,10 +260,10 @@ foreach (array_keys($types) as $bundle) {
 
 // 5. Pathauto patterns.
 $patterns = [
-  'equipment' => '/obladnannya/[node:title]',
-  'chemical' => '/khimiya/[node:title]',
-  'spare_part' => '/zapchastyny/[node:field_article]',
-  'powder_paint' => '/poroshkovi-farby/ral-[node:field_ral_code]',
+  'equipment' => '/equipment/[node:title]',
+  'chemical' => '/chemistry/[node:title]',
+  'spare_part' => '/spare-parts/[node:field_article]',
+  'powder_paint' => '/powder-paints/ral-[node:field_ral_code]',
 ];
 foreach ($patterns as $bundle => $pattern) {
   if (PathautoPattern::load($bundle)) {
