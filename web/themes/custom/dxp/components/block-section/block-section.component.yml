@@ -1,0 +1,20 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'block-section'
+status: stable
+description: 'Landing page section frame: background, anchor, heading, intro, link; content slot.'
+props:
+  type: object
+  properties:
+    background:
+      type: [string, "null"]
+    id:
+      type: [string, "null"]
+    heading:
+      type: [string, "null"]
+    intro:
+      type: [string, "null"]
+    link:
+      type: [object, "null"]
+slots:
+  content:
+    title: Content

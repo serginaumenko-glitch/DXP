@@ -1,0 +1,127 @@
+/* DXP theme entry point. Build: `npm run build` → dist/dxp.css */
+
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base rules ported from the prototype (assets/css/app.css). */
+@layer base {
+  [hidden] { display: none !important; }
+
+  html, body { background: rgb(var(--bg)); color: rgb(var(--ink)); }
+  body {
+    margin: 0;
+    font-family: Onest, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  img { max-width: 100%; height: auto; }
+
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 2px; }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .rot { transform: rotate(45deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+/* Shared helpers and component styles from the prototype. */
+@layer components {
+  /* Side gutter: one place, safe-area aware. */
+  .wrap {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-left: max(32px, env(safe-area-inset-left, 0px));
+      padding-right: max(32px, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; }
+
+  /* Mega menu (desktop) */
+  .mega { visibility: hidden; opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s ease, visibility .15s; }
+  .has-mega:hover > .mega,
+  .has-mega:focus-within > .mega,
+  .has-mega.is-open > .mega { visibility: visible; opacity: 1; transform: none; }
+
+  /* Mobile drawer */
+  .drawer { transform: translateX(100%); transition: transform .2s ease; }
+  .drawer.is-open { transform: none; }
+
+  /* Long-form product copy */
+  .prose-dhp { max-width: 68ch; }
+  .prose-dhp > * + * { margin-top: 1em; }
+  .prose-dhp h2 { font-family: Geologica, Onest, sans-serif; font-weight: 600; font-size: 1.5rem; line-height: 1.2; margin-top: 2.2em; }
+  .prose-dhp h3 { font-weight: 600; font-size: 1.1rem; margin-top: 1.8em; }
+  .prose-dhp ul { padding-left: 0; list-style: none; display: grid; gap: .75em; }
+  .prose-dhp ul li { position: relative; padding-left: 1.4em; }
+  .prose-dhp ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: .55em; height: .55em; border-radius: 2px; background: rgb(var(--accent)); }
+  .prose-dhp strong { font-weight: 600; }
+  .prose-dhp a { color: rgb(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Spec table */
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .spec-table th, .spec-table td { text-align: left; padding: .7rem .9rem; border-top: 1px solid rgb(var(--line)); vertical-align: top; }
+  .spec-table th { width: 40%; font-weight: 500; color: rgb(var(--muted)); }
+  .spec-table tr:first-child th, .spec-table tr:first-child td { border-top: 0; }
+
+  /* Horizontal chip rows scroll on phones instead of widening the page */
+  .chip-row { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+
+  /* Filter chip state */
+  .f-chip[aria-pressed="true"] { background: rgb(var(--ink)); color: rgb(var(--bg)); border-color: rgb(var(--ink)); }
+
+  /* Palette switcher */
+  .pal-fab {
+    position: fixed; z-index: 50;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .pal-opt[aria-checked="true"] { border-color: rgb(var(--ink)); }
+
+  /* Grid children may shrink below their content width. */
+  .grid > * { min-width: 0; }
+}
+
+/* Card grids for Views listings (Views strips ":" from classes; outside @layer so Tailwind keeps them). */
+.dxp-grid { @apply grid list-none gap-4 p-0; }
+.dxp-grid > li { @apply m-0 min-w-0; }
+.dxp-grid--2 { @apply lg:grid-cols-2; }
+.dxp-grid--3 { @apply sm:grid-cols-2 xl:grid-cols-3; }
+.dxp-grid--4 { @apply sm:grid-cols-2 lg:grid-cols-4; }
+.dxp-grid--8 { @apply grid-cols-2 sm:grid-cols-4 lg:grid-cols-8; }
+
+/* Lead form (dhp_leads): Drupal form markup, styled here. */
+.dhp-lead-form { @apply grid gap-4 sm:grid-cols-2; }
+.dhp-lead-form .form-item { @apply m-0 grid gap-1.5; }
+.dhp-lead-form .form-item-message, .dhp-lead-form .form-item-product, .dhp-lead-form .form-actions { @apply sm:col-span-2; }
+.dhp-lead-form label { @apply text-sm font-semibold; }
+.dhp-lead-form label.form-required::after { content: " *"; @apply text-primary; }
+.dhp-lead-form input[type="text"], .dhp-lead-form input[type="tel"], .dhp-lead-form input[type="email"], .dhp-lead-form select, .dhp-lead-form textarea { @apply w-full rounded-card border border-line bg-bg px-3 py-2.5 focus:border-primary focus:outline-none; }
+.dhp-lead-form .error { @apply border-red-600; }
+.dhp-lead-form .description { @apply text-xs text-muted; }
+.dhp-lead-form .form-submit { @apply cursor-pointer rounded-card bg-primary px-6 py-3 font-semibold text-primary-ink hover:opacity-90; }
+.dhp-lead-form .form-actions { @apply flex flex-wrap items-center gap-4; }
+.dhp-lead-note { @apply m-0 text-sm text-muted; }
+.dhp-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

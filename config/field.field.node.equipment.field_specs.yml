@@ -1,0 +1,21 @@
+uuid: 5f51ee2d-ff8f-478a-9de4-bc1190cbf400
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_specs
+    - node.type.equipment
+  module:
+    - dhp_catalog
+id: node.equipment.field_specs
+field_name: field_specs
+entity_type: node
+bundle: equipment
+label: 'Технічні характеристики'
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: spec_row

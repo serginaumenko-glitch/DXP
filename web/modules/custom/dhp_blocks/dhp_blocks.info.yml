@@ -1,0 +1,12 @@
+name: 'DHP Blocks'
+type: module
+description: 'Layout Builder block types for DHP landing pages: plain fields only, rendered with the dxp components.'
+package: DHP
+core_version_requirement: ^12
+dependencies:
+  - drupal:block_content
+  - drupal:layout_builder
+  - dhp_catalog:dhp_catalog
+  - dhp_site:dhp_site
+  - dhp_leads:dhp_leads
+  - layout_builder_restrictions:layout_builder_restrictions

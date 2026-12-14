@@ -1,0 +1,18 @@
+uuid: 8daf9ee0-8015-48c5-bc47-036396b71a78
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.image_banner
+    - field.field.block_content.image_banner.field_caption
+    - field.field.block_content.image_banner.field_image
+id: block_content.image_banner.default
+targetEntityType: block_content
+bundle: image_banner
+mode: default
+content: {}
+hidden:
+  field_caption: true
+  field_image: true
+  langcode: true
+  search_api_excerpt: true

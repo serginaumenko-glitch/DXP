@@ -1,0 +1,8 @@
+uuid: 72a0b335-f9fb-4033-91a4-59dd36d243b5
+langcode: uk
+status: true
+dependencies: {}
+id: card_grid
+label: Картки
+revision: true
+description: 'DHP: Картки'

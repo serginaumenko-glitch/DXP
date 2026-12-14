@@ -1,0 +1,24 @@
+uuid: c2db1045-aaaa-403a-a6bf-f76e30c2551d
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_compatible_equipment
+    - node.type.equipment
+    - node.type.spare_part
+id: node.spare_part.field_compatible_equipment
+field_name: field_compatible_equipment
+entity_type: node
+bundle: spare_part
+label: 'Для якого обладнання'
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      equipment: equipment
+field_type: entity_reference

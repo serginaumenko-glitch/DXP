@@ -1,0 +1,19 @@
+uuid: 467e3a2d-078f-4b62-b2a2-bbde4bb03209
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.steps
+    - field.storage.block_content.field_heading
+id: block_content.steps.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: steps
+label: Заголовок
+description: 'Заголовок розділу. Порожньо: без заголовка.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

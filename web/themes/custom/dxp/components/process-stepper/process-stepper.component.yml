@@ -1,0 +1,17 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Process stepper'
+status: stable
+description: 'The 5-step steel preparation line. Variants: links (cards with text/meta) and position (compact, one active step).'
+props:
+  type: object
+  properties:
+    steps:
+      type: array
+      items:
+        type: object
+    variant:
+      type: [string, "null"]
+    active:
+      type: [integer, "null"]
+    label:
+      type: [string, "null"]

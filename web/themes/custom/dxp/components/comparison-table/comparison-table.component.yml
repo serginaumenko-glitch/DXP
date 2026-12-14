@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'comparison-table'
+status: stable
+description: 'Model comparison: model (link), powder intake, when to choose.'
+props:
+  type: object
+  properties:
+    rows:
+      type: array
+      items:
+        type: object

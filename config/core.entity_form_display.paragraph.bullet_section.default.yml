@@ -1,0 +1,32 @@
+uuid: 4b50c86f-90b7-4ea0-a848-bb94b6520bc2
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.bullet_section.field_bullets
+    - field.field.paragraph.bullet_section.field_heading
+    - paragraphs.paragraphs_type.bullet_section
+id: paragraph.bullet_section.default
+targetEntityType: paragraph
+bundle: bullet_section
+mode: default
+content:
+  field_bullets:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true

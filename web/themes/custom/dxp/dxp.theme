@@ -1,0 +1,89 @@
+<?php
+
+/**
+ * @file
+ * Theme functions for DXP.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Render\Markup;
+
+/**
+ * Palettes defined in src/css/tokens.css, keyed by data-palette value.
+ *
+ * @return array<string, string>
+ *   Palette labels keyed by id.
+ */
+function dxp_palettes(): array {
+  return [
+    'steel' => 'Сталь Gema (RAL 5017)',
+    'signal' => 'Сигнал (RAL 1023)',
+    'petrol' => 'Фосфат і мідь (RAL 5021)',
+    'oxide' => 'Оксидний ґрунт (RAL 3009)',
+    'night' => 'Нічна зміна (RAL 2004)',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ */
+function dxp_preprocess_html(array &$variables): void {
+  // Connect to the font host early (fonts are in the dxp/fonts library).
+  foreach (['https://fonts.googleapis.com' => FALSE, 'https://fonts.gstatic.com' => TRUE] as $href => $crossorigin) {
+    $variables['#attached']['html_head'][] = [[
+      '#tag' => 'link',
+      '#attributes' => ['rel' => 'preconnect', 'href' => $href] + ($crossorigin ? ['crossorigin' => ''] : []),
+    ], 'dxp_preconnect_' . md5($href)];
+  }
+  $palette = theme_get_setting('palette', 'dxp') ?? 'steel';
+  if (!isset(dxp_palettes()[$palette])) {
+    $palette = 'steel';
+  }
+  $switcher = (bool) (theme_get_setting('palette_switcher', 'dxp') ?? TRUE);
+
+  $variables['html_attributes']->setAttribute('data-palette', $palette);
+
+  // Apply the visitor's saved palette before CSS loads, so the page does not
+  // flash in the default palette. Only known palette ids are accepted.
+  if ($switcher) {
+    $allowed = json_encode(array_keys(dxp_palettes()));
+    $variables['#attached']['html_head'][] = [
+      [
+        '#tag' => 'script',
+        '#value' => Markup::create("try{var p=localStorage.getItem('dhp-palette');if(p&&{$allowed}.indexOf(p)>-1)document.documentElement.setAttribute('data-palette',p)}catch(e){}"),
+        '#weight' => -1000,
+      ],
+      'dxp_palette_early',
+    ];
+  }
+
+  $variables['#attached']['drupalSettings']['dxp']['palette'] = [
+    'default' => $palette,
+    'switcher' => $switcher,
+  ];
+  $variables['#cache']['tags'][] = 'config:dxp.settings';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.html.twig.
+ */
+function dxp_preprocess_page(array &$variables): void {
+  // Node pages are Layout Builder pages: sections set their own width.
+  $variables['full_width'] = \Drupal::routeMatch()->getRouteName() === 'entity.node.canonical';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page_title.
+ *
+ * Landing and product pages print their H1 in the hero; the core page title
+ * would be a second H1.
+ */
+function dxp_preprocess_page_title(array &$variables): void {
+  $variables['#cache']['contexts'][] = 'route';
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (\Drupal::routeMatch()->getRouteName() === 'entity.node.canonical' && $node instanceof \Drupal\node\NodeInterface
+    && in_array($node->bundle(), ['landing_page', 'equipment', 'chemical', 'spare_part'], TRUE)) {
+    $variables['title'] = NULL;
+  }
+}

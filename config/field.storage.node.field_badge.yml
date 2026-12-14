@@ -1,0 +1,27 @@
+uuid: 59c9e747-f666-4c1b-bb82-35bea1833060
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_badge
+field_name: field_badge
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: hit
+      label: Хіт
+    -
+      value: new
+      label: Новинка
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

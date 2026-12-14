@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Default site footer (fallback). The dxp theme overrides this template and
+ * renders the dxp:site-footer component.
+ *
+ * Available variables: branding, contacts, columns, year.
+ */
+#}
+<div class="dhp-site-footer">
+  {% if contacts.footer_text %}<p>{{ contacts.footer_text }}</p>{% endif %}
+  {% for column in columns %}
+    <p>{{ column.title }}</p>
+    <ul>
+      {% for link in column.below %}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  <p>© {{ year }} {{ branding.name }}</p>
+</div>

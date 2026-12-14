@@ -1,0 +1,24 @@
+uuid: 5a84da17-ee0a-4a9a-9c97-20abbf6f1fc8
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_category
+    - node.type.spare_part
+    - taxonomy.vocabulary.equipment_category
+id: node.spare_part.field_category
+field_name: field_category
+entity_type: node
+bundle: spare_part
+label: Розділ
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      equipment_category: equipment_category
+field_type: entity_reference

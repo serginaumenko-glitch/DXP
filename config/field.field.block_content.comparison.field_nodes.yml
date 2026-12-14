@@ -1,0 +1,24 @@
+uuid: 339c7d7d-2e04-4d12-8e44-200b7b370936
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.comparison
+    - field.storage.block_content.field_nodes
+    - node.type.equipment
+id: block_content.comparison.field_nodes
+field_name: field_nodes
+entity_type: block_content
+bundle: comparison
+label: 'Моделі (порядок)'
+description: 'Колонки заповнюються з товару: забір порошку, «коли обрати».'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      equipment: equipment
+field_type: entity_reference

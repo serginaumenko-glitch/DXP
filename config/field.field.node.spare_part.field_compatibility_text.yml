@@ -1,0 +1,19 @@
+uuid: 98481fbb-26ca-4200-a6eb-f986c9b8dd9f
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_compatibility_text
+    - node.type.spare_part
+id: node.spare_part.field_compatibility_text
+field_name: field_compatibility_text
+entity_type: node
+bundle: spare_part
+label: 'Сумісність (коротко)'
+description: 'Для картки, наприклад «Пістолети OptiSelect».'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

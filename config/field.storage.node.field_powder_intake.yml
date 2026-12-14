@@ -1,0 +1,20 @@
+uuid: 3486369a-3fbd-47a0-b669-e61dd00cc977
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_powder_intake
+field_name: field_powder_intake
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

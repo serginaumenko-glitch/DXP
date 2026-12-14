@@ -1,0 +1,8 @@
+uuid: bcad27f8-0976-4f47-aaf3-b2db376e61d6
+langcode: uk
+status: true
+dependencies: {}
+id: callout
+label: Порада
+revision: true
+description: 'DHP: Порада'

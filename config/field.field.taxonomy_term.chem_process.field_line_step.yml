@@ -1,0 +1,23 @@
+uuid: f3658df1-fc01-470a-8f6d-cbcb5268168a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_line_step
+    - taxonomy.vocabulary.chem_process
+id: taxonomy_term.chem_process.field_line_step
+field_name: field_line_step
+entity_type: taxonomy_term
+bundle: chem_process
+label: 'Крок у лінії підготовки сталі'
+description: '1 Знежирення, 2 Промивка, 3 Фосфатування, 4 Пасивація, 5 Фарбування. Порожньо: процес поза лінією.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  min: 1
+  max: 5
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,28 @@
+uuid: 11304902-5920-4462-ae0f-4eaabe768f7a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.field.block_content.hero.field_eyebrow
+    - field.field.block_content.hero.field_heading
+    - field.field.block_content.hero.field_image
+    - field.field.block_content.hero.field_link
+    - field.field.block_content.hero.field_link_secondary
+    - field.field.block_content.hero.field_stats
+    - field.field.block_content.hero.field_text
+id: block_content.hero.default
+targetEntityType: block_content
+bundle: hero
+mode: default
+content: {}
+hidden:
+  field_eyebrow: true
+  field_heading: true
+  field_image: true
+  field_link: true
+  field_link_secondary: true
+  field_stats: true
+  field_text: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,4 @@
+<section{% if id %} id="{{ id }}"{% endif %} class="wrap scroll-mt-40 py-8 lg:py-10">
+  {% if title %}<h2 class="mb-6 font-display text-2xl font-semibold">{{ title }}</h2>{% endif %}
+  {% block content %}{% endblock %}
+</section>

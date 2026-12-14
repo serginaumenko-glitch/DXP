@@ -1,0 +1,13 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Location card'
+status: stable
+description: 'Address with a map link.'
+props:
+  type: object
+  properties:
+    title:
+      type: [string, "null"]
+    label:
+      type: [string, "null"]
+    map_url:
+      type: [string, "null"]

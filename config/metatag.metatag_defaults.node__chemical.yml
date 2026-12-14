@@ -1,0 +1,15 @@
+uuid: aeb32fe1-186c-415c-ae1b-d8b99210cb4c
+langcode: uk
+status: true
+dependencies: {}
+id: node__chemical
+label: 'Вміст: Хімія'
+tags:
+  title: '[node:title] — [node:field_subtitle] | [site:name]'
+  description: '[node:title]: [node:field_subtitle]. Процес: [node:field_process:entity:name]. Виробник Дніпрохімпром, ціна та технічні дані на запит.'
+  canonical_url: '[node:url]'
+  og_title: '[node:title]'
+  og_description: '[node:field_subtitle]'
+  og_image: '[node:field_image:entity:field_media_image:og_image:url]'
+  og_type: website
+  og_url: '[current-page:url:absolute]'

@@ -1,0 +1,19 @@
+uuid: ba5a78d1-abff-4a14-8834-ace04ea7a62a
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_lead
+field_name: field_lead
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

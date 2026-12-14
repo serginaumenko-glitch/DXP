@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Page layout for DXP.
+ *
+ * Node pages are built with Layout Builder, and each section sets its own
+ * width (.wrap), so their content is full-bleed. Other pages (login, admin
+ * forms on the front-end theme, 404) get the standard .wrap gutter.
+ *
+ * Variables added in dxp_preprocess_page():
+ * - full_width: TRUE on node pages.
+ */
+#}
+<div class="flex min-h-screen flex-col">
+  {# The header and footer components render their own <header>/<footer>. #}
+  {{ page.header }}
+
+  {% if page.breadcrumb or page.highlighted %}
+    <div class="wrap pt-4">
+      {{ page.breadcrumb }}
+      {{ page.highlighted }}
+    </div>
+  {% endif %}
+
+  <main id="main-content" class="flex-1" tabindex="-1">
+    {% if full_width %}
+      {{ page.content }}
+    {% else %}
+      <div class="wrap py-10">
+        {{ page.content }}
+      </div>
+    {% endif %}
+  </main>
+
+  {{ page.footer }}
+</div>

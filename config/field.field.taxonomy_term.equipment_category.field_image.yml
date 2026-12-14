@@ -1,0 +1,24 @@
+uuid: 903171b5-f412-4550-b07c-f5019f683ec8
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_image
+    - media.type.image
+    - taxonomy.vocabulary.equipment_category
+id: taxonomy_term.equipment_category.field_image
+field_name: field_image
+entity_type: taxonomy_term
+bundle: equipment_category
+label: Зображення
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

@@ -1,0 +1,16 @@
+uuid: 3cab61e5-bb52-4ef8-bd35-d1989423010b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.basic
+_core:
+  default_config_hash: hBNNDTFwakREOTa6GGMqN899Iyrii0hInwSJtQ7Kj30
+id: block_content.basic.default
+targetEntityType: block_content
+bundle: basic
+mode: default
+content: {}
+hidden:
+  langcode: true
+  search_api_excerpt: true

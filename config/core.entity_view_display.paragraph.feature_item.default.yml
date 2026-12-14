@@ -1,0 +1,31 @@
+uuid: 1f5a44e7-997d-47ed-be83-4b0febdfbfe6
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.feature_item.field_feature_lead
+    - field.field.paragraph.feature_item.field_text
+    - paragraphs.paragraphs_type.feature_item
+id: paragraph.feature_item.default
+targetEntityType: paragraph
+bundle: feature_item
+mode: default
+content:
+  field_feature_lead:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 0
+    region: content
+  field_text:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

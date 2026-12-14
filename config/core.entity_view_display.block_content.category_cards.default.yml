@@ -1,0 +1,24 @@
+uuid: 4bf67fde-faf7-48df-afb4-16aba256a448
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.category_cards
+    - field.field.block_content.category_cards.field_background
+    - field.field.block_content.category_cards.field_heading
+    - field.field.block_content.category_cards.field_intro
+    - field.field.block_content.category_cards.field_terms
+    - field.field.block_content.category_cards.field_vocabulary
+id: block_content.category_cards.default
+targetEntityType: block_content
+bundle: category_cards
+mode: default
+content: {}
+hidden:
+  field_background: true
+  field_heading: true
+  field_intro: true
+  field_terms: true
+  field_vocabulary: true
+  langcode: true
+  search_api_excerpt: true

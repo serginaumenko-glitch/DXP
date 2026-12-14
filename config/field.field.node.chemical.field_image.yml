@@ -1,0 +1,24 @@
+uuid: e30fc4a2-c38a-4372-a792-c949f0803013
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_image
+    - media.type.image
+    - node.type.chemical
+id: node.chemical.field_image
+field_name: field_image
+entity_type: node
+bundle: chemical
+label: Фото
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

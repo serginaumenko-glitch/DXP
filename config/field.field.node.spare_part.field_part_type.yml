@@ -1,0 +1,25 @@
+uuid: 7cb02f69-c992-43e8-99c0-c2c5391297d3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_part_type
+    - node.type.spare_part
+    - taxonomy.vocabulary.part_type
+id: node.spare_part.field_part_type
+field_name: field_part_type
+entity_type: node
+bundle: spare_part
+label: Тип
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      part_type: part_type
+    auto_create: false
+field_type: entity_reference

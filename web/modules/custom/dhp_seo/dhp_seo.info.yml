@@ -1,0 +1,8 @@
+name: 'DHP SEO'
+type: module
+description: 'XML sitemap, JSON-LD (Organization, Product, BreadcrumbList) for DHP.'
+package: DHP
+core_version_requirement: ^12
+dependencies:
+  - dhp_catalog:dhp_catalog
+  - metatag:metatag

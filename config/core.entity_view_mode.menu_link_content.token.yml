@@ -1,0 +1,11 @@
+uuid: ab2febad-0768-4b6a-bdf0-3512108bb9c7
+langcode: uk
+status: true
+dependencies:
+  module:
+    - menu_link_content
+id: menu_link_content.token
+label: Token
+description: null
+targetEntityType: menu_link_content
+cache: true

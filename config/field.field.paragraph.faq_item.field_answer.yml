@@ -1,0 +1,24 @@
+uuid: 3504b6dc-6b81-478d-a175-f02079d6ee67
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_answer
+    - paragraphs.paragraphs_type.faq_item
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 1000
+id: paragraph.faq_item.field_answer
+field_name: field_answer
+entity_type: paragraph
+bundle: faq_item
+label: Відповідь
+description: ''
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

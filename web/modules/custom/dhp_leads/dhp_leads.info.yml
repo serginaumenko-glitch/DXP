@@ -1,0 +1,7 @@
+name: 'DHP Leads'
+type: module
+description: 'Lead (request) form: stored submissions, email notification, spam protection without contrib modules.'
+package: DHP
+core_version_requirement: ^12
+dependencies:
+  - dhp_site:dhp_site

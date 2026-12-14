@@ -1,0 +1,7 @@
+{# Renders the dhp_site_footer block data with the dxp:site-footer component. #}
+{{ include('dxp:site-footer', {
+  branding: branding,
+  contacts: contacts,
+  columns: columns,
+  year: year ~ '',
+}, with_context = false) }}

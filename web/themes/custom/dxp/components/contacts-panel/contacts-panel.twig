@@ -1,0 +1,21 @@
+<div class="grid gap-4 md:grid-cols-2">
+  <div class="rounded-card border border-line bg-bg p-6">
+    <p class="eyebrow text-muted">{{ 'Телефони'|t }}</p>
+    <ul class="mt-3 grid gap-2">
+      {% for p in phones %}<li class="flex items-center gap-3"><a href="{{ p.tel }}" class="num font-mono text-lg font-medium hover:text-primary">{{ p.label }}</a>{{ include('dxp:copy-button', { value: p.label, label: 'Скопіювати номер'|t }, with_context = false) }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="rounded-card border border-line bg-bg p-6">
+    {% if email %}
+      <p class="eyebrow text-muted">Email</p>
+      <p class="mt-3 flex items-center gap-3"><a href="mailto:{{ email }}" class="text-lg font-medium hover:text-primary">{{ email }}</a>{{ include('dxp:copy-button', { value: email, label: 'Скопіювати email'|t }, with_context = false) }}</p>
+    {% endif %}
+    {% if viber or telegram %}
+      <p class="eyebrow mt-6 text-muted">{{ 'Месенджери'|t }}</p>
+      <p class="mt-3 flex flex-wrap gap-3">
+        {% if viber %}<a href="{{ viber }}" class="rounded-card border border-line px-4 py-2 font-semibold hover:border-ink">Viber</a>{% endif %}
+        {% if telegram %}<a href="{{ telegram }}" class="rounded-card border border-line px-4 py-2 font-semibold hover:border-ink">Telegram</a>{% endif %}
+      </p>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,25 @@
+uuid: ddcb78f4-494f-4cd1-be48-862f5b1bb8d5
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_metals
+    - node.type.chemical
+    - taxonomy.vocabulary.metal
+id: node.chemical.field_metals
+field_name: field_metals
+entity_type: node
+bundle: chemical
+label: Метали
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      metal: metal
+    auto_create: false
+field_type: entity_reference

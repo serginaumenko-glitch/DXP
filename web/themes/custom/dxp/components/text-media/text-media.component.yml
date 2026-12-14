@@ -1,0 +1,19 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'text-media'
+status: stable
+description: 'Text (paragraphs, bullets or features) beside up to 3 images; image side left/right.'
+props:
+  type: object
+  properties:
+    paragraphs:
+      type: array
+    bullets:
+      type: array
+    features:
+      type: array
+    images:
+      type: array
+    side:
+      type: [string, "null"]
+    button:
+      type: [object, "null"]

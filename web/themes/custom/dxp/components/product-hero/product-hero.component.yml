@@ -1,0 +1,39 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Product hero'
+status: stable
+description: 'Top of a product page: breadcrumb, gallery, eyebrow, H1, subtitle, article (+copy), spec tiles, CTA, phone, note.'
+props:
+  type: object
+  properties:
+    breadcrumb:
+      type: array
+      items:
+        type: object
+    eyebrow:
+      type: [string, "null"]
+    title:
+      type: string
+    subtitle:
+      type: [string, "null"]
+    images:
+      type: array
+      items:
+        type: object
+    origin:
+      type: [string, "null"]
+    article:
+      type: [string, "null"]
+    specs:
+      type: array
+      items:
+        type: object
+    tags:
+      type: array
+    cta_title:
+      type: [string, "null"]
+    cta_url:
+      type: [string, "null"]
+    phone:
+      type: [object, "null"]
+    note:
+      type: [string, "null"]

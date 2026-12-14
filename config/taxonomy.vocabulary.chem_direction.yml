@@ -1,0 +1,9 @@
+uuid: c0474ded-4f16-4f17-96bc-bff0187edade
+langcode: uk
+status: true
+dependencies: {}
+name: 'Напрямки хімії'
+vid: chem_direction
+description: null
+weight: 0
+new_revision: false

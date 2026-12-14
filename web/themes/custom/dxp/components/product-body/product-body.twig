@@ -1,0 +1,16 @@
+<div class="grid gap-8">
+  <div class="prose-dhp">
+    {% for p in paragraphs %}<p>{{ p|nl2br }}</p>{% endfor %}
+    {% if benefits %}
+      <h3>{{ 'Ключові переваги'|t }}</h3>
+      <ul>{% for b in benefits %}<li><strong>{{ b.lead }}</strong> {{ b.text }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% for list in lists %}
+      <h3>{{ list.heading }}</h3>
+      <ul>{% for item in list.items %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endfor %}
+  </div>
+  {% if tip %}
+    <div class="max-w-[68ch]">{{ include('dxp:callout', { label: tip_label, text: tip }, with_context = false) }}</div>
+  {% endif %}
+</div>

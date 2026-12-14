@@ -1,0 +1,19 @@
+uuid: 6962d3e7-196a-4fea-8187-03a63a64dada
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_heading
+id: block_content.hero.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: hero
+label: Заголовок
+description: 'Головний заголовок сторінки (H1).'
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

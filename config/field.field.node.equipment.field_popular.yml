@@ -1,0 +1,21 @@
+uuid: 51eaa32b-26e2-4369-8d4b-525e5fa6f2c6
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_popular
+    - node.type.equipment
+id: node.equipment.field_popular
+field_name: field_popular
+entity_type: node
+bundle: equipment
+label: 'Показувати в «Популярне обладнання»'
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  on_label: Увімкнено
+  off_label: Вимкнено
+field_type: boolean

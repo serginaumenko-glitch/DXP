@@ -1,0 +1,9 @@
+<ul class="grid gap-4 sm:grid-cols-3">
+  {% for m in items %}
+    <li><a href="{{ m.url }}" class="group flex items-center gap-4 rounded-card border border-line bg-bg p-5 hover:border-ink">
+      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-card bg-plate font-mono text-xl font-semibold">{{ m.symbol }}</span>
+      <span class="min-w-0"><span class="block font-display font-semibold">{{ m.name }}</span><span class="num block font-mono text-sm text-muted">{{ m.count }} {{ 'препаратів'|t }}</span></span>
+      <span class="ml-auto text-muted group-hover:text-ink" aria-hidden="true">→</span>
+    </a></li>
+  {% endfor %}
+</ul>

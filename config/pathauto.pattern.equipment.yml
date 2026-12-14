@@ -1,0 +1,23 @@
+uuid: dd68535b-e4cf-416b-9d00-812061d71497
+langcode: uk
+status: true
+dependencies:
+  config:
+    - node.type.equipment
+  module:
+    - node
+id: equipment
+label: 'Обладнання Gema'
+type: 'canonical_entities:node'
+pattern: '/equipment/[node:title]'
+selection_criteria:
+  d0ba6341-38bf-45ec-b16b-1a095d77ca1f:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      equipment: equipment
+selection_logic: and
+weight: 0
+relationships: {}

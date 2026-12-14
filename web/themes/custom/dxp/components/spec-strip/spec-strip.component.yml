@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Spec strip'
+status: stable
+description: 'Label/value tiles in a row.'
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object

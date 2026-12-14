@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'metal-tiles'
+status: stable
+description: 'Metal tiles: symbol, name, product count, link to the filtered catalog.'
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object

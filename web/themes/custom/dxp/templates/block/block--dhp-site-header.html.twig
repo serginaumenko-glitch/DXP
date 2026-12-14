@@ -1,0 +1,9 @@
+{#
+  No box around the header: display: contents keeps the sticky header
+  working (a wrapping box would end the sticky area at the header's height).
+#}
+<div{{ attributes.addClass('contents') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ content }}
+</div>

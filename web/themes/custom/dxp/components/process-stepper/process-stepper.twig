@@ -1,0 +1,33 @@
+{#
+  steps: [{number, title, text, meta, url, product}].
+  variant 'links' (default): cards linking to each step's product.
+  variant 'position': compact row, step number `active` (1-5) highlighted.
+#}
+{% if variant == 'position' %}
+  <div>
+    {% if label %}<p class="eyebrow text-muted">{{ label }}</p>{% endif %}
+    <ol class="mt-4 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-5">
+      {% for step in steps %}
+        {% set on = loop.index == active %}
+        <li class="p-4 {{ on ? 'bg-primary text-primary-ink' : 'bg-surface' }}"{{ on ? ' aria-current="step"' }}>
+          <span class="num font-mono text-xs {{ on ? 'opacity-75' : 'text-muted' }}">{{ step.number|default('%02d'|format(loop.index)) }}</span>
+          <span class="mt-1 block font-semibold">{{ step.title }}</span>
+          {% if on and step.product %}<span class="mt-1 block font-mono text-xs">{{ step.product }}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+{% else %}
+  <ol class="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+    {% for step in steps %}
+      <li class="flex bg-surface">
+        <a href="{{ step.url|default('#') }}" class="group flex w-full flex-col p-5 hover:bg-surface2">
+          <span class="num font-mono text-xs text-muted">{{ step.number|default('%02d'|format(loop.index)) }}</span>
+          <span class="mt-3 font-display text-lg font-semibold">{{ step.title }}</span>
+          {% if step.text %}<span class="mt-1 text-sm text-muted">{{ step.text }}</span>{% endif %}
+          {% if step.meta %}<span class="num mt-auto pt-5 font-mono text-sm text-primary">{{ step.meta }}</span>{% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+{% endif %}

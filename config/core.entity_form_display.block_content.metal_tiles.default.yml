@@ -1,0 +1,45 @@
+uuid: 1cc0339a-6dfa-480b-b95f-91f1a0009291
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.metal_tiles
+    - field.field.block_content.metal_tiles.field_background
+    - field.field.block_content.metal_tiles.field_heading
+    - field.field.block_content.metal_tiles.field_intro
+id: block_content.metal_tiles.default
+targetEntityType: block_content
+bundle: metal_tiles
+mode: default
+content:
+  field_background:
+    type: options_select
+    weight: 50
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_heading:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_intro:
+    type: string_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {}
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {}
+hidden:
+  info: true

@@ -1,0 +1,28 @@
+uuid: cbf7f32f-e7ca-4222-bb8c-6b6e53eb5728
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.product_rail
+    - field.storage.block_content.field_nodes
+    - node.type.chemical
+    - node.type.equipment
+    - node.type.spare_part
+id: block_content.product_rail.field_nodes
+field_name: field_nodes
+entity_type: block_content
+bundle: product_rail
+label: 'Вибрані товари'
+description: 'Лише для джерела «Вибрані товари».'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      equipment: equipment
+      spare_part: spare_part
+      chemical: chemical
+field_type: entity_reference

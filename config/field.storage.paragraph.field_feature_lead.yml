@@ -1,0 +1,21 @@
+uuid: e69b48e0-6662-4c31-8a92-5517076edde7
+langcode: uk
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_feature_lead
+field_name: field_feature_lead
+entity_type: paragraph
+type: string
+settings:
+  max_length: 80
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

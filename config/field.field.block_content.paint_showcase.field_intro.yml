@@ -1,0 +1,24 @@
+uuid: 7096e086-1dca-4bcd-a18b-d1bc06d3e264
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_intro
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 300
+id: block_content.paint_showcase.field_intro
+field_name: field_intro
+entity_type: block_content
+bundle: paint_showcase
+label: Вступ
+description: 'Короткий текст під заголовком, 1–2 речення.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

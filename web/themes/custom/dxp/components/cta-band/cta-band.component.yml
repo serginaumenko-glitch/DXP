@@ -1,0 +1,17 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'CTA band'
+status: stable
+description: 'Primary-coloured band: heading, text, consultation button and phone.'
+props:
+  type: object
+  properties:
+    title:
+      type: [string, "null"]
+    text:
+      type: [string, "null"]
+    button_title:
+      type: [string, "null"]
+    button_url:
+      type: [string, "null"]
+    phone:
+      type: [object, "null"]

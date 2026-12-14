@@ -1,0 +1,19 @@
+uuid: fb25ea09-24d2-4fe8-b553-52eb9d36640e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_tags
+    - paragraphs.paragraphs_type.card_item
+id: paragraph.card_item.field_tags
+field_name: field_tags
+entity_type: paragraph
+bundle: card_item
+label: Мітки
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

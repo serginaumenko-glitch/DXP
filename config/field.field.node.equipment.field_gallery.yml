@@ -1,0 +1,24 @@
+uuid: a5454531-76a9-449e-b940-f93c34779cd2
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_gallery
+    - media.type.image
+    - node.type.equipment
+id: node.equipment.field_gallery
+field_name: field_gallery
+entity_type: node
+bundle: equipment
+label: Фото
+description: 'Перше фото головне. Немає фото: показується «Фото незабаром».'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

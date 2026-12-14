@@ -1,0 +1,15 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Copy button'
+status: stable
+description: 'Copies a value (phone, email, article) to the clipboard.'
+props:
+  type: object
+  properties:
+    value:
+      type: [string, "null"]
+    label:
+      type: [string, "null"]
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

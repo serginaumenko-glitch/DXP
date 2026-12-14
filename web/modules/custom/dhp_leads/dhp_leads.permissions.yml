@@ -1,0 +1,3 @@
+administer dhp leads:
+  title: 'Переглядати та видаляти заявки'
+  restrict access: true

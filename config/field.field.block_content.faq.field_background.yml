@@ -1,0 +1,23 @@
+uuid: bb27098a-f20a-4248-ba0b-4d723b5cf411
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.faq
+    - field.storage.block_content.field_background
+  module:
+    - options
+id: block_content.faq.field_background
+field_name: field_background
+entity_type: block_content
+bundle: faq
+label: Фон
+description: 'Фон розділу.'
+required: false
+translatable: true
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {}
+field_type: list_string

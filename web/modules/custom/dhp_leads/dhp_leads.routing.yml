@@ -1,0 +1,7 @@
+entity.dhp_lead.collection:
+  path: '/admin/content/leads'
+  defaults:
+    _entity_list: dhp_lead
+    _title: 'Заявки'
+  requirements:
+    _permission: 'administer dhp leads'

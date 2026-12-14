@@ -1,0 +1,22 @@
+dxp_one_col:
+  label: 'DXP: одна колонка'
+  category: 'DXP'
+  class: '\Drupal\dhp_site\Plugin\Layout\SectionLayout'
+  path: templates/layout
+  template: layout--dxp-one-col
+  default_region: content
+  regions:
+    content:
+      label: 'Вміст'
+dxp_two_col:
+  label: 'DXP: дві колонки'
+  category: 'DXP'
+  class: '\Drupal\dhp_site\Plugin\Layout\SectionLayout'
+  path: templates/layout
+  template: layout--dxp-two-col
+  default_region: first
+  regions:
+    first:
+      label: 'Перша колонка'
+    second:
+      label: 'Друга колонка'

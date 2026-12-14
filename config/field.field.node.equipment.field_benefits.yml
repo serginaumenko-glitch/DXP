@@ -1,0 +1,27 @@
+uuid: c7743fd8-7493-4aac-b6f0-b103e4f1708d
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_benefits
+    - node.type.equipment
+    - paragraphs.paragraphs_type.feature_item
+  module:
+    - entity_reference_revisions
+id: node.equipment.field_benefits
+field_name: field_benefits
+entity_type: node
+bundle: equipment
+label: 'Ключові переваги'
+description: ''
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      feature_item: feature_item
+    negate: 0
+field_type: entity_reference_revisions

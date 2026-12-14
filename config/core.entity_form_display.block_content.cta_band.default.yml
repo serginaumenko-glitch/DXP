@@ -1,0 +1,57 @@
+uuid: c3237f2f-429d-48fc-b1cb-e40bca3ff2dd
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_band
+    - field.field.block_content.cta_band.field_heading
+    - field.field.block_content.cta_band.field_link
+    - field.field.block_content.cta_band.field_show_phone
+    - field.field.block_content.cta_band.field_text
+  module:
+    - link
+id: block_content.cta_band.default
+targetEntityType: block_content
+bundle: cta_band
+mode: default
+content:
+  field_heading:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_link:
+    type: link_default
+    weight: 5
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {}
+  field_show_phone:
+    type: boolean_checkbox
+    weight: 6
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {}
+  field_text:
+    type: string_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {}
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {}
+hidden:
+  info: true

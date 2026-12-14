@@ -1,0 +1,24 @@
+uuid: 9ed8e1ab-1dff-44fd-85ad-94df8e87b67c
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.image_banner
+    - field.storage.block_content.field_image
+    - media.type.image
+id: block_content.image_banner.field_image
+field_name: field_image
+entity_type: block_content
+bundle: image_banner
+label: Зображення
+description: ''
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

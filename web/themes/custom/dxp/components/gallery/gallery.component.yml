@@ -1,0 +1,17 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Product gallery'
+status: stable
+description: 'Main image with thumbnails; origin tag on the main image.'
+props:
+  type: object
+  properties:
+    images:
+      type: array
+      items:
+        type: object
+    origin:
+      type: [string, "null"]
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

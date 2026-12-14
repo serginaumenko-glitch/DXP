@@ -1,0 +1,16 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Lead section'
+status: stable
+description: 'Lead form beside an intro and direct contacts.'
+props:
+  type: object
+  properties:
+    text:
+      type: [string, "null"]
+    phone:
+      type: [object, "null"]
+    email:
+      type: [string, "null"]
+slots:
+  form:
+    title: Form

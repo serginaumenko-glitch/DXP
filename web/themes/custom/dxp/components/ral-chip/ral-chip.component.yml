@@ -1,0 +1,13 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'RAL chip'
+status: stable
+description: 'Colour swatch with RAL code and name.'
+props:
+  type: object
+  properties:
+    code:
+      type: [string, "null"]
+    name:
+      type: [string, "null"]
+    hex:
+      type: [string, "null"]

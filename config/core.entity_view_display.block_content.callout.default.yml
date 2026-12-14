@@ -1,0 +1,20 @@
+uuid: ba319f0b-3e9e-4a50-9068-b130f07d6e23
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.callout
+    - field.field.block_content.callout.field_background
+    - field.field.block_content.callout.field_label
+    - field.field.block_content.callout.field_text
+id: block_content.callout.default
+targetEntityType: block_content
+bundle: callout
+mode: default
+content: {}
+hidden:
+  field_background: true
+  field_label: true
+  field_text: true
+  langcode: true
+  search_api_excerpt: true

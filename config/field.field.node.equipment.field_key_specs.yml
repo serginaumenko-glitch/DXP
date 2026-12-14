@@ -1,0 +1,21 @@
+uuid: 886ae065-1b64-434b-80d1-2dd8c6c88bb2
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_key_specs
+    - node.type.equipment
+  module:
+    - dhp_catalog
+id: node.equipment.field_key_specs
+field_name: field_key_specs
+entity_type: node
+bundle: equipment
+label: 'Ключові характеристики'
+description: '2–3 рядки для картки і плиток угорі сторінки.'
+required: false
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: spec_row
