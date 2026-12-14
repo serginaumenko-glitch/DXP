@@ -10,7 +10,7 @@
   </svg>
   <div class="wrap relative grid gap-10 py-12 lg:gap-14 lg:py-20{{ image ? ' lg:grid-cols-[1.05fr_1fr] lg:items-center' }}">
     <div class="min-w-0">
-      {% if eyebrow %}<p class="eyebrow text-accent">{{ eyebrow }}</p>{% endif %}
+      {% if eyebrow %}<p class="eyebrow text-accent-on-hero">{{ eyebrow }}</p>{% endif %}
       <h1 class="mt-4 font-display text-[2.4rem] font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]">{{ title }}</h1>
       {% if lead %}<p class="mt-6 max-w-xl text-lg text-hero-ink/75">{{ lead }}</p>{% endif %}
       {% if primary.url or secondary.url %}
@@ -33,7 +33,7 @@
         {% if caption.title %}
           <figcaption class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-card bg-hero/85 px-4 py-3 text-sm backdrop-blur sm:bottom-5 sm:left-5 sm:right-auto">
             <span><span class="block font-semibold">{{ caption.title }}</span>{% if caption.text %}<span class="block text-xs text-hero-ink/60">{{ caption.text }}</span>{% endif %}</span>
-            {% if caption.url %}<a href="{{ caption.url }}" class="shrink-0 font-semibold text-accent hover:underline">{{ caption.link_title }} <span aria-hidden="true">→</span></a>{% endif %}
+            {% if caption.url %}<a href="{{ caption.url }}" class="shrink-0 font-semibold text-accent-on-hero hover:underline">{{ caption.link_title }} <span aria-hidden="true">→</span></a>{% endif %}
           </figcaption>
         {% endif %}
       </figure>

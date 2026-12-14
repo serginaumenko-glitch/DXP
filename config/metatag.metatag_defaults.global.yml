@@ -5,7 +5,12 @@ dependencies: {}
 _core:
   default_config_hash: sL588ui1E_8-2c_UupwyYxcqX2OVyMFp3HTLbbFqvPc
 id: global
-label: Global
+label: Глобальне
 tags:
-  canonical_url: '[current-page:url]'
+  canonical_url: '[current-page:url:absolute]'
   title: '[current-page:title] | [site:name]'
+  og_site_name: '[site:name]'
+  og_locale: uk_UA
+  og_title: '[current-page:title]'
+  og_type: website
+  og_url: '[current-page:url:absolute]'

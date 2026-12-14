@@ -108,7 +108,7 @@ display:
           table: views
           field: result
           plugin_id: result
-          content: '<p class="text-sm text-muted">Знайдено: @total</p>'
+          content: '<h2 class="sr-only">Результати</h2><p class="text-sm text-muted">Знайдено: @total</p>'
       display_extenders: {}
     cache_metadata:
       max-age: -1

@@ -31,6 +31,7 @@ module.exports = {
         'primary-ink': token('primary-ink'),
         accent: token('accent'),
         'accent-ink': token('accent-ink'),
+        'accent-on-hero': 'rgb(var(--accent-on-hero) / <alpha-value>)',
         hero: token('hero'),
         'hero-ink': token('hero-ink'),
         plate: token('photo-plate'),

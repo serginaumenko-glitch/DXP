@@ -2,7 +2,7 @@
 <div class="min-w-0" data-gallery>
   <div class="relative aspect-[4/3] max-w-full overflow-hidden rounded-card border border-line bg-plate">
     {% if images %}
-      <img data-gallery-main src="{{ images[0].src }}" alt="{{ images[0].alt }}" class="h-full w-full object-contain p-6">
+      <img data-gallery-main fetchpriority="high" src="{{ images[0].src }}" alt="{{ images[0].alt }}" class="h-full w-full object-contain p-6">
     {% else %}
       {{ include('dxp:image-placeholder', { label: 'Фото товару незабаром' }, with_context = false) }}
     {% endif %}

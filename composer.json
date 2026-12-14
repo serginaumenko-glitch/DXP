@@ -26,6 +26,7 @@
         "drupal/metatag": "^2.2",
         "drupal/paragraphs": "1.x-dev@dev",
         "drupal/pathauto": "^1.16",
+        "drupal/redirect": "1.x-dev@dev",
         "drupal/search_api": "^1.44",
         "drupal/token": "^1.18"
     },
@@ -52,6 +53,11 @@
         "drupal-scaffold": {
             "locations": {
                 "web-root": "web/"
+            },
+            "file-mapping": {
+                "[web-root]/robots.txt": {
+                    "append": "assets/scaffold/robots-append.txt"
+                }
             }
         },
         "installer-paths": {

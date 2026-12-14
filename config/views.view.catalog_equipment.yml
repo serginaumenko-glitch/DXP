@@ -177,7 +177,7 @@ display:
           table: views
           field: result
           plugin_id: result
-          content: '<p class="text-sm text-muted">Показано @total позицій. Ціни на обладнання Gema залежать від комплектації: надішлемо пропозицію на запит.</p>'
+          content: '<h2 class="sr-only">Результати</h2><p class="text-sm text-muted">Показано @total позицій. Ціни на обладнання Gema залежать від комплектації: надішлемо пропозицію на запит.</p>'
       footer:
         footer:
           id: footer

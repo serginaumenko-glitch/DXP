@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.full
+    - field.field.node.landing_page.field_description
     - field.field.node.landing_page.layout_builder__layout
     - node.type.landing_page
   module:
@@ -79,6 +80,7 @@ bundle: landing_page
 mode: full
 content: {}
 hidden:
+  field_description: true
   langcode: true
   layout_builder__layout: true
   links: true

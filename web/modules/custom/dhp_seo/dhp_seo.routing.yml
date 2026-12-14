@@ -1,0 +1,6 @@
+dhp_seo.sitemap:
+  path: '/sitemap.xml'
+  defaults:
+    _controller: '\Drupal\dhp_seo\Controller\SitemapController'
+  requirements:
+    _access: 'TRUE'
