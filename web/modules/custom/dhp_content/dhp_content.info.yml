@@ -1,0 +1,7 @@
+name: 'DHP Content'
+type: module
+description: 'Initial DHP content (products, paints) shipped with the code and imported idempotently.'
+package: DHP
+core_version_requirement: ^12
+dependencies:
+  - dhp_catalog:dhp_catalog
