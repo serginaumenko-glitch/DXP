@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Product card'
+status: stable
+description: 'Equipment card: image or placeholder, origin tag, badge, title, subtitle, 2-3 spec pairs, Запит ціни / Деталі.'
+props:
+  type: object
+  properties:
+    url:
+      type: [string, "null"]
+    title:
+      type: [string, "null"]
+    subtitle:
+      type: [string, "null"]
+    image:
+      type: [string, "null"]
+    origin:
+      type: [string, "null"]
+    badge:
+      type: [string, "null"]
+    specs:
+      type: array
+      items:
+        type: object
+    request_url:
+      type: [string, "null"]

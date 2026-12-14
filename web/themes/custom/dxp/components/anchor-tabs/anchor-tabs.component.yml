@@ -1,0 +1,13 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Anchor tabs'
+status: stable
+description: 'Sticky in-page navigation for detail pages.'
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+    label:
+      type: [string, "null"]

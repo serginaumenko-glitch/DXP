@@ -1,0 +1,14 @@
+{#
+  DXP one-column section. settings: background (none|surface|hero),
+  width (wrap|full), spacing (normal|compact|none).
+#}
+{% set s = settings %}
+{% set bg = {none: '', surface: 'border-y border-line bg-surface', hero: 'bg-hero text-hero-ink'}[s.background|default('none')] %}
+{% set pad = {normal: 'py-16 lg:py-20', compact: 'py-8', none: ''}[s.spacing|default('normal')] %}
+{% if content %}
+  <section{{ attributes.addClass(bg) }}>
+    <div class="{{ s.width == 'full' ? '' : 'wrap' }} {{ s.width == 'full' ? '' : pad }}">
+      <div{{ region_attributes.content.addClass('grid', 'gap-8') }}>{{ content.content }}</div>
+    </div>
+  </section>
+{% endif %}

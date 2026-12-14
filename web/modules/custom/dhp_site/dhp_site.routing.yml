@@ -5,3 +5,13 @@ dhp_site.contacts:
     _title: 'Контакти компанії'
   requirements:
     _permission: 'administer dhp contacts'
+
+dhp_site.styleguide:
+  path: '/dxp/styleguide'
+  defaults:
+    _controller: '\Drupal\dhp_site\Controller\StyleguideController'
+    _title: 'Компоненти DXP'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    no_cache: TRUE
