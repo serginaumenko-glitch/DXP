@@ -1,0 +1,20 @@
+uuid: 91519062-82fe-488a-8dc7-cba1ac754849
+langcode: uk
+status: true
+dependencies:
+  theme:
+    - dxp
+id: dxp_local_tasks
+theme: dxp
+region: content
+weight: -9
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Вкладки
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {}

@@ -10,5 +10,5 @@ page:
   404: ''
   front: /admin/welcome
 weight_select_max: 100
-default_langcode: en
+default_langcode: uk
 mail_notification: null

@@ -1,0 +1,11 @@
+uuid: dd9a8fc1-4c4f-499c-8928-6f444fa15c3f
+langcode: uk
+status: true
+dependencies:
+  module:
+    - search_api
+id: search_api_task.token
+label: Token
+description: null
+targetEntityType: search_api_task
+cache: true

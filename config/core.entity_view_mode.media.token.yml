@@ -1,0 +1,11 @@
+uuid: ba8ebb05-efda-42da-bd5e-37073dba5523
+langcode: uk
+status: true
+dependencies:
+  module:
+    - media
+id: media.token
+label: Token
+description: null
+targetEntityType: media
+cache: true

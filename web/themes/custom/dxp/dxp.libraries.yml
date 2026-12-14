@@ -1,0 +1,23 @@
+fonts:
+  # Same families and weights as the prototype.
+  css:
+    theme:
+      'https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Onest:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap':
+        type: external
+        minified: true
+
+global:
+  # Built by Tailwind from src/css/dxp.css: `npm run build` in this folder.
+  css:
+    theme:
+      dist/dxp.css:
+        minified: true
+
+palette:
+  # Palette switcher (5 palettes from src/css/tokens.css).
+  js:
+    js/palette.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

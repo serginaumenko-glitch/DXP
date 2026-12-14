@@ -1,0 +1,12 @@
+{
+  "name": "dxp-theme",
+  "private": true,
+  "description": "Tailwind build for the DXP Drupal theme.",
+  "scripts": {
+    "build": "tailwindcss -i ./src/css/dxp.css -o ./dist/dxp.css --minify",
+    "watch": "tailwindcss -i ./src/css/dxp.css -o ./dist/dxp.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
