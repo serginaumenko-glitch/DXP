@@ -1,0 +1,6 @@
+dhp_site.contacts:
+  title: 'Контакти компанії'
+  description: 'Телефони, email, месенджери, адреси та тексти підвалу.'
+  parent: system.admin_config_system
+  route_name: dhp_site.contacts
+  weight: -20

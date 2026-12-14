@@ -1,0 +1,22 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Site footer
+status: stable
+description: 'Dark footer: logo and about text, link columns (footer menu), contacts, copyright and trademark line. Data comes from the dhp_site_footer block.'
+props:
+  type: object
+  properties:
+    branding:
+      type: object
+      title: Branding
+    contacts:
+      type: object
+      title: Contacts
+    columns:
+      type: array
+      title: Link columns
+      description: 'Top-level footer menu items (column headings) with below (links).'
+      items:
+        type: object
+    year:
+      type: string
+      title: Copyright year

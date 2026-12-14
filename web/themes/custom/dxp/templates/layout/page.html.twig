@@ -12,11 +12,8 @@
  */
 #}
 <div class="flex min-h-screen flex-col">
-  {% if page.header %}
-    <header class="site-header" role="banner">
-      {{ page.header }}
-    </header>
-  {% endif %}
+  {# The header and footer components render their own <header>/<footer>. #}
+  {{ page.header }}
 
   {% if page.breadcrumb or page.highlighted %}
     <div class="wrap pt-4">
@@ -35,9 +32,5 @@
     {% endif %}
   </main>
 
-  {% if page.footer %}
-    <footer class="mt-auto" role="contentinfo">
-      {{ page.footer }}
-    </footer>
-  {% endif %}
+  {{ page.footer }}
 </div>

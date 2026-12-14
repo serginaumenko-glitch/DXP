@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Default site header (fallback). The dxp theme overrides this template and
+ * renders the dxp:site-header component.
+ *
+ * Available variables: branding, contacts, menu, front_url, search_url,
+ * consult_url. See \Drupal\dhp_site\SiteData for the array shapes.
+ */
+#}
+<div class="dhp-site-header">
+  <a href="{{ front_url }}">{{ branding.name }}</a>
+  {% if menu %}
+    <nav aria-label="{{ 'Головне меню'|t }}">
+      <ul>
+        {% for item in menu %}
+          <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+  {% if contacts.main_phone.tel %}
+    <a href="{{ contacts.main_phone.tel }}">{{ contacts.main_phone.label }}</a>
+  {% endif %}
+</div>

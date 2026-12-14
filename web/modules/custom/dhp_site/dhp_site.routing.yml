@@ -1,0 +1,7 @@
+dhp_site.contacts:
+  path: '/admin/config/system/dhp-contacts'
+  defaults:
+    _form: '\Drupal\dhp_site\Form\ContactsForm'
+    _title: 'Контакти компанії'
+  requirements:
+    _permission: 'administer dhp contacts'
