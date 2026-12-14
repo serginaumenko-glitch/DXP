@@ -11,7 +11,7 @@ id: block_content.stat_strip.default
 targetEntityType: block_content
 bundle: stat_strip
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

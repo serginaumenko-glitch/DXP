@@ -1,7 +1,7 @@
 uuid: 486f9c3d-ead1-4330-acf5-f4d710ddb402
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: node__landing_page
 label: 'Вміст: Лендінг'
 tags:

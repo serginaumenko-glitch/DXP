@@ -10,7 +10,7 @@ id: block_content.basic.default
 targetEntityType: block_content
 bundle: basic
 mode: default
-content: {}
+content: {  }
 hidden:
   langcode: true
   search_api_excerpt: true

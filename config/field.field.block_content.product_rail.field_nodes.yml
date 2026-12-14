@@ -16,7 +16,7 @@ label: 'Вибрані товари'
 description: 'Лише для джерела «Вибрані товари».'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   handler: 'default:node'

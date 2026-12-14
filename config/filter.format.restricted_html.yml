@@ -1,7 +1,7 @@
 uuid: 48272579-13cd-4a34-b508-6bb3655241ed
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: mkvA7BHq3cGWeJyG9i0ZSYw2CSu_slZU10OBInsXVpU
 name: 'Restricted HTML'
@@ -13,7 +13,7 @@ filters:
     provider: filter
     status: true
     weight: 0
-    settings: {}
+    settings: {  }
   filter_html:
     id: filter_html
     provider: filter

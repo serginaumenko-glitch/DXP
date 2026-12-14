@@ -1,0 +1,37 @@
+display:
+  default:
+    display_options:
+      exposed_form:
+        options:
+          submit_button: Фільтр
+          reset_button_label: Скинути
+          exposed_sorts_label: 'Впорядкувати за'
+          sort_asc_label: Зрост
+          sort_desc_label: Спад
+      pager:
+        options:
+          expose:
+            items_per_page_label: 'Елементів на сторінку'
+            items_per_page_options_all_label: '- Усе -'
+            offset_label: Зміщення
+      fields:
+        redirect_source__path:
+          label: Від
+          separator: ', '
+        enabled:
+          label: Увімкнено
+          separator: ', '
+        created:
+          label: Створено
+      filters:
+        redirect_source__path:
+          expose:
+            label: Від
+        redirect_redirect__uri:
+          expose:
+            label: До
+        language:
+          expose:
+            label: 'Мова оригіналу'
+  page_1:
+    display_title: Сторінка

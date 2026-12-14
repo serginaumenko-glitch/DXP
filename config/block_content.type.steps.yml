@@ -1,7 +1,7 @@
 uuid: 9933ea09-4838-4158-b577-3023aee38335
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: steps
 label: Кроки
 revision: true

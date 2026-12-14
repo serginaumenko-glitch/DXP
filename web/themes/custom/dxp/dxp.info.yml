@@ -1,7 +1,7 @@
 name: DXP
 type: theme
 description: 'Custom theme for the DHP (Дніпрохімпром) site. Tailwind CSS v3 + Single Directory Components.'
-core_version_requirement: ^12
+core_version_requirement: ^11.5 || ^12
 base theme: false
 
 libraries:

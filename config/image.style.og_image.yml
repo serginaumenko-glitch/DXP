@@ -1,7 +1,7 @@
 uuid: 1b59afb2-f8cc-4391-ac43-9f1453fd33c5
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: og_image
 label: 'Соцмережі (1200×630, JPEG)'
 effects:

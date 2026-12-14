@@ -13,7 +13,7 @@ id: block_content.comparison.default
 targetEntityType: block_content
 bundle: comparison
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

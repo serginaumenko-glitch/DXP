@@ -15,7 +15,7 @@ label: 'Ключові характеристики'
 description: '2–3 рядки для картки і плиток угорі сторінки.'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
-settings: {}
+settings: {  }
 field_type: spec_row

@@ -13,7 +13,7 @@ id: block_content.card_grid.default
 targetEntityType: block_content
 bundle: card_grid
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_columns: true

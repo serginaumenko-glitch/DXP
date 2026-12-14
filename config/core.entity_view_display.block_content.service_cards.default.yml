@@ -12,7 +12,7 @@ id: block_content.service_cards.default
 targetEntityType: block_content
 bundle: service_cards
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

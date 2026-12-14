@@ -11,7 +11,7 @@ id: block_content.steps.default
 targetEntityType: block_content
 bundle: steps
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

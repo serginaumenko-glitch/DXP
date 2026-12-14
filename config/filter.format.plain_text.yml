@@ -1,7 +1,7 @@
 uuid: 8b022c52-06bf-4630-8480-ef92a4b67299
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: JLMwODO0epnA_H-jFlH9ezVfa5YBJniRv3MmLqYNl_Q
 name: 'Plain text'
@@ -13,13 +13,13 @@ filters:
     provider: filter
     status: true
     weight: 0
-    settings: {}
+    settings: {  }
   filter_html_escape:
     id: filter_html_escape
     provider: filter
     status: true
     weight: -10
-    settings: {}
+    settings: {  }
   filter_url:
     id: filter_url
     provider: filter

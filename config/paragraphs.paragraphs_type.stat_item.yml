@@ -1,10 +1,10 @@
 uuid: 716d58db-a84a-4e93-aad3-fdf5621099b7
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: stat_item
 label: Показник
 icon_uuid: null
 icon_default: null
 description: null
-behavior_plugins: {}
+behavior_plugins: {  }

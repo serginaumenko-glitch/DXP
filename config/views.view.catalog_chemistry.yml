@@ -60,7 +60,7 @@ display:
           perm: 'access content'
       cache:
         type: tag
-        options: {}
+        options: {  }
       empty:
         empty:
           id: empty
@@ -119,7 +119,7 @@ display:
           field: field_direction_target_id
           plugin_id: taxonomy_index_tid
           operator: or
-          value: {}
+          value: {  }
           group: 1
           exposed: true
           expose:
@@ -140,7 +140,7 @@ display:
           field: field_metals_target_id
           plugin_id: taxonomy_index_tid
           operator: or
-          value: {}
+          value: {  }
           group: 1
           exposed: true
           expose:
@@ -161,7 +161,7 @@ display:
           field: field_process_target_id
           plugin_id: taxonomy_index_tid
           operator: or
-          value: {}
+          value: {  }
           group: 1
           exposed: true
           expose:
@@ -179,7 +179,7 @@ display:
       style:
         type: html_list
         options:
-          grouping: {}
+          grouping: {  }
           row_class: ''
           type: ul
           wrapper_class: ''
@@ -209,7 +209,7 @@ display:
           empty: true
           content: '<div class="mt-8 flex flex-col gap-3 rounded-card border border-dashed border-line p-6 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-semibold">Не знайшли потрібний препарат?</p><p class="text-sm text-muted">Опишіть метал і процес — технолог ДХП підбере рішення.</p></div><a href="/contacts#request" class="shrink-0 rounded-card border border-line px-5 py-3 font-semibold hover:border-ink">Запитати технолога</a></div>'
           tokenize: false
-      display_extenders: {}
+      display_extenders: {  }
     cache_metadata:
       max-age: -1
       contexts:
@@ -219,14 +219,14 @@ display:
         - 'url.query_args:sort_by'
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }
   page:
     id: page
     display_title: Сторінка
     display_plugin: page
     position: 1
     display_options:
-      display_extenders: {}
+      display_extenders: {  }
       path: chemistry-catalog
     cache_metadata:
       max-age: -1
@@ -237,4 +237,4 @@ display:
         - 'url.query_args:sort_by'
         - 'user.node_grants:view'
         - user.permissions
-      tags: {}
+      tags: {  }

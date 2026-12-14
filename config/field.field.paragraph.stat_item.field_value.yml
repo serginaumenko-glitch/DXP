@@ -13,7 +13,7 @@ label: Значення
 description: 'Наприклад 180–200°C'
 required: true
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
-settings: {}
+settings: {  }
 field_type: string

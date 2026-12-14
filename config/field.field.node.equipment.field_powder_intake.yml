@@ -14,7 +14,7 @@ label: 'Забір порошку'
 description: 'Лише для ручних установок.'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'

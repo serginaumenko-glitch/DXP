@@ -15,7 +15,7 @@ label: 'Посилання «Усі»'
 description: 'Наприклад «Весь каталог» → /equipment-catalog'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   title: 2

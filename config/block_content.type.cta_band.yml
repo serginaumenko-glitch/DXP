@@ -1,7 +1,7 @@
 uuid: 026935e5-f938-4922-97c8-da353df8639e
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: cta_band
 label: 'Заклик до дії'
 revision: true

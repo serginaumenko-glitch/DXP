@@ -16,14 +16,14 @@ content:
     label: above
     settings:
       link: true
-    third_party_settings: {}
+    third_party_settings: {  }
     weight: 3
     region: content
   field_short_text:
     type: basic_string
     label: above
-    settings: {}
-    third_party_settings: {}
+    settings: {  }
+    third_party_settings: {  }
     weight: 2
     region: content
 hidden:

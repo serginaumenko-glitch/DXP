@@ -8,7 +8,7 @@ id: taxonomy_term.powder_intake.default
 targetEntityType: taxonomy_term
 bundle: powder_intake
 mode: default
-content: {}
+content: {  }
 hidden:
   description: true
   langcode: true

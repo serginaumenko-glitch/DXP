@@ -8,7 +8,7 @@ id: taxonomy_term.part_type.default
 targetEntityType: taxonomy_term
 bundle: part_type
 mode: default
-content: {}
+content: {  }
 hidden:
   description: true
   langcode: true

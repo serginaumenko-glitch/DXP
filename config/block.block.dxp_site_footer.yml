@@ -17,4 +17,4 @@ settings:
   label: 'DHP: підвал сайту'
   label_display: '0'
   provider: dhp_site
-visibility: {}
+visibility: {  }

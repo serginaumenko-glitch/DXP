@@ -1,7 +1,7 @@
 uuid: aec53723-f691-477c-8254-3d911bba8be3
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: Хімія
 type: chemical
 description: 'Препарат ДХП.'

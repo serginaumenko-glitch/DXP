@@ -1,7 +1,7 @@
 uuid: 5c11cdab-8d6a-4674-8425-b193d26d7248
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: node__equipment
 label: 'Вміст: Обладнання'
 tags:

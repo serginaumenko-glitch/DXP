@@ -1,7 +1,7 @@
 uuid: bdcb7fa0-e166-48b8-a6c0-479b9349b2b6
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: node__spare_part
 label: 'Вміст: Запчастина'
 tags:

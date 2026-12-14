@@ -1,7 +1,7 @@
 uuid: b5fa3f07-933f-474c-b4bc-03b10bdd8978
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: rpwvgyEURXLz_JjgMCrkS1rUv-0k3L79BpO-ReN7fDI
 id: node

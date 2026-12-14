@@ -52,7 +52,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: hero
             weight: 0
-            additional: {}
+            additional: {  }
           c9682d9c-1dca-4af1-b8b0-06af72ba615a:
             uuid: c9682d9c-1dca-4af1-b8b0-06af72ba615a
             region: content
@@ -65,7 +65,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: tabs
             weight: 1
-            additional: {}
+            additional: {  }
           ef84869c-2559-4e8e-acdd-38c7a2c504d6:
             uuid: ef84869c-2559-4e8e-acdd-38c7a2c504d6
             region: content
@@ -78,7 +78,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: body
             weight: 2
-            additional: {}
+            additional: {  }
           0cfcf1c3-6434-466b-8077-8ebf1dbbb0cb:
             uuid: 0cfcf1c3-6434-466b-8077-8ebf1dbbb0cb
             region: content
@@ -91,7 +91,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: specs
             weight: 3
-            additional: {}
+            additional: {  }
           e6d85688-309d-4f43-b707-f2f376685f04:
             uuid: e6d85688-309d-4f43-b707-f2f376685f04
             region: content
@@ -104,7 +104,7 @@ third_party_settings:
                 node: layout_builder.entity
               section: related
             weight: 4
-            additional: {}
+            additional: {  }
           a691693e-b410-4ade-a701-3ff11d184293:
             uuid: a691693e-b410-4ade-a701-3ff11d184293
             region: content
@@ -117,13 +117,13 @@ third_party_settings:
                 node: layout_builder.entity
               section: cta
             weight: 5
-            additional: {}
-        third_party_settings: {}
+            additional: {  }
+        third_party_settings: {  }
 id: node.equipment.default
 targetEntityType: node
 bundle: equipment
 mode: default
-content: {}
+content: {  }
 hidden:
   field_applications: true
   field_badge: true

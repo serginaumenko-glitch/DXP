@@ -1,7 +1,7 @@
 uuid: 065649bb-6946-4f3c-8aa6-090cc1d5b87e
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: 'Запчастина Gema'
 type: spare_part
 description: 'Запчастина з артикулом.'

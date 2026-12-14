@@ -1,7 +1,7 @@
 uuid: f268bcfd-9615-442a-94b2-85691e285269
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 id: metal_tiles
 label: 'Плитки металів'
 revision: true

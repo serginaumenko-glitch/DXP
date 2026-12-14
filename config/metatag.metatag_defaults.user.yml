@@ -1,7 +1,7 @@
 uuid: 701d7cc8-c78c-472a-a99e-b845ffa6e86d
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: MvQPTbQx0Vxwy0ordSHyixdZmLCMpvMdLD69dlwkrKc
 id: user

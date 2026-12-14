@@ -1,7 +1,7 @@
 uuid: d854ef20-b722-41a0-9cde-dfca777c9a5c
 langcode: uk
 status: true
-dependencies: {}
+dependencies: {  }
 name: Метали
 vid: metal
 description: null

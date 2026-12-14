@@ -15,4 +15,4 @@ settings:
   label: 'Основні дії'
   label_display: '0'
   provider: core
-visibility: {}
+visibility: {  }

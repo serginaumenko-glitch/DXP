@@ -1,7 +1,7 @@
 uuid: 400b4710-58a1-4bfa-916e-68fbf42d400f
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: VWUWqwszm5ZaqT3frIPWjyyVmvmWnWMFRphkVXCl8t0
 id: image

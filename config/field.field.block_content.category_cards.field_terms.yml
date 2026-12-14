@@ -15,7 +15,7 @@ label: 'Розділи (порядок)'
 description: 'Порожньо: усі розділи вибраного джерела.'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'

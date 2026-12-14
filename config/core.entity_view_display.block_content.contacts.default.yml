@@ -10,7 +10,7 @@ id: block_content.contacts.default
 targetEntityType: block_content
 bundle: contacts
 mode: default
-content: {}
+content: {  }
 hidden:
   field_background: true
   field_heading: true

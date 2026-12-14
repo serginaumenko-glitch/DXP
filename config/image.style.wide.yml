@@ -1,7 +1,7 @@
 uuid: e4da254f-2797-483c-91ff-6946383f1d44
 langcode: en
 status: true
-dependencies: {}
+dependencies: {  }
 _core:
   default_config_hash: vbPSqe3wbFSkaEY0zGy3NVpofBxcTZYrT6N2YPQX7nI
 name: wide

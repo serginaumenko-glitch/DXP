@@ -14,7 +14,7 @@ label: 'Моделі (порядок)'
 description: 'Колонки заповнюються з товару: забір порошку, «коли обрати».'
 required: false
 translatable: true
-default_value: {}
+default_value: {  }
 default_value_callback: ''
 settings:
   handler: 'default:node'
