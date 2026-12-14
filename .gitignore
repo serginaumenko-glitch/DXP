@@ -16,6 +16,7 @@
 /web/sites/*/*services*.yml
 !/web/sites/*/default.settings.php
 !/web/sites/*/default.services.yml
+!/web/sites/default/settings.ddev.php
 
 # Ignore user-generated files and private storage
 /web/sites/*/files

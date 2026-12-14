@@ -99,5 +99,9 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "chi-teck/drupal-code-generator": "^4@dev",
+        "drush/drush": "^15.0@rc"
     }
 }

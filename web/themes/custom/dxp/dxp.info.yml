@@ -1,0 +1,5 @@
+name: DXP
+type: theme
+description: 'Custom theme for the DXP site'
+core_version_requirement: ^12
+base theme: false
