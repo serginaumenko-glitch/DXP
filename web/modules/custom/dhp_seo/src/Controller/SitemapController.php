@@ -32,9 +32,7 @@ final class SitemapController implements ContainerInjectionInterface {
   public function __invoke(): CacheableResponse {
     $front = (string) \Drupal::config('system.site')->get('page.front');
     $urls = [Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString() => NULL];
-    foreach (['equipment-catalog', 'chemistry-catalog'] as $path) {
-      $urls[Url::fromUserInput('/' . $path, ['absolute' => TRUE])->toString()] = NULL;
-    }
+    // Catalogs are landing pages too (/equipment-catalog, /chemistry-catalog).
     $storage = $this->entityTypeManager->getStorage('node');
     $ids = $storage->getQuery()->accessCheck(TRUE)->condition('status', 1)->condition('type', self::BUNDLES, 'IN')->sort('type')->sort('title')->execute();
     foreach ($storage->loadMultiple($ids) as $node) {

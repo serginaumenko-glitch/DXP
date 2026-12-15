@@ -1,0 +1,23 @@
+uuid: d639efdc-d50e-462f-bb26-373af8eac015
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.catalog
+    - field.storage.block_content.field_caption_link
+  module:
+    - link
+id: block_content.catalog.field_caption_link
+field_name: field_caption_link
+entity_type: block_content
+bundle: catalog
+label: 'Плашка під фільтрами: посилання'
+description: 'Наприклад «Надіслати запит» → /contacts#request.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

@@ -6,8 +6,8 @@
 {% if content %}
   <section{{ attributes.addClass(bg) }}>
     <div class="{{ s.width == 'full' ? '' : 'wrap' }} {{ pad }} grid gap-10 lg:gap-14 {{ cols }}">
-      <div{{ region_attributes.first.addClass('grid', 'min-w-0', 'content-start', 'gap-8') }}>{{ content.first }}</div>
-      <div{{ region_attributes.second.addClass('grid', 'min-w-0', 'content-start', 'gap-8') }}>{{ content.second }}</div>
+      <div{{ region_attributes.first.addClass('grid', 'min-w-0', 'content-start') }}>{{ content.first }}</div>
+      <div{{ region_attributes.second.addClass('grid', 'min-w-0', 'content-start') }}>{{ content.second }}</div>
     </div>
   </section>
 {% endif %}

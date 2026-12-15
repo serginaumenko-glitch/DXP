@@ -14,6 +14,7 @@ use Drupal\dhp_leads\Form\LeadForm;
 use Drupal\dhp_site\SiteData;
 use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
+use Drupal\views\Views;
 
 /**
  * Turns DHP block_content entities into dxp component render arrays.
@@ -45,6 +46,35 @@ final class BlockData {
     'locations' => 'Адреси',
     'contacts' => 'Контакти',
     'lead_form' => 'Форма заявки',
+    'catalog' => 'Каталог',
+  ];
+
+  /**
+   * Catalog views: fixed interface texts around the filters and results.
+   *
+   * Filters: exposed identifier => label of the «all» option, an optional
+   * hint, and the chip style (stack: full-width buttons, pills: wrapping).
+   */
+  public const CATALOGS = [
+    'catalog_equipment' => [
+      'noun' => 'позицій',
+      'sidebar' => '240px',
+      'filters' => [
+        'category' => ['all' => 'Усе обладнання', 'style' => 'stack'],
+        'intake' => ['all' => 'Будь-який', 'hint' => 'для ручних установок', 'style' => 'pills'],
+      ],
+      'empty' => ['title' => 'Нічого не знайдено', 'text' => 'Спробуйте інший розділ або скиньте фільтри.'],
+    ],
+    'catalog_chemistry' => [
+      'noun' => 'препаратів',
+      'sidebar' => '250px',
+      'filters' => [
+        'direction' => ['all' => 'Усі напрямки', 'style' => 'stack'],
+        'metal' => ['all' => 'Будь-який', 'style' => 'pills', 'symbols' => TRUE],
+        'process' => ['all' => 'Будь-який', 'style' => 'pills'],
+      ],
+      'empty' => ['title' => 'Немає препаратів з таким поєднанням', 'text' => 'Змініть метал чи процес або запитайте технолога.', 'link_title' => 'Запитати технолога', 'link_url' => '/contacts#request'],
+    ],
   ];
 
   /**
@@ -74,7 +104,7 @@ final class BlockData {
     $method = lcfirst(str_replace('_', '', ucwords($block->bundle(), '_')));
     $content = method_exists($this, $method) ? $this->$method($block, $cache) : [];
     // Full-bleed blocks bring their own frame.
-    if (!in_array($block->bundle(), ['hero', 'image_banner', 'cta_band'], TRUE) && $content) {
+    if (!in_array($block->bundle(), ['hero', 'image_banner', 'cta_band', 'catalog'], TRUE) && $content) {
       // Some layouts put the heading inside their own column.
       $own = $this->ownHeading($block);
       $content = $this->c('dxp:block-section', [
@@ -178,7 +208,8 @@ final class BlockData {
         'title' => $this->str($p, 'field_title'),
         'text' => $this->str($p, 'field_text'),
         'footnote' => implode(' · ', $this->strs($p, 'field_tags')),
-        'image' => $this->images($p, 'field_image', 'large', $cache)[0]['src'] ?? NULL,
+        'image' => $this->images($p, 'field_image', 'card', $cache)[0]['src'] ?? NULL,
+        'image_fit' => $this->str($p, 'field_image_fit') ?: 'cover',
       ]);
     }
     return $this->grid($cards, (int) ($this->str($b, 'field_columns') ?: 3));
@@ -392,8 +423,15 @@ final class BlockData {
         }
         $chips[] = ['code' => 'RAL ' . $this->str($node, 'field_ral_code'), 'hex' => $this->str($node, 'field_hex') ?: '#cccccc'];
       }
-      $card = $featured ? $this->products->card($featured[0], $cache) : NULL;
-      return $this->c('dxp:paint-showcase', $this->heading($b) + ['chips' => $chips], $card ? ['featured' => $this->c($card['component'], $card['props'])] : []);
+      // The picked paint, else the first paint with a price.
+      $picked = array_values(array_filter($b->get('field_nodes')->referencedEntities(), fn($n) => $n instanceof NodeInterface && $n->bundle() === 'powder_paint' && $n->access('view')));
+      $paint = $picked[0] ?? $featured[0] ?? NULL;
+      if ($paint) {
+        $props = $this->products->paintCard($paint, $cache);
+        $chips = array_values(array_filter($chips, fn($chip) => $chip['code'] !== 'RAL ' . $this->str($paint, 'field_ral_code')));
+      }
+      $slots = $paint ? ['featured' => $this->c('dxp:paint-card', ['variant' => 'teaser'] + $props)] : [];
+      return $this->c('dxp:paint-showcase', $this->heading($b) + ['chips' => $chips], $slots);
     }
     $build = [];
     if ($this->bool($b, 'field_show_featured')) {
@@ -403,6 +441,37 @@ final class BlockData {
       $build['ral'] = ['#type' => 'container', '#attributes' => ['class' => ['mt-8']], 'view' => ['#type' => 'view', '#name' => 'product_rails', '#display_id' => 'ral_colors']];
     }
     return $build;
+  }
+
+  /**
+   * Catalog: the view's block display with filters, framed by the page
+   * header (breadcrumb, H1, count) and the editor's sidebar box. The views
+   * templates (dxp theme) read the texts from $view->element['#dxp_catalog'].
+   */
+  private function catalog(BlockContentInterface $b, CacheableMetadata $cache): array {
+    $id = $this->str($b, 'field_catalog');
+    if (!isset(self::CATALOGS[$id]) || !($view = Views::getView($id)) || !$view->access('catalog')) {
+      return [];
+    }
+    $parent = $this->link($b, 'field_link');
+    $box = $this->link($b, 'field_caption_link');
+    $view->setDisplay('catalog');
+    $view->element['#dxp_catalog'] = self::CATALOGS[$id] + [
+      'title' => $this->str($b, 'field_heading') ?: (string) $view->getTitle(),
+      'lead' => $this->str($b, 'field_text') ?: NULL,
+      'crumbs' => array_values(array_filter([
+        ['title' => 'Головна', 'url' => '/'],
+        $parent,
+        ['title' => 'Каталог', 'url' => NULL],
+      ])),
+      'box' => $this->str($b, 'field_caption') ? [
+        'title' => $this->str($b, 'field_caption'),
+        'text' => $this->str($b, 'field_caption_text') ?: NULL,
+        'link_title' => $box['title'] ?? NULL,
+        'url' => $box['url'] ?? NULL,
+      ] : NULL,
+    ];
+    return $view->executeDisplay('catalog') ?? [];
   }
 
   /**

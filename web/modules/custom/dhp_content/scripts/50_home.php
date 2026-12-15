@@ -18,6 +18,14 @@ $node->setRevisionLogMessage('Homepage rebuilt from the prototype');
 $node->save();
 $recordUsage($node);
 
+// Short description for the homepage paint card (only when empty).
+foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'powder_paint', 'field_ral_code' => '9005']) as $paint) {
+  if ($paint->get('field_subtitle')->isEmpty()) {
+    $paint->set('field_subtitle', 'Матова муарова фактура з ефектом «наждачки». Для зовнішніх і внутрішніх робіт.')->save();
+    echo "RAL 9005: short description set\n";
+  }
+}
+
 // The hero and process line link to /chemistry#process: anchor the Хімія
 // page's process line (same revision, the layout keeps its reference).
 $chem = \Drupal::service('path_alias.manager')->getPathByAlias('/chemistry');

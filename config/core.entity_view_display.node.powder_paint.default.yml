@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.powder_paint.field_image
     - field.field.node.powder_paint.field_price_per_kg
     - field.field.node.powder_paint.field_ral_code
+    - field.field.node.powder_paint.field_subtitle
     - node.type.powder_paint
   module:
     - options
@@ -88,5 +89,6 @@ content:
     weight: 100
     region: content
 hidden:
+  field_subtitle: true
   langcode: true
   search_api_excerpt: true

@@ -37,6 +37,15 @@ function dhp_content_deploy_home_prototype(): string {
 }
 
 /**
+ * Catalogs as landing pages: the «Каталог» block replaces the view pages.
+ */
+function dhp_content_deploy_catalog_pages(): string {
+  ob_start();
+  require __DIR__ . '/scripts/60_catalogs.php';
+  return trim((string) ob_get_clean());
+}
+
+/**
  * English URLs: aliases, anchors and stored links.
  *
  * Old aliases get 301 redirects (redirect module, auto_redirect). Runs after

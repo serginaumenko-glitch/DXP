@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
 
 /**
@@ -85,5 +86,120 @@ function dxp_preprocess_page_title(array &$variables): void {
   if (\Drupal::routeMatch()->getRouteName() === 'entity.node.canonical' && $node instanceof \Drupal\node\NodeInterface
     && in_array($node->bundle(), ['landing_page', 'equipment', 'chemical', 'spare_part'], TRUE)) {
     $variables['title'] = NULL;
+  }
+}
+
+/**
+ * Catalog texts set by the DHP «Каталог» block (BlockData::catalog()).
+ */
+function _dxp_catalog(?\Drupal\views\ViewExecutable $view): ?array {
+  return $view?->element['#dxp_catalog'] ?? NULL;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for views_view.
+ */
+function dxp_theme_suggestions_views_view_alter(array &$suggestions, array $variables): void {
+  if (_dxp_catalog($variables['view'] ?? NULL)) {
+    $suggestions[] = 'views_view__dxp_catalog';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_view: catalog header data.
+ */
+function dxp_preprocess_views_view(array &$variables): void {
+  if ($catalog = _dxp_catalog($variables['view'])) {
+    $variables['catalog'] = $catalog + ['total' => (int) ($variables['view']->total_rows ?? count($variables['view']->result))];
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for views_exposed_form.
+ *
+ * Catalog filters: labels become eyebrows in the template, «all» options get
+ * readable names, metals show their symbol, chips get their style.
+ */
+function dxp_form_views_exposed_form_alter(array &$form, FormStateInterface $form_state): void {
+  if (!($catalog = _dxp_catalog($form_state->get('view')))) {
+    return;
+  }
+  $form['#dxp_catalog'] = $catalog;
+  // Full sidebar height, so the sticky filter panel can follow the scroll.
+  $form['#attributes']['class'][] = 'lg:h-full';
+  foreach ($catalog['filters'] as $key => $filter) {
+    if (!isset($form[$key])) {
+      continue;
+    }
+    $form[$key]['#dxp_chip'] = $filter['style'];
+    $form[$key]['#title_display'] = 'invisible';
+    if (isset($form[$key]['#options']['All'])) {
+      $form[$key]['#options']['All'] = $filter['all'];
+    }
+    if (!empty($filter['symbols'])) {
+      foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadMultiple(array_filter(array_keys($form[$key]['#options']), 'is_numeric')) as $tid => $term) {
+        if ($symbol = $term->get('field_symbol')->value) {
+          $form[$key]['#options'][$tid] = $symbol . ' · ' . $term->label();
+        }
+      }
+    }
+  }
+  if (isset($form['sort_by'])) {
+    $form['sort_by']['#title'] = t('Сортувати');
+    $form['sort_by']['#attributes']['class'][] = 'rounded-card border border-line bg-surface px-3 py-2';
+  }
+  if (isset($form['actions']['reset'])) {
+    $form['actions']['reset']['#attributes']['class'] = ['cursor-pointer', 'bg-transparent', 'p-0', 'text-sm', 'font-semibold', 'text-primary', 'hover:underline'];
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for views_exposed_form.
+ */
+function dxp_theme_suggestions_views_exposed_form_alter(array &$suggestions, array $variables): void {
+  if (!empty($variables['form']['#dxp_catalog'])) {
+    $suggestions[] = 'views_exposed_form__dxp_catalog';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_exposed_form: filter groups.
+ */
+function dxp_preprocess_views_exposed_form(array &$variables): void {
+  if (!($catalog = $variables['form']['#dxp_catalog'] ?? NULL)) {
+    return;
+  }
+  $variables['catalog'] = $catalog;
+  $variables['filters'] = [];
+  foreach ($catalog['filters'] as $key => $filter) {
+    if (isset($variables['form'][$key])) {
+      $variables['filters'][] = ['key' => $key, 'label' => $variables['form'][$key]['#title'] ?? '', 'hint' => $filter['hint'] ?? NULL];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for bef_links: catalog chip classes.
+ */
+function dxp_preprocess_bef_links(array &$variables): void {
+  $style = $variables['element']['#dxp_chip'] ?? NULL;
+  if (!$style) {
+    return;
+  }
+  $chip = $style === 'stack'
+    ? ['f-chip', 'shrink-0', 'cursor-pointer', 'rounded-card', 'border', 'border-line', 'bg-surface', 'px-3', 'py-2', 'text-left', 'text-sm', 'font-medium']
+    : ['f-chip', 'shrink-0', 'cursor-pointer', 'rounded-full', 'border', 'border-line', 'bg-surface', 'px-3', 'py-1.5', 'text-sm'];
+  foreach ($variables['children'] ?? [] as $child) {
+    if (isset($variables['element'][$child])) {
+      $variables['element'][$child]['#attributes']['class'] = array_merge($variables['element'][$child]['#attributes']['class'] ?? [], $chip);
+    }
+  }
+  // Full class names: Tailwind keeps only classes it finds written out.
+  $class = $style === 'stack' ? 'dxp-filter dxp-filter--stack' : 'dxp-filter dxp-filter--pills';
+  if ($variables['attributes'] instanceof \Drupal\Core\Template\Attribute) {
+    $variables['attributes']->addClass($class);
+  }
+  else {
+    $variables['attributes']['class'][] = $class;
   }
 }

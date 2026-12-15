@@ -17,6 +17,10 @@ props:
       type: [string, "null"]
     image_alt:
       type: [string, "null"]
+    variant:
+      type: [string, "null"]
+    summary:
+      type: [string, "null"]
     bullets:
       type: array
       items:

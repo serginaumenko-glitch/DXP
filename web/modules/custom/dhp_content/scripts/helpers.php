@@ -50,8 +50,10 @@ $nodes = function (string $bundle, array $titles): array {
 $p = fn(string $type, array $v) => Paragraph::create(['type' => $type] + $v);
 $stat = fn(string $label, string $value) => $p('stat_item', ['field_label' => $label, 'field_value' => $value]);
 $link = fn(string $title, string $path) => ['uri' => 'internal:' . $path, 'title' => $title];
-$card = fn(string $title, string $text, string $tags, string $path, ?string $img = NULL) => $p('card_item', [
+// $fit: cover (photos) or contain (product shots on white).
+$card = fn(string $title, string $text, string $tags, string $path, ?string $img = NULL, string $fit = 'cover') => $p('card_item', [
   'field_title' => $title,
+  'field_image_fit' => $fit,
   'field_text' => $text,
   'field_tags' => array_values(array_filter(array_map('trim', explode('·', $tags)))),
   'field_link' => ['uri' => 'internal:' . $path],

@@ -1,0 +1,21 @@
+uuid: 0a2b74e4-46e4-4c64-9470-1838f32545c9
+langcode: uk
+status: true
+dependencies: {  }
+name: card
+label: 'Картка (800×800)'
+effects:
+  47fc1a36-391c-413c-9a46-63b07ea7714b:
+    uuid: 47fc1a36-391c-413c-9a46-63b07ea7714b
+    id: image_scale
+    weight: 0
+    data:
+      width: 800
+      height: 800
+      upscale: false
+  c161d9f7-2c1f-45a6-bbb9-7eb2129fb69d:
+    uuid: c161d9f7-2c1f-45a6-bbb9-7eb2129fb69d
+    id: image_convert_avif
+    weight: 2
+    data:
+      extension: webp

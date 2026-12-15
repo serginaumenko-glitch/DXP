@@ -9,6 +9,7 @@ dependencies:
     - field.field.block_content.paint_showcase.field_heading
     - field.field.block_content.paint_showcase.field_intro
     - field.field.block_content.paint_showcase.field_link
+    - field.field.block_content.paint_showcase.field_nodes
     - field.field.block_content.paint_showcase.field_show_featured
     - field.field.block_content.paint_showcase.field_show_ral
 id: block_content.paint_showcase.default
@@ -22,6 +23,7 @@ hidden:
   field_heading: true
   field_intro: true
   field_link: true
+  field_nodes: true
   field_show_featured: true
   field_show_ral: true
   langcode: true

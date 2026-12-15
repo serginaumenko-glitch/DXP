@@ -8,7 +8,7 @@
 {% if content %}
   <section{{ attributes.addClass(bg) }}>
     <div class="{{ s.width == 'full' ? '' : 'wrap' }} {{ s.width == 'full' ? '' : pad }}">
-      <div{{ region_attributes.content.addClass('grid', 'gap-8') }}>{{ content.content }}</div>
+      <div{{ region_attributes.content.addClass('grid') }}>{{ content.content }}</div>
     </div>
   </section>
 {% endif %}

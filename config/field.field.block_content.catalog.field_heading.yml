@@ -1,0 +1,19 @@
+uuid: 01a07769-21cb-46e6-b9f4-52cb5739f901
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.catalog
+    - field.storage.block_content.field_heading
+id: block_content.catalog.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: catalog
+label: 'Заголовок сторінки'
+description: 'H1, до 120 символів. Наприклад «Каталог обладнання Gema».'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

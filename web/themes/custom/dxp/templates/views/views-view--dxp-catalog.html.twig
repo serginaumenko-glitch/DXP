@@ -1,0 +1,50 @@
+{#
+/**
+ * @file
+ * Catalog view (DHP «Каталог» block): header band with breadcrumb, H1 and
+ * count; filter sidebar (exposed form) beside the results.
+ *
+ * catalog: see BlockData::CATALOGS and BlockData::catalog(), plus total.
+ */
+#}
+{% set c = catalog %}
+<div{{ attributes.addClass(dom_id ? 'js-view-dom-id-' ~ dom_id) }}>
+  <section class="border-b border-line bg-surface">
+    <div class="wrap py-8">
+      {% if c.crumbs %}
+        <nav aria-label="{{ 'Навігаційний ланцюжок'|t }}" class="text-sm text-muted">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {% for crumb in c.crumbs %}
+              {% if not loop.first %}<li aria-hidden="true">/</li>{% endif %}
+              <li>{% if crumb.url and not loop.last %}<a href="{{ crumb.url }}" class="hover:text-ink">{{ crumb.title }}</a>{% else %}<span class="text-ink" aria-current="page">{{ crumb.title }}</span>{% endif %}</li>
+            {% endfor %}
+          </ol>
+        </nav>
+      {% endif %}
+      <div class="mt-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{{ c.title }}</h1>
+          {% if c.lead %}<p class="mt-2 text-muted">{{ c.lead }}</p>{% endif %}
+        </div>
+        <p class="text-sm text-muted">{{ 'Показано'|t }} <span class="num font-semibold text-ink">{{ c.total }}</span> {{ c.noun }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap py-8">
+    <div class="relative grid gap-8 {{ c.sidebar == '250px' ? 'lg:grid-cols-[250px_1fr]' : 'lg:grid-cols-[240px_1fr]' }}">
+      <aside class="min-w-0" aria-label="{{ 'Фільтри'|t }}">{{ exposed }}</aside>
+      <div class="min-w-0 lg:pt-16">
+        {% if rows %}
+          {{ rows }}
+        {% else %}
+          <div class="rounded-card border border-dashed border-line p-10 text-center">
+            <p class="font-semibold">{{ c.empty.title }}</p>
+            <p class="mt-1 text-sm text-muted">{{ c.empty.text }}{% if c.empty.link_url %} <a href="{{ c.empty.link_url }}" class="text-primary underline">{{ c.empty.link_title }}</a>{% endif %}</p>
+          </div>
+        {% endif %}
+        {{ pager }}
+      </div>
+    </div>
+  </div>
+</div>

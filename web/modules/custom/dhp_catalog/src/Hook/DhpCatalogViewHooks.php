@@ -27,11 +27,15 @@ final class DhpCatalogViewHooks {
    */
   #[Hook('node_view')]
   public function nodeView(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, string $view_mode): void {
-    if ($view_mode !== 'card' || !isset(ProductData::HUBS[$node->bundle()])) {
+    if (!in_array($view_mode, ['card', 'catalog'], TRUE) || !isset(ProductData::HUBS[$node->bundle()])) {
       return;
     }
     $cache = new CacheableMetadata();
     $card = $this->products->card($node, $cache);
+    // In the catalog grid spare parts are tiles like the equipment cards.
+    if ($view_mode === 'catalog' && $node->bundle() === 'spare_part') {
+      $card['props']['variant'] = 'tile';
+    }
     $build['dhp_card'] = ['#type' => 'component', '#component' => $card['component'], '#props' => $card['props']];
     $cache->applyTo($build['dhp_card']);
   }

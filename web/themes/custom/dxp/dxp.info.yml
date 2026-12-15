@@ -9,6 +9,14 @@ libraries:
   - dxp/global
   - dxp/palette
 
+libraries-override:
+  # BEF styles its filter buttons as blue underlined links; the theme styles
+  # them as chips (dxp_preprocess_bef_links()).
+  better_exposed_filters/bef_links:
+    css:
+      theme:
+        css/bef_links.css: false
+
 libraries-extend:
   layout_builder/drupal.layout_builder:
     - dxp/layout-builder

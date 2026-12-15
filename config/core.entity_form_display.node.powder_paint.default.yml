@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.powder_paint.field_image
     - field.field.node.powder_paint.field_price_per_kg
     - field.field.node.powder_paint.field_ral_code
+    - field.field.node.powder_paint.field_subtitle
     - node.type.powder_paint
   module:
     - media_library
@@ -71,6 +72,14 @@ content:
   field_ral_code:
     type: string_textfield
     weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_subtitle:
+    type: string_textfield
+    weight: 10
     region: content
     settings:
       size: 60

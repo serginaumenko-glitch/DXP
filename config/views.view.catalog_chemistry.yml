@@ -3,7 +3,7 @@ langcode: uk
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.node.card
+    - core.entity_view_mode.node.catalog
     - node.type.chemical
     - taxonomy.vocabulary.chem_direction
     - taxonomy.vocabulary.chem_process
@@ -183,11 +183,11 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--3'
+          class: 'dxp-grid dxp-grid--catalog'
       row:
         type: 'entity:node'
         options:
-          view_mode: card
+          view_mode: catalog
       query:
         type: views_query
         options:
@@ -220,14 +220,15 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
-  page:
-    id: page
-    display_title: Сторінка
-    display_plugin: page
+  catalog:
+    id: catalog
+    display_title: Каталог
+    display_plugin: block
     position: 1
     display_options:
       display_extenders: {  }
-      path: chemistry-catalog
+      block_description: 'Каталог хімії'
+      block_hide_empty: false
     cache_metadata:
       max-age: -1
       contexts:

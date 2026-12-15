@@ -89,18 +89,7 @@ final class ProductData {
         'metals' => $this->metals($node, $cache),
         'methods' => implode(' · ', $this->termLabels($node, 'field_application', $cache)),
       ]],
-      'powder_paint' => $node->get('field_featured')->value ? ['component' => 'dxp:paint-card', 'props' => [
-        'title' => $node->label(),
-        'ral' => 'RAL ' . $this->str($node, 'field_ral_code'),
-        'finish' => $this->listLabel($node, 'field_finish'),
-        'hex' => $this->str($node, 'field_hex') ?: NULL,
-        'image' => $this->images($node, 'field_image', 'large', $cache)[0]['src'] ?? NULL,
-        'image_alt' => $node->label(),
-        'bullets' => array_map(fn($v) => ['text' => $v['value']], $node->get('field_bullets')->getValue()),
-        'price' => $node->get('field_price_per_kg')->value ? rtrim(rtrim((string) $node->get('field_price_per_kg')->value, '0'), '.') : NULL,
-        'unit' => 'грн/кг',
-        'order_url' => $this->requestUrl($node),
-      ]] : ['component' => 'dxp:ral-chip', 'props' => [
+      'powder_paint' => $node->get('field_featured')->value ? ['component' => 'dxp:paint-card', 'props' => $this->paintCard($node, $cache)] : ['component' => 'dxp:ral-chip', 'props' => [
         'code' => 'RAL ' . $this->str($node, 'field_ral_code'),
         'name' => $node->label(),
         'hex' => $this->str($node, 'field_hex') ?: NULL,
@@ -111,6 +100,29 @@ final class ProductData {
         'hex' => $this->str($node, 'field_hex') ?: NULL,
       ]],
     };
+  }
+
+  /**
+   * Props for dxp:paint-card (any paint, with or without a price).
+   *
+   * @return array<string, mixed>
+   *   Props.
+   */
+  public function paintCard(NodeInterface $node, CacheableMetadata $cache): array {
+    $cache->addCacheableDependency($node);
+    return [
+      'title' => $node->label(),
+      'ral' => 'RAL ' . $this->str($node, 'field_ral_code'),
+      'finish' => $this->listLabel($node, 'field_finish'),
+      'hex' => $this->str($node, 'field_hex') ?: NULL,
+      'image' => $this->images($node, 'field_image', 'card', $cache)[0]['src'] ?? NULL,
+      'image_alt' => $node->label(),
+      'summary' => $this->str($node, 'field_subtitle') ?: NULL,
+      'bullets' => array_map(fn($v) => ['text' => $v['value']], $node->get('field_bullets')->getValue()),
+      'price' => $node->get('field_price_per_kg')->value ? rtrim(rtrim((string) $node->get('field_price_per_kg')->value, '0'), '.') : NULL,
+      'unit' => 'грн/кг',
+      'order_url' => $this->requestUrl($node),
+    ];
   }
 
   /**

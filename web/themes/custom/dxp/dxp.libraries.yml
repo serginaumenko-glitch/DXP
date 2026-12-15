@@ -33,3 +33,11 @@ layout-builder:
   dependencies:
     - core/drupal
     - core/once
+
+catalog:
+  # Catalog filters: open the collapsible filter panel on desktop.
+  js:
+    js/catalog.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

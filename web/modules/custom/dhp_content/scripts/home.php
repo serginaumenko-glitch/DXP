@@ -10,7 +10,7 @@ return [
     'field_caption' => 'Автоматичне нанесення Gema', 'field_caption_text' => 'Маніпулятори, порошкові центри, кабіни',
     'field_caption_link' => $link('Дивитись', '/equipment-catalog?category=avtomatika')]],
   ['card_grid', ['field_eyebrow' => 'Напрямки', 'field_heading' => 'Усе для лінії фарбування з одних рук', 'field_columns' => '4', 'field_items' => [
-    $card('Обладнання Gema', 'Ручні установки OptiFlex, пістолети, автоматика, кабіни та запчастини', 'OptiFlex · OptiCenter · MagicCylinder', '/gema-equipment', 'optiflex-range.jpg'),
+    $card('Обладнання Gema', 'Ручні установки OptiFlex, пістолети, автоматика, кабіни та запчастини', 'OptiFlex · OptiCenter · MagicCylinder', '/gema-equipment', 'optiflex-range.jpg', 'contain'),
     $card('Хімія підготовки', 'Знежирення, фосфатування, активація та пасивація перед фарбуванням', 'FLUTEC · FLUPASS · STANDART', '/chemistry', 'phosphated-panels.jpg'),
     $card('Гальваніка', 'Цинкування, пасивація цинку, мідь-нікель-хром, анодування', 'LOKOS · BRIGHTZINC · BLUTONE', '/chemistry-catalog?direction=galvanika', 'galvanic-line.jpg'),
     $card('Порошкові фарби', 'Фарби власного виробництва за каталогом RAL', 'RAL 9005 муар · 220 грн/кг', '/powder-paints', 'powder-paints.jpg'),
@@ -36,6 +36,6 @@ return [
     'field_background' => 'dark']],
   ['metal_tiles', ['field_eyebrow' => 'Хімія', 'field_heading' => 'Препарати за металом і процесом', 'field_intro' => 'З яким металом працюєте?', 'field_link' => $link('Усі препарати', '/chemistry-catalog'),
     'field_nodes' => $nodes('chemical', ['FLUTEC 2100', 'FLUTEC 659', 'FLUTEC-NANO', 'NO-RINSE', 'BRIGHTZINC 15', 'FLUSTRIP 5373'])]],
-  ['paint_showcase', ['field_eyebrow' => 'Порошкові фарби', 'field_heading' => 'Фарби Dniprohimprom за каталогом RAL', 'field_intro' => 'Полімерне покриття для металевих виробів, для зовнішніх і внутрішніх робіт. Полімеризація 180–200°C, 10–15 хвилин, витрата 80–120 г/м².', 'field_show_featured' => 1, 'field_show_ral' => 1, 'field_link' => $link('Підібрати колір', '/powder-paints'), 'field_background' => 'surface']],
+  ['paint_showcase', ['field_eyebrow' => 'Порошкові фарби', 'field_heading' => 'Фарби Dniprohimprom за каталогом RAL', 'field_intro' => 'Полімерне покриття для металевих виробів, для зовнішніх і внутрішніх робіт. Полімеризація 180–200°C, 10–15 хвилин, витрата 80–120 г/м².', 'field_show_featured' => 1, 'field_show_ral' => 1, 'field_nodes' => $nodes('powder_paint', ['Чорна порошкова фарба']), 'field_link' => $link('Підібрати колір', '/powder-paints'), 'field_background' => 'surface']],
   $cta('Не впевнені, який процес вам потрібен?', 'Опишіть метал, деталі й обсяги. Технолог ДХП запропонує препарати, режими та обладнання.', ['field_link' => $link('Отримати консультацію', '/contacts#request')]),
 ];

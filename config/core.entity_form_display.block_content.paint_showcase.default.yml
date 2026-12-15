@@ -9,6 +9,7 @@ dependencies:
     - field.field.block_content.paint_showcase.field_heading
     - field.field.block_content.paint_showcase.field_intro
     - field.field.block_content.paint_showcase.field_link
+    - field.field.block_content.paint_showcase.field_nodes
     - field.field.block_content.paint_showcase.field_show_featured
     - field.field.block_content.paint_showcase.field_show_ral
   module:
@@ -55,6 +56,16 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_nodes:
+    type: entity_reference_autocomplete
+    weight: 7
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_show_featured:
     type: boolean_checkbox

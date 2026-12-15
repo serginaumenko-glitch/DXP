@@ -89,6 +89,20 @@
   .chip-row { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
   .chip-row::-webkit-scrollbar { display: none; }
 
+  /* Catalog filters (BEF links): stacked buttons scroll sideways on phones
+     and stack on desktop; pills wrap. */
+  .dxp-filter ul { display: flex; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .dxp-filter li { margin: 0; flex-shrink: 0; }
+  .dxp-filter--stack ul { overflow-x: auto; scrollbar-width: none; }
+  .dxp-filter--stack ul::-webkit-scrollbar { display: none; }
+  @media (min-width: 1024px) {
+    .dxp-filter--stack ul { flex-direction: column; overflow: visible; }
+    .dxp-filter--stack button { width: 100%; }
+  }
+  .dxp-filter--pills ul { flex-wrap: wrap; }
+  .dxp-catalog-sort label { color: rgb(var(--muted)); }
+  .dxp-catalog-sort .form-item { display: flex; align-items: center; gap: .75rem; margin: 0; }
+
   /* Filter chip state */
   .f-chip[aria-pressed="true"] { background: rgb(var(--ink)); color: rgb(var(--bg)); border-color: rgb(var(--ink)); }
 
@@ -109,6 +123,7 @@
 .dxp-grid > li { @apply m-0 min-w-0; }
 .dxp-grid--2 { @apply lg:grid-cols-2; }
 .dxp-grid--3 { @apply sm:grid-cols-2 xl:grid-cols-3; }
+.dxp-grid--catalog { @apply gap-5 sm:grid-cols-2 xl:grid-cols-3; }
 .dxp-grid--4 { @apply sm:grid-cols-2 lg:grid-cols-4; }
 .dxp-grid--8 { @apply grid-cols-2 sm:grid-cols-4 lg:grid-cols-8; }
 
