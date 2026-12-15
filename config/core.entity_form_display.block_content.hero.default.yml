@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - block_content.type.hero
+    - field.field.block_content.hero.field_background
     - field.field.block_content.hero.field_caption
     - field.field.block_content.hero.field_caption_link
     - field.field.block_content.hero.field_caption_text
@@ -23,6 +24,12 @@ targetEntityType: block_content
 bundle: hero
 mode: default
 content:
+  field_background:
+    type: options_select
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_caption:
     type: string_textfield
     weight: 20

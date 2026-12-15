@@ -1,0 +1,19 @@
+uuid: d4b361a0-26a2-4994-b43a-534e15e8b73b
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_label
+id: block_content.paint_showcase.field_label
+field_name: field_label
+entity_type: block_content
+bundle: paint_showcase
+label: 'Картка «під замовлення»: надзаголовок'
+description: 'Наприклад «Під замовлення».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

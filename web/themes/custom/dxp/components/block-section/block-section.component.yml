@@ -5,6 +5,8 @@ description: 'Landing page section frame: background, anchor, heading, intro, li
 props:
   type: object
   properties:
+    compact:
+      type: boolean
     background:
       type: [string, "null"]
     id:

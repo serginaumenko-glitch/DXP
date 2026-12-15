@@ -115,6 +115,8 @@ final class BlockData {
         'intro' => $own || $this->tilesWithProducts($block) ? NULL : ($this->str($block, 'field_intro') ?: NULL),
         'link' => $own ? NULL : $this->link($block, 'field_link'),
         'subsection' => $this->bool($block, 'field_subsection'),
+        // A strip of figures needs less air than a titled section.
+        'compact' => $block->bundle() === 'stat_strip',
       ], ['content' => $content]);
     }
     $cache->applyTo($content);
@@ -126,7 +128,7 @@ final class BlockData {
    */
   private function ownHeading(BlockContentInterface $b): bool {
     return match ($b->bundle()) {
-      'text_media' => !$b->get('field_images')->isEmpty(),
+      'text_media' => !$b->get('field_images')->isEmpty() || $this->str($b, 'field_caption') !== '',
       'paint_showcase' => $this->bool($b, 'field_show_featured') && $this->bool($b, 'field_show_ral'),
       default => FALSE,
     };
@@ -170,7 +172,16 @@ final class BlockData {
    */
   private function hero(BlockContentInterface $b, CacheableMetadata $cache): array {
     $image = $this->images($b, 'field_image', 'wide', $cache)[0] ?? NULL;
+    $light = in_array($this->str($b, 'field_background'), ['none', 'surface'], TRUE);
+    $crumbs = [];
+    if ($light) {
+      $cache->addCacheContexts(['route']);
+      $node = \Drupal::routeMatch()->getParameter('node');
+      $crumbs = [['title' => 'Головна', 'url' => '/'], ['title' => $node instanceof NodeInterface ? $node->label() : $this->str($b, 'field_heading'), 'url' => NULL]];
+    }
     return $this->c('dxp:hero', [
+      'tone' => $light ? 'light' : 'dark',
+      'crumbs' => $crumbs,
       'eyebrow' => $this->str($b, 'field_eyebrow'),
       'title' => $this->str($b, 'field_heading'),
       'lead' => $this->str($b, 'field_text'),
@@ -326,7 +337,25 @@ final class BlockData {
       'images' => $this->images($b, 'field_images', 'large', $cache),
       'side' => $this->str($b, 'field_image_side') ?: 'right',
       'button' => $this->link($b, 'field_button'),
+      'card' => $this->card($b),
     ]);
+  }
+
+  /**
+   * Card from the field_caption* fields: {eyebrow, title, text, link_title, url}.
+   */
+  private function card(BlockContentInterface $b): ?array {
+    if (!$this->str($b, 'field_caption')) {
+      return NULL;
+    }
+    $link = $this->link($b, 'field_caption_link');
+    return [
+      'eyebrow' => $this->str($b, 'field_label') ?: NULL,
+      'title' => $this->str($b, 'field_caption'),
+      'text' => $this->str($b, 'field_caption_text') ?: NULL,
+      'link_title' => $link['title'] ?? NULL,
+      'url' => $link['url'] ?? NULL,
+    ];
   }
 
   /**
@@ -334,7 +363,7 @@ final class BlockData {
    */
   private function statStrip(BlockContentInterface $b, CacheableMetadata $cache): array {
     $items = $this->stats($b, $cache);
-    return $items ? $this->c('dxp:spec-strip', ['items' => $items]) : [];
+    return $items ? $this->c('dxp:stat-strip', ['items' => $items]) : [];
   }
 
   /**
@@ -433,12 +462,37 @@ final class BlockData {
       $slots = $paint ? ['featured' => $this->c('dxp:paint-card', ['variant' => 'teaser'] + $props)] : [];
       return $this->c('dxp:paint-showcase', $this->heading($b) + ['chips' => $chips], $slots);
     }
+    $cache->addCacheTags(['node_list:powder_paint']);
+    $storage = $this->entityTypeManager->getStorage('node');
+    // Picked paints in their order; none picked: every published paint.
+    $picked = array_column($b->get('field_nodes')->getValue(), 'target_id');
+    $ids = $picked ?: $storage->getQuery()->accessCheck(TRUE)->condition('type', 'powder_paint')->condition('status', 1)->sort('nid')->execute();
+    $featured = $colours = [];
+    foreach ($storage->loadMultiple($ids) as $node) {
+      if (!$node->isPublished()) {
+        continue;
+      }
+      if ($node->get('field_featured')->value) {
+        $featured[] = $this->c('dxp:paint-card', $this->products->paintCard($node, $cache));
+      }
+      else {
+        $card = $this->products->card($node, $cache);
+        $colours[] = $this->c($card['component'], $card['props']);
+      }
+    }
     $build = [];
     if ($this->bool($b, 'field_show_featured')) {
-      $build['featured'] = ['#type' => 'view', '#name' => 'product_rails', '#display_id' => 'paints_featured'];
+      // Priced paints, then the «other colour» card.
+      if ($card = $this->card($b)) {
+        $featured[] = $this->c('dxp:request-card', $card);
+      }
+      $build['featured'] = $this->grid($featured, 2);
     }
-    if ($this->bool($b, 'field_show_ral')) {
-      $build['ral'] = ['#type' => 'container', '#attributes' => ['class' => ['mt-8']], 'view' => ['#type' => 'view', '#name' => 'product_rails', '#display_id' => 'ral_colors']];
+    if ($this->bool($b, 'field_show_ral') && $colours) {
+      $build['ral'] = ['#type' => 'html_tag', '#tag' => 'ul', '#attributes' => ['class' => ['dxp-grid', 'dxp-grid--8']]];
+      foreach ($colours as $i => $chip) {
+        $build['ral'][$i] = ['#type' => 'html_tag', '#tag' => 'li', 'chip' => $chip];
+      }
     }
     return $build;
   }
@@ -479,13 +533,14 @@ final class BlockData {
    */
   private function ctaBand(BlockContentInterface $b, CacheableMetadata $cache): array {
     $button = $this->link($b, 'field_link') ?? ['title' => 'Залишити заявку', 'url' => '/contacts#request'];
-    return $this->c('dxp:cta-band', [
+    // Framed like the other blocks, also in a full-width section.
+    return ['#type' => 'container', '#attributes' => ['class' => ['wrap', 'w-full', 'py-12', 'lg:py-16']], 'band' => $this->c('dxp:cta-band', [
       'title' => $this->str($b, 'field_heading'),
       'text' => $this->str($b, 'field_text'),
       'button_title' => $button['title'],
       'button_url' => $button['url'],
       'phone' => $this->bool($b, 'field_show_phone') ? $this->siteData->contacts($cache)['main_phone'] : NULL,
-    ]);
+    ])];
   }
 
   /**
@@ -547,7 +602,7 @@ final class BlockData {
    */
   private function stats(BlockContentInterface $b, CacheableMetadata $cache): array {
     $field = $b->hasField('field_stats') ? 'field_stats' : 'field_items';
-    return array_map(fn($p) => ['value' => $this->str($p, 'field_value'), 'label' => $this->str($p, 'field_label')], $this->paragraphs($b, $field, $cache));
+    return array_map(fn($p) => ['value' => $this->str($p, 'field_value'), 'label' => $this->str($p, 'field_label'), 'note' => $this->str($p, 'field_note') ?: NULL], $this->paragraphs($b, $field, $cache));
   }
 
   /**

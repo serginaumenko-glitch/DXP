@@ -1,0 +1,9 @@
+{# items: [{label, value, note}] #}
+<dl class="m-0 grid gap-px overflow-hidden rounded-card border border-line bg-line {{ items|length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3' }}">
+  {% for item in items %}
+    <div class="bg-surface p-6">
+      <dt class="text-sm text-muted">{{ item.label }}</dt>
+      <dd class="m-0 mt-2"><span class="num block font-display text-2xl font-semibold">{{ item.value }}</span>{% if item.note %}<span class="mt-1 block text-xs text-muted">{{ item.note }}</span>{% endif %}</dd>
+    </div>
+  {% endfor %}
+</dl>

@@ -7,6 +7,9 @@ dependencies:
     - field.field.block_content.text_media.field_background
     - field.field.block_content.text_media.field_bullets
     - field.field.block_content.text_media.field_button
+    - field.field.block_content.text_media.field_caption
+    - field.field.block_content.text_media.field_caption_link
+    - field.field.block_content.text_media.field_caption_text
     - field.field.block_content.text_media.field_eyebrow
     - field.field.block_content.text_media.field_features
     - field.field.block_content.text_media.field_heading
@@ -43,6 +46,30 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_caption:
+    type: string_textfield
+    weight: 30
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_caption_link:
+    type: link_default
+    weight: 32
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_caption_text:
+    type: string_textfield
+    weight: 31
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_eyebrow:
     type: string_textfield

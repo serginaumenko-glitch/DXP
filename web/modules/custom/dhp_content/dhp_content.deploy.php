@@ -46,6 +46,52 @@ function dhp_content_deploy_catalog_pages(): string {
 }
 
 /**
+ * Mega menu thumbnails for the Обладнання Gema categories.
+ */
+function dhp_content_deploy_menu_images(): string {
+  ob_start();
+  require __DIR__ . '/scripts/70_menu_images.php';
+  return trim((string) ob_get_clean());
+}
+
+/**
+ * «Порошкові фарби» as in the prototype; catalog CTA in the main section.
+ */
+function dhp_content_deploy_powder_paints_prototype(): string {
+  ob_start();
+  require __DIR__ . '/scripts/80_paints.php';
+  return trim(ob_get_clean());
+}
+
+/**
+ * Imported subtitles that captured the «Фото незабаром» placeholder text.
+ *
+ * The real text follows the product title: «Фото незабаром Gema · CH
+ * OptiSpray AP01 Прикладний насос…» becomes «Прикладний насос…».
+ */
+function dhp_content_deploy_placeholder_text(): string {
+  $log = [];
+  $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => ['equipment', 'spare_part']]);
+  foreach ($nodes as $node) {
+    $changed = FALSE;
+    foreach (['field_subtitle', 'field_compatibility_text'] as $field) {
+      $value = $node->hasField($field) ? (string) $node->get($field)->value : '';
+      if (!str_starts_with($value, 'Фото незабаром')) {
+        continue;
+      }
+      $at = mb_strrpos($value, $node->label() . ' ');
+      $node->set($field, $at === FALSE ? NULL : trim(mb_substr($value, $at + mb_strlen($node->label()))));
+      $changed = TRUE;
+    }
+    if ($changed) {
+      $node->save();
+      $log[] = $node->label();
+    }
+  }
+  return $log ? 'Fixed: ' . implode(', ', $log) : 'Nothing to fix';
+}
+
+/**
  * English URLs: aliases, anchors and stored links.
  *
  * Old aliases get 301 redirects (redirect module, auto_redirect). Runs after

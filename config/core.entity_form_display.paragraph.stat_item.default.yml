@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.stat_item.field_label
+    - field.field.paragraph.stat_item.field_note
     - field.field.paragraph.stat_item.field_value
     - paragraphs.paragraphs_type.stat_item
 id: paragraph.stat_item.default
@@ -14,6 +15,14 @@ content:
   field_label:
     type: string_textfield
     weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_note:
+    type: string_textfield
+    weight: 5
     region: content
     settings:
       size: 60

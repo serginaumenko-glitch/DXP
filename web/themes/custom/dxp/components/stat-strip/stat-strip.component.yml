@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Stat strip
+description: Large key figures in a bordered row, each with an optional note.
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          label: { type: string }
+          value: { type: string }
+          note: { type: [string, 'null'] }

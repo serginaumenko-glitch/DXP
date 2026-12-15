@@ -1,0 +1,19 @@
+uuid: 254dcc0c-24e2-467a-8fcc-b1eed5c6c9d3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.text_media
+    - field.storage.block_content.field_caption
+id: block_content.text_media.field_caption
+field_name: field_caption
+entity_type: block_content
+bundle: text_media
+label: 'Темна картка праворуч: заголовок'
+description: 'Замість фото: темна картка поруч із текстом. Без заголовка картки немає.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

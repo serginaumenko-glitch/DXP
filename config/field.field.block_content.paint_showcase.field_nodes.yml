@@ -11,7 +11,7 @@ field_name: field_nodes
 entity_type: block_content
 bundle: paint_showcase
 label: 'Фарба в картці'
-description: 'Фарба для великої картки поруч із кольорами RAL. Без вибору показується перша фарба з ціною.'
+description: 'Що показати і в якому порядку. Коли увімкнено і фарби з ціною, і кольори RAL: велика картка, порожньо — перша фарба з ціною. Інакше: вибрані фарби в цьому порядку, порожньо — усі фарби.'
 required: false
 translatable: true
 default_value: {  }

@@ -1,0 +1,19 @@
+uuid: d3f4e41d-71bc-4d95-ba2a-4b7ea5befaae
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_caption
+id: block_content.paint_showcase.field_caption
+field_name: field_caption
+entity_type: block_content
+bundle: paint_showcase
+label: 'Картка «під замовлення»: заголовок'
+description: 'Пунктирна картка поруч із фарбами з ціною, наприклад «Потрібен інший колір?». Без заголовка картки немає.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

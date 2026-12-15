@@ -5,9 +5,13 @@ dependencies:
   config:
     - block_content.type.paint_showcase
     - field.field.block_content.paint_showcase.field_background
+    - field.field.block_content.paint_showcase.field_caption
+    - field.field.block_content.paint_showcase.field_caption_link
+    - field.field.block_content.paint_showcase.field_caption_text
     - field.field.block_content.paint_showcase.field_eyebrow
     - field.field.block_content.paint_showcase.field_heading
     - field.field.block_content.paint_showcase.field_intro
+    - field.field.block_content.paint_showcase.field_label
     - field.field.block_content.paint_showcase.field_link
     - field.field.block_content.paint_showcase.field_nodes
     - field.field.block_content.paint_showcase.field_show_featured
@@ -24,6 +28,30 @@ content:
     weight: 50
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_caption:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_caption_link:
+    type: link_default
+    weight: 23
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_caption_text:
+    type: string_textfield
+    weight: 22
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_eyebrow:
     type: string_textfield
@@ -47,6 +75,14 @@ content:
     region: content
     settings:
       rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_label:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
       placeholder: ''
     third_party_settings: {  }
   field_link:

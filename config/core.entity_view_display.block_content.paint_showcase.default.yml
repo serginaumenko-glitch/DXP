@@ -5,9 +5,13 @@ dependencies:
   config:
     - block_content.type.paint_showcase
     - field.field.block_content.paint_showcase.field_background
+    - field.field.block_content.paint_showcase.field_caption
+    - field.field.block_content.paint_showcase.field_caption_link
+    - field.field.block_content.paint_showcase.field_caption_text
     - field.field.block_content.paint_showcase.field_eyebrow
     - field.field.block_content.paint_showcase.field_heading
     - field.field.block_content.paint_showcase.field_intro
+    - field.field.block_content.paint_showcase.field_label
     - field.field.block_content.paint_showcase.field_link
     - field.field.block_content.paint_showcase.field_nodes
     - field.field.block_content.paint_showcase.field_show_featured
@@ -19,9 +23,13 @@ mode: default
 content: {  }
 hidden:
   field_background: true
+  field_caption: true
+  field_caption_link: true
+  field_caption_text: true
   field_eyebrow: true
   field_heading: true
   field_intro: true
+  field_label: true
   field_link: true
   field_nodes: true
   field_show_featured: true

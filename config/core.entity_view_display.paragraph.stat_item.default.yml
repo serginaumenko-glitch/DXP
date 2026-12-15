@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.stat_item.field_label
+    - field.field.paragraph.stat_item.field_note
     - field.field.paragraph.stat_item.field_value
     - paragraphs.paragraphs_type.stat_item
 id: paragraph.stat_item.default
@@ -30,4 +31,5 @@ content:
     weight: 0
     region: content
 hidden:
+  field_note: true
   search_api_excerpt: true

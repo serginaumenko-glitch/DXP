@@ -48,7 +48,7 @@ $nodes = function (string $bundle, array $titles): array {
 };
 
 $p = fn(string $type, array $v) => Paragraph::create(['type' => $type] + $v);
-$stat = fn(string $label, string $value) => $p('stat_item', ['field_label' => $label, 'field_value' => $value]);
+$stat = fn(string $label, string $value, ?string $note = NULL) => $p('stat_item', ['field_label' => $label, 'field_value' => $value, 'field_note' => $note]);
 $link = fn(string $title, string $path) => ['uri' => 'internal:' . $path, 'title' => $title];
 // $fit: cover (photos) or contain (product shots on white).
 $card = fn(string $title, string $text, string $tags, string $path, ?string $img = NULL, string $fit = 'cover') => $p('card_item', [

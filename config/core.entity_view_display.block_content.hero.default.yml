@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - block_content.type.hero
+    - field.field.block_content.hero.field_background
     - field.field.block_content.hero.field_caption
     - field.field.block_content.hero.field_caption_link
     - field.field.block_content.hero.field_caption_text
@@ -20,6 +21,7 @@ bundle: hero
 mode: default
 content: {  }
 hidden:
+  field_background: true
   field_caption: true
   field_caption_link: true
   field_caption_text: true

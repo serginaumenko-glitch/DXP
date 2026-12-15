@@ -5,6 +5,8 @@ description: 'Text (paragraphs, bullets or features) beside up to 3 images; imag
 props:
   type: object
   properties:
+    card:
+      type: [object, 'null']
     eyebrow:
       type: [string, "null"]
     heading:

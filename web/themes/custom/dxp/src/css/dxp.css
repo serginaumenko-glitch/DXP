@@ -41,6 +41,8 @@
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
+  /* A block that frames itself inside a framed section: no second gutter. */
+  .wrap .wrap { padding-left: 0; padding-right: 0; }
   @media (min-width: 1024px) {
     .wrap {
       padding-left: max(32px, env(safe-area-inset-left, 0px));
@@ -120,7 +122,9 @@
 
 /* Card grids for Views listings (Views strips ":" from classes; outside @layer so Tailwind keeps them). */
 .dxp-grid { @apply grid list-none gap-4 p-0; }
-.dxp-grid > li { @apply m-0 min-w-0; }
+/* Cards fill their grid cell, so every card in a row has the same height. */
+.dxp-grid > li { @apply m-0 flex min-w-0 flex-col; }
+.dxp-grid > li > * { @apply w-full flex-1; }
 .dxp-grid--2 { @apply lg:grid-cols-2; }
 .dxp-grid--3 { @apply sm:grid-cols-2 xl:grid-cols-3; }
 .dxp-grid--catalog { @apply gap-5 sm:grid-cols-2 xl:grid-cols-3; }
@@ -187,3 +191,11 @@ form.confirmation .button--primary { @apply border-primary bg-primary text-prima
 form.confirmation:is(.layout-builder-revert-overrides, [class*="-delete-"], [class*="delete-form"]) .button--primary {
   @apply border-red-600 bg-red-600 text-white;
 }
+
+/*
+ * Blocks in a row on the same background: one gap between them, not two
+ * paddings stacked. Each block sits in its own wrapper (inline block div).
+ */
+:has(> .dxp-section[data-bg="none"]) + * > .dxp-section[data-bg="none"],
+:has(> .dxp-section[data-bg="surface"]) + * > .dxp-section[data-bg="surface"],
+:has(> .dxp-section[data-bg="dark"]) + * > .dxp-section[data-bg="dark"] { padding-top: 0; }

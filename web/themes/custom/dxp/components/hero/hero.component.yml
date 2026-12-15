@@ -5,6 +5,13 @@ description: 'Dark hero: eyebrow, H1, lead, 2 CTAs, stat tiles, optional image w
 props:
   type: object
   properties:
+    tone:
+      type: string
+      enum: [dark, light]
+    crumbs:
+      type: array
+      items:
+        type: object
     eyebrow:
       type: [string, "null"]
     title:

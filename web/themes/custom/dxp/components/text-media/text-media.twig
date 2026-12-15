@@ -2,9 +2,10 @@
   eyebrow/heading/intro/link: set when the heading sits in the text column.
   tone: light (default) or dark (on a dark section: features as bordered
   cards, button as an accent link). Two images sit side by side.
+  card: {title, text, link_title, url}: dark card in place of the images.
 #}
 {% set dark = tone == 'dark' %}
-<div class="grid gap-10{{ images ? ' lg:grid-cols-2 lg:items-center' : ' items-start' }}">
+<div class="grid gap-10{{ images or card ? ' lg:grid-cols-2 lg:items-center' : ' items-start' }}">
   <div class="min-w-0{{ side == 'left' ? ' lg:order-2' }}">
     {% if heading %}
       {% if eyebrow %}<p class="eyebrow {{ dark ? 'text-accent-on-hero' : 'text-muted' }}">{{ eyebrow }}</p>{% endif %}
@@ -22,7 +23,7 @@
       {% endif %}
       {% if button.url %}<a href="{{ button.url }}" class="mt-8 inline-block font-semibold text-accent-on-hero hover:underline">{{ button.title }} <span aria-hidden="true">→</span></a>{% endif %}
     {% else %}
-      <div class="prose-dhp{{ heading ? ' mt-4' }}">
+      <div class="prose-dhp{{ heading ? ' mt-4' }}{{ card ? ' text-muted' }}">
         {% for p in paragraphs %}<p>{{ p|nl2br }}</p>{% endfor %}
         {% if bullets %}<ul>{% for b in bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
         {% if features %}<ul>{% for f in features %}<li><strong>{{ f.lead }}</strong> {{ f.text }}</li>{% endfor %}</ul>{% endif %}
@@ -30,7 +31,13 @@
       </div>
     {% endif %}
   </div>
-  {% if images %}
+  {% if card %}
+    <div class="min-w-0 rounded-card bg-hero p-8 text-hero-ink">
+      <p class="font-display text-xl font-semibold">{{ card.title }}</p>
+      {% if card.text %}<p class="mt-2 text-hero-ink/70">{{ card.text }}</p>{% endif %}
+      {% if card.url %}<a href="{{ card.url }}" class="mt-5 inline-block font-semibold text-accent-on-hero hover:underline">{{ card.link_title }} <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+  {% elseif images %}
     {% if images|length == 2 %}
       <div class="grid grid-cols-5 gap-3">
         {% for img in images %}<img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy" class="{{ loop.first ? 'col-span-2' : 'col-span-3' }} aspect-[3/4] h-full w-full rounded-card object-cover">{% endfor %}

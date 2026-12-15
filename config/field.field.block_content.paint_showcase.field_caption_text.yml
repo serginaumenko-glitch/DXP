@@ -1,0 +1,19 @@
+uuid: 4d96d3d5-fa6b-43d8-ad18-3e719a98e0b3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_caption_text
+id: block_content.paint_showcase.field_caption_text
+field_name: field_caption_text
+entity_type: block_content
+bundle: paint_showcase
+label: 'Картка «під замовлення»: текст'
+description: 'До 120 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

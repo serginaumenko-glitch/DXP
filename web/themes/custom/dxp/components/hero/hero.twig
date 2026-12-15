@@ -1,18 +1,32 @@
 {#
   primary/secondary: {title, url}; stats: [{label, value}];
   caption: {title, text, link_title, url}.
+  tone: dark (default) or light: white band with breadcrumbs, image as is.
 #}
-<section class="relative overflow-hidden bg-hero text-hero-ink">
+{% set light = tone == 'light' %}
+<section class="relative overflow-hidden {{ light ? 'border-b border-line bg-surface text-ink' : 'bg-hero text-hero-ink' }}">
+  {% if not light %}
   <svg class="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] opacity-[.06]" viewBox="0 0 40 40" aria-hidden="true">
     <polygon points="20.0,2.0 35.6,11.0 35.6,29.0 20.0,38.0 4.4,29.0 4.4,11.0" fill="none" stroke="currentColor" stroke-width=".4"/>
     <polygon points="20.0,8.0 30.4,14.0 30.4,26.0 20.0,32.0 9.6,26.0 9.6,14.0" fill="none" stroke="currentColor" stroke-width=".4"/>
     <polygon points="20.0,14.0 25.2,17.0 25.2,23.0 20.0,26.0 14.8,23.0 14.8,17.0" fill="none" stroke="currentColor" stroke-width=".4"/>
   </svg>
-  <div class="wrap relative grid gap-10 py-12 lg:gap-14 lg:py-20{{ image ? ' lg:grid-cols-[1.05fr_1fr] lg:items-center' }}">
+  {% endif %}
+  <div class="wrap relative grid {{ light ? 'gap-10 py-10 lg:py-14' : 'gap-10 py-12 lg:gap-14 lg:py-20' }}{{ image ? (light ? ' lg:grid-cols-2 lg:items-center' : ' lg:grid-cols-[1.05fr_1fr] lg:items-center') }}">
     <div class="min-w-0">
-      {% if eyebrow %}<p class="eyebrow text-accent-on-hero">{{ eyebrow }}</p>{% endif %}
-      <h1 class="mt-4 font-display text-[2.4rem] font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]">{{ title }}</h1>
-      {% if lead %}<p class="mt-6 max-w-xl text-lg text-hero-ink/75">{{ lead }}</p>{% endif %}
+      {% if crumbs %}
+        <nav aria-label="{{ 'Навігаційний ланцюжок'|t }}" class="mb-8 text-sm text-muted">
+          <ol class="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0">
+            {% for crumb in crumbs %}
+              {% if not loop.first %}<li aria-hidden="true">/</li>{% endif %}
+              <li>{% if crumb.url %}<a href="{{ crumb.url }}" class="hover:text-ink">{{ crumb.title }}</a>{% else %}<span class="text-ink" aria-current="page">{{ crumb.title }}</span>{% endif %}</li>
+            {% endfor %}
+          </ol>
+        </nav>
+      {% endif %}
+      {% if eyebrow %}<p class="eyebrow {{ light ? 'text-muted' : 'text-accent-on-hero' }}">{{ eyebrow }}</p>{% endif %}
+      <h1 class="{{ light ? 'mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl' : 'mt-4 font-display text-[2.4rem] font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.6rem]' }}">{{ title }}</h1>
+      {% if lead %}<p class="{{ light ? 'mt-5 max-w-xl text-lg text-muted' : 'mt-6 max-w-xl text-lg text-hero-ink/75' }}">{{ lead }}</p>{% endif %}
       {% if primary.url or secondary.url %}
         <div class="mt-8 flex flex-wrap gap-3">
           {% if primary.url %}<a href="{{ primary.url }}" class="rounded-card bg-accent px-5 py-3 font-semibold text-accent-ink hover:opacity-90">{{ primary.title }}</a>{% endif %}
@@ -29,7 +43,7 @@
     </div>
     {% if image %}
       <figure class="relative min-w-0">
-        <img src="{{ image }}" alt="{{ image_alt }}" class="aspect-[4/3] w-full rounded-card object-cover">
+        <img src="{{ image }}" alt="{{ image_alt }}" class="{{ light ? 'w-full rounded-card object-cover' : 'aspect-[4/3] w-full rounded-card object-cover' }}">
         {% if caption.title %}
           <figcaption class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-card bg-hero/85 px-4 py-3 text-sm backdrop-blur sm:bottom-5 sm:left-5 sm:right-auto">
             <span><span class="block font-semibold">{{ caption.title }}</span>{% if caption.text %}<span class="block text-xs text-hero-ink/60">{{ caption.text }}</span>{% endif %}</span>
