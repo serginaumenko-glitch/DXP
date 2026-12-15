@@ -1,0 +1,11 @@
+uuid: 737d00c3-d0da-4acd-8006-d76a7f87756d
+langcode: uk
+status: true
+dependencies: {  }
+id: product_rail
+block_id: 'inline_block:product_rail'
+category: dhp_products
+label: 'Добірка товарів'
+image_path: /themes/custom/dxp/images/blocks/product_rail.png
+image_alt: 'Добірка товарів'
+weight: 0

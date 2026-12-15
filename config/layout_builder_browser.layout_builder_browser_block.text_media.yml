@@ -1,0 +1,11 @@
+uuid: 47e931f6-fafb-4768-9252-079d0ce8c611
+langcode: uk
+status: true
+dependencies: {  }
+id: text_media
+block_id: 'inline_block:text_media'
+category: dhp_content
+label: 'Текст і фото'
+image_path: /themes/custom/dxp/images/blocks/text_media.png
+image_alt: 'Текст і фото'
+weight: 0

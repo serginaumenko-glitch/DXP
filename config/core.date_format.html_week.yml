@@ -1,10 +1,10 @@
 uuid: eaa4e059-03a3-4d36-87d2-a6a3621c1975
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: wKD4WsoV_wFgv2vgI4mcAAFSIzrye17ykzdwrnApkfY
 id: html_week
-label: 'HTML Week'
+label: 'Тиждень HTML'
 locked: true
 pattern: Y-\WW

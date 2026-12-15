@@ -1,5 +1,5 @@
 uuid: d8556e5f-828f-44b0-9b2f-fb29492d6627
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -9,7 +9,7 @@ dependencies:
 _core:
   default_config_hash: 1nywZNyhS4YWdPZchmkxYyRNkW7ADE97EA3uk46Deu4
 id: user_remove_role_action.administrator
-label: 'Remove the Administrator role from the selected user(s)'
+label: 'Видалити роль Адміністратора з вибраних користувачів'
 type: user
 plugin: user_remove_role_action
 configuration:

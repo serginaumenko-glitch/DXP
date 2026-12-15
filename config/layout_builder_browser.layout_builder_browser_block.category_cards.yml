@@ -1,0 +1,11 @@
+uuid: 846155f8-8aa7-4a05-bec0-d6e7cf812d3c
+langcode: uk
+status: true
+dependencies: {  }
+id: category_cards
+block_id: 'inline_block:category_cards'
+category: dhp_cards
+label: 'Розділи каталогу'
+image_path: /themes/custom/dxp/images/blocks/category_cards.png
+image_alt: 'Розділи каталогу'
+weight: 1

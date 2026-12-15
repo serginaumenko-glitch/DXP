@@ -1,0 +1,11 @@
+uuid: abf86e45-f9c4-459c-8fa6-b2c841f6bbd7
+langcode: uk
+status: true
+dependencies: {  }
+id: lead_form
+block_id: 'inline_block:lead_form'
+category: dhp_contact
+label: 'Форма заявки'
+image_path: /themes/custom/dxp/images/blocks/lead_form.png
+image_alt: 'Форма заявки'
+weight: 1

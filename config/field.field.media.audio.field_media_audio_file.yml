@@ -1,5 +1,5 @@
 uuid: ae90fbd5-3a81-45d6-8d5a-81a7ebe7cc80
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -13,7 +13,7 @@ id: media.audio.field_media_audio_file
 field_name: field_media_audio_file
 entity_type: media
 bundle: audio
-label: 'Audio file'
+label: 'Файл звуку'
 description: ''
 required: true
 translatable: true

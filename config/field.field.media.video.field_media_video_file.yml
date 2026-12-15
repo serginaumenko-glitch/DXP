@@ -1,5 +1,5 @@
 uuid: 97c88efd-99da-47fa-b538-ec9fcb0bd379
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -13,7 +13,7 @@ id: media.video.field_media_video_file
 field_name: field_media_video_file
 entity_type: media
 bundle: video
-label: 'Video file'
+label: Відеофайл
 description: ''
 required: true
 translatable: true

@@ -1,10 +1,10 @@
 uuid: 48272579-13cd-4a34-b508-6bb3655241ed
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: mkvA7BHq3cGWeJyG9i0ZSYw2CSu_slZU10OBInsXVpU
-name: 'Restricted HTML'
+name: 'Обмежений HTML'
 format: restricted_html
 weight: 1
 filters:

@@ -1,5 +1,5 @@
 uuid: b1ec5554-6420-4b5b-a84c-014f50258c05
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -10,7 +10,7 @@ dependencies:
 _core:
   default_config_hash: h9eGjVAfAa4nod-BMI9TzN2uZwl7_WhRYREJZlOC6fs
 id: media.media_library
-label: 'Media library'
+label: Медіатека
 description: null
 targetEntityType: media
 cache: true

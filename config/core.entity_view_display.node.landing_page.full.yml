@@ -61,18 +61,24 @@ third_party_settings:
           - 'inline_block:locations'
           - 'inline_block:contacts'
           - 'inline_block:lead_form'
+        DHP: {  }
+        Help: {  }
+        System: {  }
+        '@entity fields': {  }
+        Navigation: {  }
+        'Menus (Navigation)': {  }
+        Menus: {  }
+        Forms: {  }
+        Block: {  }
+        core: {  }
         'Content fields': {  }
         'Chaos Tools': {  }
-        DHP: {  }
-        Forms: {  }
-        Help: {  }
         'Lists (Views)': {  }
-        Menus: {  }
-        System: {  }
-        Navigation: {  }
-        core: {  }
         User: {  }
         Views: {  }
+        'Reusable blocks': {  }
+        Custom: {  }
+        Metatag: {  }
       restricted_categories: {  }
 id: node.landing_page.full
 targetEntityType: node

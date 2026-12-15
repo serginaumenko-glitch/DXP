@@ -1,5 +1,5 @@
 uuid: a57e339a-3af6-4291-922e-b29f1a99176b
-langcode: en
+langcode: uk
 status: false
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: ZbXunWS_xAvMZXFfinyvClDAb_RCVLt7gAzE3v16E-Q
 id: user.full
-label: 'User account'
+label: 'Обліковий запис користувача'
 description: ''
 targetEntityType: user
 cache: true

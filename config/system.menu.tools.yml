@@ -1,10 +1,10 @@
 uuid: e5078bdd-7681-42ac-8088-d8b136d37230
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: BCM-vV1zzRaLHN18dqAR_CuGOj8AFJvTx7BKl_8Gcxc
 id: tools
-label: Tools
-description: 'User tool links, often added by modules'
+label: Інструменти
+description: 'Посилання інструментів користувача, часто додані модулями'
 locked: true

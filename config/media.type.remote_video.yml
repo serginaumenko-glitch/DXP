@@ -1,12 +1,12 @@
 uuid: 2bad348a-4110-471d-8a8b-8a18790dd5b1
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: NsVkvD5RbJS6kL-3uUgn718RpXYxCy8_-mQoS9jUU1U
 id: remote_video
-label: 'Remote video'
-description: 'A video hosted on an external site (for example, YouTube or Vimeo).'
+label: 'Віддалене відео'
+description: 'Відео, розміщене на зовнішньому сайті (наприклад, YouTube або Vimeo).'
 source: 'oembed:video'
 queue_thumbnail_downloads: false
 new_revision: true

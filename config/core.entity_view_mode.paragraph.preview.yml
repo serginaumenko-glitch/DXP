@@ -1,5 +1,5 @@
 uuid: 85ef9ff1-cb58-434b-9d55-5917da75134a
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: h3BeHVei4Lnyqbkao3YiF4KqoY-DhRvUNfEgKG8Rgjg
 id: paragraph.preview
-label: Preview
+label: 'Попередній перегляд'
 description: null
 targetEntityType: paragraph
 cache: true

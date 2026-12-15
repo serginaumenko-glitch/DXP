@@ -21,3 +21,9 @@ palette:
     - core/drupal
     - core/drupalSettings
     - core/once
+
+lb-browser:
+  # Layout Builder Browser previews; added to gin_lb (dxp.info.yml).
+  css:
+    theme:
+      css/lb-browser.css: {}

@@ -1,5 +1,5 @@
 uuid: d68d99e7-b8a0-48ad-8b6c-b25e429318f1
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -16,7 +16,7 @@ provider: null
 plugin: help_block
 settings:
   id: help_block
-  label: Help
+  label: Довідка
   label_display: '0'
   provider: help
 visibility: {  }

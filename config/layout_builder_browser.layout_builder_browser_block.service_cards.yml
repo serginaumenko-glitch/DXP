@@ -1,0 +1,11 @@
+uuid: 41778f14-422f-467f-9872-527420e5b16f
+langcode: uk
+status: true
+dependencies: {  }
+id: service_cards
+block_id: 'inline_block:service_cards'
+category: dhp_cards
+label: 'Картки послуг'
+image_path: /themes/custom/dxp/images/blocks/service_cards.png
+image_alt: 'Картки послуг'
+weight: 2

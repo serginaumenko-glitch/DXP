@@ -1,12 +1,12 @@
 uuid: 02c06b1e-3886-4b7c-b288-cd86bbb06195
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
     - editor
 _core:
   default_config_hash: vpZysv3RHJjhYzq7O_q5q8mVlHdrSzKELmXyiX6RtV0
-name: 'Full HTML'
+name: 'Повний HTML'
 format: full_html
 weight: 2
 filters:

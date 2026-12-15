@@ -1,5 +1,5 @@
 uuid: 03a08f34-ff03-43cc-bf9a-00da28ff550b
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: lDM9mvIGAu8Sw8rt-uCO4Sr7yX5VPrDPxYcawkbKd6k
 id: node_make_unsticky_action
-label: 'Make content unsticky'
+label: 'Відкріпити матеріал'
 type: node
 plugin: node_make_unsticky_action
 configuration: {  }

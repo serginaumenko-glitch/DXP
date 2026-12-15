@@ -1,5 +1,5 @@
 uuid: 59bc61b6-2839-493c-888b-478846abf6b8
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -10,7 +10,7 @@ dependencies:
 _core:
   default_config_hash: 6eiNWATGTd3lUEKuxNPNyDRDVMsUlM0HS90_R6JJLUI
 id: pathauto_update_alias_user
-label: 'Update URL alias'
+label: 'Оновити синонім URL'
 type: user
 plugin: pathauto_update_alias
 configuration: {  }

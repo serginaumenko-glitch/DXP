@@ -1,0 +1,11 @@
+uuid: 71967305-5849-40d7-a4bf-5736cb70df25
+langcode: uk
+status: true
+dependencies: {  }
+id: image_banner
+block_id: 'inline_block:image_banner'
+category: dhp_intro
+label: Банер-зображення
+image_path: /themes/custom/dxp/images/blocks/image_banner.png
+image_alt: Банер-зображення
+weight: 1

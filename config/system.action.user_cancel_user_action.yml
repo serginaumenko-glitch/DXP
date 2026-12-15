@@ -1,5 +1,5 @@
 uuid: 84586d8f-22f0-4179-aa62-fe53261d97e6
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: nvrL9bFilzBvm2bjO9rQnFDpBA7dBBUjShSSt6NS-DU
 id: user_cancel_user_action
-label: 'Cancel the selected user account(s)'
+label: 'Скасувати облікові записи вибраних користувачів'
 type: user
 plugin: user_cancel_user_action
 configuration: {  }

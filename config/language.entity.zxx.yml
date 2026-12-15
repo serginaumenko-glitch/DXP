@@ -1,11 +1,11 @@
 uuid: cba7030e-b17c-4964-a9b7-234100af47e1
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: 35CefWbnzaiytcg3acexxz_GTvuwIjYd_ZTcmmR-tXA
 id: zxx
-label: 'Not applicable'
+label: 'Не застосовне'
 direction: ltr
 weight: 3
 locked: true

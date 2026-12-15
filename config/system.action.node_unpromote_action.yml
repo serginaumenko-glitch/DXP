@@ -1,5 +1,5 @@
 uuid: 6d90e3b8-a7f5-4c7a-9816-e0e3f70c3f1c
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: cNUf0MvTLWE5jshuEe94Z-CWpnKYMgWk1ki3lHIqjmY
 id: node_unpromote_action
-label: 'Unpromote content'
+label: 'Прибрати вміст з головної'
 type: node
 plugin: node_unpromote_action
 configuration: {  }

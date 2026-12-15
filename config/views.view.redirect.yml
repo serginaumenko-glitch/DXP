@@ -1,5 +1,5 @@
 uuid: 16daa8a9-849b-4ed8-bda5-6421d5a47b7c
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -87,7 +87,7 @@ display:
           entity_type: redirect
           entity_field: redirect_source
           plugin_id: field
-          label: From
+          label: Від
           exclude: false
           alter:
             alter_text: false
@@ -158,7 +158,7 @@ display:
           entity_type: redirect
           entity_field: enabled
           plugin_id: field
-          label: Enabled
+          label: Увімкнено
           exclude: false
           alter:
             alter_text: false
@@ -239,7 +239,7 @@ display:
           entity_type: redirect
           entity_field: created
           plugin_id: date
-          label: Created
+          label: Створено
           exclude: false
           alter:
             alter_text: false
@@ -303,23 +303,23 @@ display:
             last: 'last »'
           expose:
             items_per_page: false
-            items_per_page_label: 'Items per page'
+            items_per_page_label: 'Елементів на сторінку'
             items_per_page_options: '5, 10, 25, 50'
             items_per_page_options_all: false
-            items_per_page_options_all_label: '- All -'
+            items_per_page_options_all_label: '- Усе -'
             offset: false
-            offset_label: Offset
+            offset_label: Зміщення
           quantity: 9
       exposed_form:
         type: basic
         options:
-          submit_button: Filter
+          submit_button: Фільтр
           reset_button: true
-          reset_button_label: Reset
-          exposed_sorts_label: 'Sort by'
+          reset_button_label: Скинути
+          exposed_sorts_label: 'Впорядкувати за'
           expose_sort_order: true
-          sort_asc_label: Asc
-          sort_desc_label: Desc
+          sort_asc_label: Зрост
+          sort_desc_label: Спад
       access:
         type: perm
         options:
@@ -358,7 +358,7 @@ display:
           exposed: true
           expose:
             operator_id: redirect_source__path_op
-            label: From
+            label: Від
             description: ''
             use_operator: false
             operator: redirect_source__path_op
@@ -398,7 +398,7 @@ display:
           exposed: true
           expose:
             operator_id: redirect_redirect__uri_op
-            label: To
+            label: До
             description: ''
             use_operator: false
             operator: redirect_redirect__uri_op
@@ -530,7 +530,7 @@ display:
           exposed: true
           expose:
             operator_id: language_op
-            label: 'Original language'
+            label: 'Мова оригіналу'
             description: ''
             use_operator: false
             operator: language_op
@@ -656,7 +656,7 @@ display:
       cacheable: false
   page_1:
     id: page_1
-    display_title: Page
+    display_title: Сторінка
     display_plugin: page
     position: 1
     display_options:

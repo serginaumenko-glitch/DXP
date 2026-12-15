@@ -1,5 +1,5 @@
 uuid: 49aa4a8f-f114-4f87-955b-05e6e78d1642
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -8,20 +8,20 @@ dependencies:
 _core:
   default_config_hash: VhgEYFEzezna1qjycmr6NgssQgyiLfUvOv-iB_a_I6o
 id: content
-label: Content
+label: Вміст
 module: node
-description: 'Find and manage content.'
+description: 'Пошук матеріалів і керування ними.'
 tag: default
 base_table: node_field_data
 base_field: nid
 display:
   default:
     id: default
-    display_title: Default
+    display_title: Базово
     display_plugin: default
     position: 0
     display_options:
-      title: Content
+      title: Вміст
       fields:
         node_bulk_form:
           id: node_bulk_form
@@ -46,7 +46,7 @@ display:
           entity_type: node
           entity_field: title
           plugin_id: field
-          label: Title
+          label: Заголовок
           exclude: false
           alter:
             alter_text: false
@@ -69,7 +69,7 @@ display:
           entity_type: node
           entity_field: type
           plugin_id: field
-          label: 'Content type'
+          label: 'Тип матеріалів'
           exclude: false
           alter:
             alter_text: false
@@ -132,7 +132,7 @@ display:
           entity_type: user
           entity_field: name
           plugin_id: field
-          label: Author
+          label: Автор
           exclude: false
           alter:
             alter_text: false
@@ -150,7 +150,7 @@ display:
           entity_type: node
           entity_field: status
           plugin_id: field
-          label: Status
+          label: Статус
           exclude: false
           alter:
             alter_text: false
@@ -163,8 +163,8 @@ display:
           type: boolean
           settings:
             format: custom
-            format_custom_false: Unpublished
-            format_custom_true: Published
+            format_custom_false: Неопубліковано
+            format_custom_true: Опубліковано
         changed:
           id: changed
           table: node_field_data
@@ -172,7 +172,7 @@ display:
           entity_type: node
           entity_field: changed
           plugin_id: field
-          label: Updated
+          label: Оновлено
           exclude: false
           alter:
             alter_text: false
@@ -206,7 +206,7 @@ display:
           entity_type: node
           entity_field: langcode
           plugin_id: field_language
-          label: Language
+          label: Мова
           exclude: false
           alter:
             alter_text: false
@@ -270,7 +270,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: entity_operations
-          label: Operations
+          label: Операції
           exclude: false
           alter:
             alter_text: false
@@ -318,20 +318,20 @@ display:
           pagination_heading_level: h4
           items_per_page: 50
           tags:
-            next: 'Next ›'
-            previous: '‹ Previous'
-            first: '« First'
-            last: 'Last »'
+            next: 'Наступна ›'
+            previous: '‹ Попередня'
+            first: '« Перша'
+            last: 'Остання »'
       exposed_form:
         type: basic
         options:
-          submit_button: Filter
+          submit_button: Фільтр
           reset_button: true
-          reset_button_label: Reset
-          exposed_sorts_label: 'Sort by'
+          reset_button_label: Скинути
+          exposed_sorts_label: 'Впорядкувати за'
           expose_sort_order: true
-          sort_asc_label: Asc
-          sort_desc_label: Desc
+          sort_asc_label: Зрост
+          sort_desc_label: Спад
       access:
         type: perm
         options:
@@ -365,7 +365,7 @@ display:
           exposed: true
           expose:
             operator_id: title_op
-            label: Title
+            label: Заголовок
             description: ''
             use_operator: false
             operator: title_op
@@ -405,7 +405,7 @@ display:
           exposed: true
           expose:
             operator_id: type_op
-            label: 'Content type'
+            label: 'Тип матеріалів'
             description: ''
             use_operator: false
             operator: type_op
@@ -446,7 +446,7 @@ display:
           exposed: true
           expose:
             operator_id: ''
-            label: Status
+            label: Статус
             description: ''
             use_operator: false
             operator: status_op
@@ -460,7 +460,7 @@ display:
               authenticated: authenticated
           is_grouped: true
           group_info:
-            label: 'Published status'
+            label: 'Стан публікації'
             description: ''
             identifier: status
             optional: true
@@ -471,11 +471,11 @@ display:
             default_group_multiple: {  }
             group_items:
               1:
-                title: Published
+                title: Опубліковано
                 operator: '='
                 value: '1'
               2:
-                title: Unpublished
+                title: Неопубліковано
                 operator: '='
                 value: '0'
         langcode:
@@ -494,7 +494,7 @@ display:
           exposed: true
           expose:
             operator_id: langcode_op
-            label: Language
+            label: Мова
             description: ''
             use_operator: false
             operator: langcode_op
@@ -656,7 +656,7 @@ display:
       tags: {  }
   page_1:
     id: page_1
-    display_title: Page
+    display_title: Сторінка
     display_plugin: page
     position: 1
     display_options:
@@ -664,14 +664,14 @@ display:
       path: admin/content/node
       menu:
         type: 'default tab'
-        title: Content
+        title: Вміст
         description: ''
         weight: -10
         menu_name: admin
         context: ''
       tab_options:
         type: normal
-        title: Content
+        title: Вміст
         description: 'Find and manage content'
         weight: -10
         menu_name: admin

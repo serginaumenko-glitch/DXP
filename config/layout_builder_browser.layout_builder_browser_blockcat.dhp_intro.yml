@@ -1,0 +1,10 @@
+uuid: 5752e9d0-95f3-4af2-961c-41c56f882bf1
+langcode: uk
+status: true
+dependencies: {  }
+id: dhp_intro
+label: 'Перший екран'
+weight: 0
+opened: true
+image_path: null
+image_alt: null

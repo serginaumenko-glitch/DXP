@@ -21,6 +21,8 @@ dependencies:
     - dhp_catalog
     - dhp_site
     - layout_builder
+    - layout_builder_restrictions
+    - user
 third_party_settings:
   layout_builder:
     enabled: true
@@ -127,6 +129,40 @@ third_party_settings:
             weight: 6
             additional: {  }
         third_party_settings: {  }
+  layout_builder_restrictions:
+    allowed_block_categories: {  }
+    entity_view_mode_restriction:
+      allowed_layouts:
+        - dxp_one_col
+        - dxp_two_col
+      denylisted_blocks: {  }
+      allowlisted_blocks:
+        DHP:
+          - dhp_product_section
+        'Inline blocks':
+          - 'inline_block:callout'
+          - 'inline_block:cta_band'
+          - 'inline_block:faq'
+          - 'inline_block:text_media'
+          - 'inline_block:stat_strip'
+        Help: {  }
+        System: {  }
+        '@entity fields': {  }
+        Navigation: {  }
+        'Menus (Navigation)': {  }
+        Menus: {  }
+        Forms: {  }
+        Block: {  }
+        core: {  }
+        'Content fields': {  }
+        'Chaos Tools': {  }
+        'Lists (Views)': {  }
+        User: {  }
+        Views: {  }
+        'Reusable blocks': {  }
+        Custom: {  }
+        Metatag: {  }
+      restricted_categories: {  }
 id: node.chemical.default
 targetEntityType: node
 bundle: chemical

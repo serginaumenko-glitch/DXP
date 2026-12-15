@@ -1,5 +1,5 @@
 uuid: 38bd594c-85ec-461b-a7ad-26be20de13d0
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: nh83qNNrmWE-CDdHz2MdFOAk60T9mzv3R-MaKfZR2jw
 id: media_publish_action
-label: 'Publish media'
+label: 'Опублікувати медіа'
 type: media
 plugin: 'entity:publish_action:media'
 configuration: {  }

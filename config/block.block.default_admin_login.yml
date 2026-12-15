@@ -1,5 +1,5 @@
 uuid: 8e1fdc01-3d85-44f2-aa57-aea4f190f134
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -17,7 +17,7 @@ provider: null
 plugin: user_login_block
 settings:
   id: user_login_block
-  label: 'User login'
+  label: Вхід
   label_display: '0'
   provider: user
 visibility:

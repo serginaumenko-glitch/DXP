@@ -1,5 +1,6 @@
 _core:
   default_config_hash: Y2Kd5q3puiVVt1kcRhtGNy_Y8Dvnv5XXjjVHMW0zTbk
+langcode: uk
 main_phone: '+38 (068) 184-91-82'
 extra_phones:
   - '+380 (63) 983-67-42'

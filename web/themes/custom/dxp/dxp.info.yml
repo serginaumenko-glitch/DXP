@@ -9,6 +9,10 @@ libraries:
   - dxp/global
   - dxp/palette
 
+libraries-extend:
+  gin_lb/gin_lb:
+    - dxp/lb-browser
+
 regions:
   header: 'Шапка'
   breadcrumb: 'Хлібні крихти'

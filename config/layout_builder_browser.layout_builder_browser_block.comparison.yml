@@ -1,0 +1,11 @@
+uuid: cdfd2d1a-8358-4d12-84d4-5fc4c7efc75a
+langcode: uk
+status: true
+dependencies: {  }
+id: comparison
+block_id: 'inline_block:comparison'
+category: dhp_products
+label: 'Порівняння моделей'
+image_path: /themes/custom/dxp/images/blocks/comparison.png
+image_alt: 'Порівняння моделей'
+weight: 2

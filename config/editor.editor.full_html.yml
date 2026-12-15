@@ -1,5 +1,5 @@
 uuid: c6df8ecb-4039-458a-b4df-7a5a6ed73c57
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -38,7 +38,7 @@ settings:
     ckeditor5_codeBlock:
       languages:
         -
-          label: 'Plain text'
+          label: 'Простий текст'
           language: plaintext
         -
           label: C
@@ -53,7 +53,7 @@ settings:
           label: CSS
           language: css
         -
-          label: Diff
+          label: Різниця
           language: diff
         -
           label: HTML
@@ -68,7 +68,7 @@ settings:
           label: PHP
           language: php
         -
-          label: Python
+          label: Пітон
           language: python
         -
           label: Ruby

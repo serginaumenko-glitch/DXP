@@ -1,5 +1,5 @@
 uuid: c7b42820-05d0-451e-afcb-e63fc5e47bd4
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: LhdsoZPL_pFas2fjaAWue4zvrQ_tEVofLYtcNec-JGM
 id: node_save_action
-label: 'Save content'
+label: 'Зберегти матеріал'
 type: node
 plugin: 'entity:save_action:node'
 configuration: {  }

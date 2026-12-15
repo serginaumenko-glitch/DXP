@@ -1,0 +1,11 @@
+uuid: 02cf5a25-f47c-4d8a-bf1b-f1aaf668e6a0
+langcode: uk
+status: true
+dependencies: {  }
+id: faq
+block_id: 'inline_block:faq'
+category: dhp_content
+label: 'Питання і відповіді'
+image_path: /themes/custom/dxp/images/blocks/faq.png
+image_alt: 'Питання і відповіді'
+weight: 2

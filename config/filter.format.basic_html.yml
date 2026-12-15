@@ -1,12 +1,12 @@
 uuid: 9541dbc8-fb20-4fcb-a563-365034f1212c
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
     - editor
 _core:
   default_config_hash: T-YPVY5GnksXQ0qWaScosDDlHEWt01K_rXirB7ORQxg
-name: 'Basic HTML'
+name: 'Простий HTML'
 format: basic_html
 weight: 0
 filters:

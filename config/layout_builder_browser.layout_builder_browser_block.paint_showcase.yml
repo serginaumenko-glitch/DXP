@@ -1,0 +1,11 @@
+uuid: bbba3d7a-4a5b-4d52-ba55-e7a5f6b1cb94
+langcode: uk
+status: true
+dependencies: {  }
+id: paint_showcase
+block_id: 'inline_block:paint_showcase'
+category: dhp_products
+label: 'Порошкові фарби'
+image_path: /themes/custom/dxp/images/blocks/paint_showcase.png
+image_alt: 'Порошкові фарби'
+weight: 1

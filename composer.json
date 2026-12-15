@@ -16,19 +16,25 @@
     ],
     "require": {
         "composer/installers": "^2.4",
+        "drupal/admin_toolbar": "^3.8",
         "drupal/better_exposed_filters": "^8.0",
         "drupal/core-composer-scaffold": "~11.5.0",
         "drupal/core-project-message": "~11.5.0",
         "drupal/core-recipe-unpack": "~11.5.0",
         "drupal/core-recommended": "~11.5.0",
         "drupal/entity_reference_revisions": "^1.15",
+        "drupal/gin": "^5.0",
+        "drupal/gin_lb": "^3.0@beta",
+        "drupal/layout_builder_browser": "^1.9",
+        "drupal/layout_builder_modal": "^2.0",
         "drupal/layout_builder_restrictions": "^3.0",
         "drupal/metatag": "^2.2",
         "drupal/paragraphs": "^1.19",
         "drupal/pathauto": "^1.16",
         "drupal/redirect": "^1.11",
         "drupal/search_api": "^1.44",
-        "drupal/token": "^1.18"
+        "drupal/token": "^1.18",
+        "drupal/toolbar": "^2.0"
     },
     "conflict": {
         "drupal/drupal": "*"

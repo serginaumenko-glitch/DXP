@@ -1,5 +1,5 @@
 uuid: 9e842515-7900-4e73-931a-cee6590ab9fc
-langcode: en
+langcode: uk
 status: false
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: dTfAUHooYV0uOVPO3saGpgv-c5PppJXDwxvwRTJOycM
 id: media.full
-label: 'Full content'
+label: 'Повний вміст'
 description: ''
 targetEntityType: media
 cache: true

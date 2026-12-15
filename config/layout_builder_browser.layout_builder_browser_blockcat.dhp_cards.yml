@@ -1,0 +1,10 @@
+uuid: 9fc273a7-6b8a-493d-af05-4db2b63b84fc
+langcode: uk
+status: true
+dependencies: {  }
+id: dhp_cards
+label: Картки
+weight: 2
+opened: true
+image_path: null
+image_alt: null

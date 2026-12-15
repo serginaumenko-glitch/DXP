@@ -1,5 +1,5 @@
 uuid: b54edafc-35cc-4d8e-9ec0-4ce78a6a2b57
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -9,7 +9,7 @@ dependencies:
 _core:
   default_config_hash: g10qF8bsZVn52GZAUyz8st5rm3IKN639d-yia8kzHGw
 id: user_remove_role_action.content_editor
-label: 'Remove the Content editor role from the selected user(s)'
+label: 'Видалити роль редактора вмісту для вибраних користувачів'
 type: user
 plugin: user_remove_role_action
 configuration:

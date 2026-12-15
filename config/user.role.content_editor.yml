@@ -1,5 +1,5 @@
 uuid: 82c2e61e-635c-4a33-8aa9-5c19251ea5cb
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -11,7 +11,7 @@ dependencies:
 _core:
   default_config_hash: uxipD1lJlegfp7danqbu2GDmZ7JNY5-HlXc3RfIdd2I
 id: content_editor
-label: 'Content editor'
+label: 'Редактор вмісту'
 weight: 2
 is_admin: false
 permissions:

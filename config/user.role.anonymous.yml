@@ -1,5 +1,5 @@
 uuid: 1ff8178f-5748-43c3-b1d4-78cea4bdc6a0
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -11,7 +11,7 @@ dependencies:
 _core:
   default_config_hash: Tus1ZTNXKIOnrennR1hnTbc7wUPBXHTUm5UdCpEhJSk
 id: anonymous
-label: 'Anonymous user'
+label: 'Анонімний користувач'
 weight: 0
 is_admin: false
 permissions:

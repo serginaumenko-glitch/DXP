@@ -1,10 +1,10 @@
 uuid: eb570d89-5f10-4934-a6b6-6aae0eca2bdc
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: M_Bh81osDyUQ4wV0GgU_NdBNqkzM87sLxjaCdFj9mnw
 id: account
-label: 'User account menu'
-description: 'Links related to the active user account'
+label: 'Меню облікового запису користувача'
+description: 'Посилання, пов’язані з активним обліковим записом'
 locked: true

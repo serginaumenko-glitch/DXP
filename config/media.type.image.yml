@@ -1,12 +1,12 @@
 uuid: 400b4710-58a1-4bfa-916e-68fbf42d400f
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: VWUWqwszm5ZaqT3frIPWjyyVmvmWnWMFRphkVXCl8t0
 id: image
-label: Image
-description: 'A locally hosted image file.'
+label: Зображення
+description: 'Локально розміщений файл зображення.'
 source: image
 queue_thumbnail_downloads: false
 new_revision: true

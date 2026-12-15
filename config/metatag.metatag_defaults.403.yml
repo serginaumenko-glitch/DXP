@@ -1,11 +1,11 @@
 uuid: 6594ef5b-0d2a-4b35-ae01-e64b059dc314
-langcode: en
+langcode: uk
 status: true
 dependencies: {  }
 _core:
   default_config_hash: LvxVjof3cIMtLiLuTX7RwrzDMkzztGz8snF66lipmZw
 id: '403'
-label: '403 access denied'
+label: '403 доступ заборонено'
 tags:
   canonical_url: '<none>'
   shortlink: '<none>'

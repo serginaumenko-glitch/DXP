@@ -1,5 +1,5 @@
 uuid: 4b758bcb-dd06-4532-9534-a8654a59a2cf
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -9,7 +9,7 @@ dependencies:
 _core:
   default_config_hash: yUzlm1Umj7nSahRzVLlimnFGUJXoDhBMBB8GcFR95zY
 id: user_add_role_action.administrator
-label: 'Add the Administrator role to the selected user(s)'
+label: 'Додати роль адміністратора до вибраних користувачів'
 type: user
 plugin: user_add_role_action
 configuration:

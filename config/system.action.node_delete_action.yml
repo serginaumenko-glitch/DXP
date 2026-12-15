@@ -1,5 +1,5 @@
 uuid: aa9564ef-04ca-4820-9b74-3aba99600026
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: t43OqwzP3CTbcAagSsWKNy6KwMm_zShXo3c4-So6rQg
 id: node_delete_action
-label: 'Delete content'
+label: 'Видалити матеріал'
 type: node
 plugin: 'entity:delete_action:node'
 configuration: {  }

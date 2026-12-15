@@ -1,5 +1,5 @@
 uuid: 2754b203-8fda-4fe7-b864-a16555abc3ff
-langcode: en
+langcode: uk
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: DyypzTfThX10FFQw-399qPfEbLLyrhXgQrKPVsmAoJ4
 id: user_block_user_action
-label: 'Block the selected user(s)'
+label: 'Заблокувати вибраних користувачів'
 type: user
 plugin: user_block_user_action
 configuration: {  }

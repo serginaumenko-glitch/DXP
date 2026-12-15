@@ -1,5 +1,5 @@
 uuid: c1026d38-941b-455e-b090-e85a875d8691
-langcode: en
+langcode: uk
 status: true
 dependencies:
   config:
@@ -12,7 +12,7 @@ dependencies:
 _core:
   default_config_hash: wkW7P5A53YhGmsgamrmTbfwpZrqdnPYiJdoAZQtdmJg
 id: authenticated
-label: 'Authenticated user'
+label: 'Авторизований користувач'
 weight: 1
 is_admin: false
 permissions:

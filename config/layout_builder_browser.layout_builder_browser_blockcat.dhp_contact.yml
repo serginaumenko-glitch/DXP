@@ -1,0 +1,10 @@
+uuid: 6f72d793-f349-46de-86fd-06cfc88d0669
+langcode: uk
+status: true
+dependencies: {  }
+id: dhp_contact
+label: 'Заявки й контакти'
+weight: 4
+opened: true
+image_path: null
+image_alt: null

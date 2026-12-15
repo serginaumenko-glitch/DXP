@@ -1,0 +1,11 @@
+uuid: 77d5875b-dc25-4ae6-979c-7dba364b1b24
+langcode: uk
+status: true
+dependencies: {  }
+id: card_grid
+block_id: 'inline_block:card_grid'
+category: dhp_cards
+label: Картки
+image_path: /themes/custom/dxp/images/blocks/card_grid.png
+image_alt: Картки
+weight: 0
