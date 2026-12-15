@@ -17,6 +17,9 @@ settings:
     -
       value: surface
       label: Тонований
+    -
+      value: dark
+      label: Темний
   allowed_values_function: ''
 module: options
 locked: false

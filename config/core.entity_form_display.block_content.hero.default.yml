@@ -4,6 +4,9 @@ status: true
 dependencies:
   config:
     - block_content.type.hero
+    - field.field.block_content.hero.field_caption
+    - field.field.block_content.hero.field_caption_link
+    - field.field.block_content.hero.field_caption_text
     - field.field.block_content.hero.field_eyebrow
     - field.field.block_content.hero.field_heading
     - field.field.block_content.hero.field_image
@@ -20,6 +23,30 @@ targetEntityType: block_content
 bundle: hero
 mode: default
 content:
+  field_caption:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_caption_link:
+    type: link_default
+    weight: 22
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_caption_text:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_eyebrow:
     type: string_textfield
     weight: 4

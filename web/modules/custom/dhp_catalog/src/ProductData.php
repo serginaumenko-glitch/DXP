@@ -25,6 +25,18 @@ final class ProductData {
   public const LINE_STEPS = ['Знежирення', 'Промивка', 'Фосфатування', 'Пасивація', 'Фарбування'];
 
   /**
+   * Per step of the line: what does it, its key parameter, and where the
+   * step links when no product is picked for it.
+   */
+  public const LINE_STEP_NOTES = [
+    ['text' => 'Нейтральний знежирювач, STANDART', 'meta' => '45–55°C', 'url' => NULL],
+    ['text' => 'Контроль pH портативним pH-метром', 'meta' => 'вода', 'url' => '/chemistry#process'],
+    ['text' => 'FLUTEC 2100 або FLUTEC 659', 'meta' => '0,4–1,0 г/м²', 'url' => NULL],
+    ['text' => 'Безпромивна або FLUTEC-NANO', 'meta' => 'No-Rinse', 'url' => NULL],
+    ['text' => 'OptiFlex Pro та порошкові фарби', 'meta' => '180–200°C', 'url' => '/gema-equipment'],
+  ];
+
+  /**
    * Product types and their section hub.
    */
   public const HUBS = [

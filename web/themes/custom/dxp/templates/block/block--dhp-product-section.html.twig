@@ -1,5 +1,9 @@
-{# No wrapper box: keeps the sticky anchor tabs working across the page. #}
-<div{{ attributes.addClass('contents') }}>
+{#
+  No wrapper box: keeps the sticky anchor tabs working across the page.
+  In the Layout Builder UI the wrapper keeps a box for the block outline and
+  the contextual links.
+#}
+<div{{ attributes.addClass(attributes.hasClass('layout-builder-block') ? 'relative' : 'contents') }}>
   {{ title_prefix }}
   {{ title_suffix }}
   {{ content }}

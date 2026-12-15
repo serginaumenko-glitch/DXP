@@ -1,7 +1,12 @@
-<section{% if id %} id="{{ id }}"{% endif %} class="scroll-mt-28 py-12 lg:py-16{{ background == 'surface' ? ' bg-surface border-y border-line' }}">
+{#
+  background: none | surface | dark. subsection: continues the previous
+  section (no top padding, smaller heading).
+#}
+{% set dark = background == 'dark' %}
+<section{% if id %} id="{{ id }}"{% endif %} class="scroll-mt-28 {{ subsection ? 'pb-12 lg:pb-16' : 'py-12 lg:py-16' }}{{ background == 'surface' ? ' bg-surface border-y border-line' }}{{ dark ? ' bg-hero text-hero-ink' }}">
   <div class="wrap">
     {% if heading %}
-      <div class="mb-8">{{ include('dxp:section-heading', { title: heading, intro: intro, link_title: link.title, link_url: link.url }, with_context = false) }}</div>
+      <div class="{{ subsection ? 'mb-4' : 'mb-8' }}">{{ include('dxp:section-heading', { eyebrow: eyebrow, title: heading, intro: intro, link_title: link.title, link_url: link.url, level: subsection ? 3 : 2, tone: dark ? 'dark' : 'light' }, with_context = false) }}</div>
     {% endif %}
     {% block content %}{% endblock %}
   </div>

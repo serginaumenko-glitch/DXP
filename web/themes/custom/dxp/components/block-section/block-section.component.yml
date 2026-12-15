@@ -9,12 +9,16 @@ props:
       type: [string, "null"]
     id:
       type: [string, "null"]
+    eyebrow:
+      type: [string, "null"]
     heading:
       type: [string, "null"]
     intro:
       type: [string, "null"]
     link:
       type: [object, "null"]
+    subsection:
+      type: [boolean, "null"]
 slots:
   content:
     title: Content

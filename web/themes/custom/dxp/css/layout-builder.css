@@ -1,0 +1,926 @@
+/**
+ * Layout Builder UI in the dxp theme: the form above the layout (title,
+ * Save / Discard / Revert, content preview, revision), section links and the
+ * Layout Builder Browser (images/blocks/*.png previews).
+ *
+ * Loaded with layout_builder/drupal.layout_builder (libraries-extend in
+ * dxp.info.yml), so only on Layout Builder pages. Colours come from the
+ * palette tokens (src/css/tokens.css).
+ */
+
+/* Page title: "Редагувати макет для …". */
+body:has(.layout-builder-form) #block-dxp-page-title h1 {
+  margin: 0 0 1rem;
+  font-family: Geologica, Onest, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+body:has(.layout-builder-form) #block-dxp-page-title h1 em {
+  font-style: normal;
+  color: rgb(var(--primary));
+}
+
+/* The form: one card with the toolbar, the info line and the revision field. */
+.layout-builder-form {
+  display: grid;
+  gap: .875rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  box-shadow: 0 1px 2px rgb(14 27 43 / .04);
+  font-size: 14px;
+}
+
+/* Empty wrappers (the layout field renders outside the form) take no row. */
+.layout-builder-form > div:empty { display: none; }
+
+/* Toolbar: Save, Discard | Content preview, Revert. */
+.layout-builder-form > .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+}
+.layout-builder-form .button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: .5rem 1rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, opacity .15s;
+}
+.layout-builder-form .button:hover { border-color: rgb(var(--ink)); }
+.layout-builder-form .button--primary {
+  border-color: rgb(var(--primary));
+  background: rgb(var(--primary));
+  color: rgb(var(--primary-ink));
+}
+.layout-builder-form .button--primary:hover { border-color: rgb(var(--primary)); opacity: .9; }
+/* Revert drops the page's own layout: a quiet destructive look. */
+.layout-builder-form #edit-revert { border-color: transparent; background: none; color: #b91c1c; }
+.layout-builder-form #edit-revert:hover { border-color: #fecaca; background: #fef2f2; }
+
+/* Content preview: a switch, pushed to the right with Revert. */
+.layout-builder-form #edit-preview-toggle { margin-left: auto; }
+.layout-builder-form .form-item { margin: 0; }
+.layout-builder-form .form-type-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.layout-builder-form .form-type-checkbox label { cursor: pointer; }
+.layout-builder-form .form-checkbox {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border-radius: 999px;
+  background: rgb(var(--line));
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.layout-builder-form .form-checkbox::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.25rem - 4px);
+  height: calc(1.25rem - 4px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .2);
+  transition: transform .15s;
+}
+.layout-builder-form .form-checkbox:checked { background: rgb(var(--primary)); }
+.layout-builder-form .form-checkbox:checked::before { transform: translateX(1rem); }
+
+/* "You are editing the layout for this … content item": a quiet info line. */
+.layout-builder-form .layout-builder__message .messages {
+  margin: 0;
+  padding: .625rem 0 0;
+  border: 0;
+  border-top: 1px solid rgb(var(--line));
+  border-radius: 0;
+  background: none;
+  color: rgb(var(--muted));
+  font-size: 13px;
+}
+
+/* Revision: the single vertical tab becomes a plain row. */
+.layout-builder-form .vertical-tabs { margin: 0; border: 0; background: none; }
+.layout-builder-form .vertical-tabs__menu,
+.layout-builder-form .vertical-tabs__pane > summary { display: none; }
+.layout-builder-form .vertical-tabs__panes,
+.layout-builder-form .vertical-tabs__pane {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.layout-builder-form .vertical-tabs__pane {
+  display: grid;
+  gap: .625rem;
+}
+.layout-builder-form .form-type-textarea { display: grid; gap: .375rem; }
+.layout-builder-form .form-type-textarea label { font-weight: 600; }
+.layout-builder-form textarea {
+  width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--bg));
+  font: inherit;
+}
+.layout-builder-form textarea:focus { border-color: rgb(var(--primary)); outline: none; }
+.layout-builder-form .description { color: rgb(var(--muted)); font-size: 12px; }
+
+/* Section links above each section ("Налаштувати секцію …"). */
+.layout-builder__link--configure {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(var(--muted));
+  text-decoration: none;
+}
+.layout-builder__link--configure:hover { color: rgb(var(--primary)); text-decoration: underline; }
+
+/* ------------------------------------------------------------------------
+ * Sidebar (core off-canvas dialog: block browser, section and layout forms).
+ * Core styles it dark through custom properties: switch them to the light
+ * palette. "body #…" outranks core's "#drupal-off-canvas-wrapper".
+ * --------------------------------------------------------------------- */
+body #drupal-off-canvas-wrapper {
+  --off-canvas-font-family: Onest, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --off-canvas-background-color: rgb(var(--surface));
+  --off-canvas-text-color: rgb(var(--ink));
+  --off-canvas-link-color: rgb(var(--primary));
+  --off-canvas-border-color: rgb(var(--line));
+  --off-canvas-focus-outline-color: rgb(var(--accent));
+  --off-canvas-wrapper-border-color: rgb(var(--line));
+  --off-canvas-wrapper-box-shadow: -12px 0 32px rgb(14 27 43 / .12);
+  --off-canvas-title-background-color: rgb(var(--surface));
+  --off-canvas-title-text-color: rgb(var(--ink));
+  --off-canvas-title-font-size: 1.125rem;
+  --off-canvas-button-background-color: rgb(var(--surface));
+  --off-canvas-button-background-color-hover: rgb(var(--bg));
+  --off-canvas-button-text-color: rgb(var(--ink));
+  --off-canvas-button-text-color-hover: rgb(var(--ink));
+  --off-canvas-button-border-color: rgb(var(--line));
+  --off-canvas-button-border-radius: var(--radius);
+  --off-canvas-primary-button-background-color: rgb(var(--primary));
+  --off-canvas-primary-button-background-color-hover: rgb(var(--primary));
+  --off-canvas-primary-button-text-color: rgb(var(--primary-ink));
+  --off-canvas-primary-button-text-color-hover: rgb(var(--primary-ink));
+  --off-canvas-details-background-color: rgb(var(--surface));
+  --off-canvas-details-text-color: rgb(var(--ink));
+  --off-canvas-details-border-color: rgb(var(--line));
+  --off-canvas-details-border-width: 0 0 1px;
+  --off-canvas-details-summary-background-color: rgb(var(--surface));
+  --off-canvas-details-summary-background-color-hover: rgb(var(--bg));
+  --off-canvas-details-summary-text-color: rgb(var(--ink));
+  --off-canvas-details-summary-text-color-hover: rgb(var(--primary));
+  --off-canvas-details-summary-font-size: .9375rem;
+  --drupal-off-canvas-input-background-color: rgb(var(--surface));
+  --drupal-off-canvas-input-text-color: rgb(var(--ink));
+  --drupal-off-canvas-input-border: 1px solid rgb(var(--line));
+  --drupal-off-canvas-input-border-radius: var(--radius);
+  --drupal-off-canvas-input-padding: .5rem .75rem;
+  --drupal-off-canvas-fieldset-border-color: rgb(var(--line));
+}
+body #drupal-off-canvas-wrapper .ui-dialog-titlebar { border-bottom: 1px solid rgb(var(--line)); }
+body #drupal-off-canvas-wrapper .ui-dialog-titlebar::before { filter: invert(1) brightness(.3); }
+body #drupal-off-canvas-wrapper .ui-dialog-titlebar-close { filter: invert(1) brightness(.3); }
+body #drupal-off-canvas-wrapper summary { font-weight: 600; }
+/* Gin's dialog CSS (Gin toolbar) also styles ".ui-dialog .button" with !important. */
+body #drupal-off-canvas-wrapper .button {
+  min-height: 2.5rem;
+  padding: .5rem 1rem;
+  border: 1px solid rgb(var(--line)) !important;
+  border-radius: var(--radius) !important;
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+body #drupal-off-canvas-wrapper .button--primary {
+  border-color: rgb(var(--primary)) !important;
+  background: rgb(var(--primary)) !important;
+  color: rgb(var(--primary-ink)) !important;
+}
+body #drupal-off-canvas-wrapper .button:hover { opacity: .9; }
+body #drupal-off-canvas-wrapper label { font-weight: 600; }
+body #drupal-off-canvas-wrapper :is(select, input[type="text"], textarea) { width: 100%; }
+body #drupal-off-canvas-wrapper input[type="search"] {
+  width: 100%;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+}
+body #drupal-off-canvas-wrapper input[type="search"]:focus { border-color: rgb(var(--primary)); outline: none; }
+
+/* Layout Builder Browser: screenshots two per row, label below. */
+body #drupal-off-canvas-wrapper .layout-builder-browser-block-item {
+  float: left;
+  width: calc(50% - 4px);
+  margin: 0 0 8px !important;
+}
+body #drupal-off-canvas-wrapper .js-layout-builder-category::after { content: ""; display: table; clear: both; }
+body #drupal-off-canvas-wrapper .layout-builder-browser-block-item:nth-of-type(odd) { margin-right: 8px !important; }
+body #drupal-off-canvas-wrapper .layout-builder-browser-block-item a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: rgb(var(--ink));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+body #drupal-off-canvas-wrapper .layout-builder-browser-block-item a:hover,
+body #drupal-off-canvas-wrapper .layout-builder-browser-block-item a:focus-visible {
+  border-color: rgb(var(--line));
+  background: rgb(var(--bg));
+  color: rgb(var(--primary));
+}
+body #drupal-off-canvas-wrapper .layout-builder-browser-block-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid rgb(var(--line));
+  border-radius: calc(var(--radius) * .6);
+  background: #fff;
+}
+
+/* ------------------------------------------------------------------------
+ * Block form modal (Layout Builder Modal, #layout-builder-modal).
+ * --------------------------------------------------------------------- */
+.ui-dialog:has(#layout-builder-modal) {
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(var(--surface));
+  box-shadow: 0 24px 64px rgb(14 27 43 / .28);
+  font-family: Onest, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ui-dialog:has(#layout-builder-modal) .ui-dialog-titlebar {
+  height: auto !important;
+  padding: 1.125rem 1.5rem !important;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--line));
+  border-radius: 0;
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+}
+.ui-dialog:has(#layout-builder-modal) .ui-dialog-title {
+  margin: 0 !important;
+  color: inherit !important;
+  font-family: Geologica, Onest, sans-serif;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+}
+.ui-dialog:has(#layout-builder-modal) .ui-dialog-titlebar-close {
+  top: 50% !important;
+  right: 1rem !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  margin: 0 !important;
+  transform: translateY(-50%);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+}
+.ui-dialog:has(#layout-builder-modal) .ui-dialog-titlebar-close:hover { border-color: rgb(var(--line)); background: rgb(var(--bg)); }
+.ui-dialog:has(#layout-builder-modal) .ui-icon-closethick { background-color: rgb(var(--ink)) !important; }
+.ui-dialog:has(#layout-builder-modal) .ui-dialog-titlebar-close .ui-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+#layout-builder-modal {
+  padding: 1.5rem !important;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-size: 14px;
+  line-height: 1.5;
+}
+#layout-builder-modal > form {
+  display: grid;
+  gap: 1.25rem;
+}
+#layout-builder-modal .form-wrapper:empty { display: none; }
+#layout-builder-modal > form > .form-wrapper,
+#layout-builder-modal .paragraphs-subform { display: grid; gap: 1.25rem; }
+
+/* "Опис блоку": read-only line at the top. */
+#layout-builder-modal .form-item.form-item-settings-admin-label {
+  display: flex;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(var(--line));
+  gap: .5rem;
+  color: rgb(var(--muted));
+  font-size: 13px;
+}
+#layout-builder-modal .form-item-settings-admin-label label { font-weight: 500; }
+#layout-builder-modal .form-item-settings-admin-label label::after { content: ":"; }
+
+/* Fields. */
+#layout-builder-modal .form-item { display: grid; gap: .375rem; margin: 0; }
+#layout-builder-modal label { color: rgb(var(--ink)); font-size: 13px; font-weight: 600; }
+#layout-builder-modal label.option { font-weight: 500; }
+#layout-builder-modal .form-required::after { content: " *"; color: #b91c1c; }
+#layout-builder-modal input:where([type="text"], [type="url"], [type="email"], [type="tel"], [type="number"], [type="search"], [type="date"]),
+#layout-builder-modal select,
+#layout-builder-modal textarea {
+  width: 100%;
+  max-width: none;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: .5rem .75rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font: inherit;
+  box-shadow: inset 0 1px 1px rgb(14 27 43 / .03);
+  transition: border-color .15s, box-shadow .15s;
+}
+#layout-builder-modal textarea { min-height: 6rem; resize: vertical; }
+#layout-builder-modal select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3e%3cpath fill='none' stroke-width='1.5' d='M1 1l6 6 6-6' stroke='%23546275'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: .75rem;
+}
+#layout-builder-modal :is(input, select, textarea):focus {
+  border-color: rgb(var(--primary));
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(var(--primary) / .15);
+}
+#layout-builder-modal input.error, #layout-builder-modal textarea.error, #layout-builder-modal select.error { border-color: #dc2626; }
+#layout-builder-modal input.form-autocomplete { background-image: none; }
+#layout-builder-modal .description { color: rgb(var(--muted)); font-size: 12px; line-height: 1.45; }
+#layout-builder-modal .description em.placeholder { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; }
+#layout-builder-modal :is(.form-type-checkbox, .form-type-radio) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+#layout-builder-modal :is(.form-type-checkbox, .form-type-radio) .description { flex-basis: 100%; }
+#layout-builder-modal :is(input[type="checkbox"], input[type="radio"]) {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: rgb(var(--primary));
+}
+#layout-builder-modal .form-checkboxes, #layout-builder-modal .form-radios { display: grid; gap: .375rem; }
+
+/* Groups (link fields, media): white cards on the grey modal body. */
+#layout-builder-modal fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--bg) / .6);
+}
+#layout-builder-modal legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 .75rem;
+  padding: 0;
+  color: rgb(var(--ink));
+  font-size: 14px;
+  font-weight: 600;
+}
+#layout-builder-modal legend + * { clear: both; }
+#layout-builder-modal .fieldset-wrapper { display: grid; gap: 1rem; }
+/* Link: address and text side by side. */
+@media (min-width: 640px) {
+  #layout-builder-modal .field--widget-link-default .fieldset-wrapper {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+/* Buttons. Gin's dialog CSS (loaded for admins by the Gin toolbar) sets
+   ".ui-dialog .button" borders with !important: outrank it here. */
+.js #layout-builder-modal .js-hide { display: none; }
+#layout-builder-modal .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: .5rem 1rem;
+  border: 1px solid rgb(var(--line)) !important;
+  border-radius: var(--radius) !important;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, opacity .15s;
+}
+#layout-builder-modal .button:hover { border-color: rgb(var(--ink)) !important; }
+#layout-builder-modal .button--small { min-height: 2rem; padding: .375rem .75rem; font-size: 13px; }
+#layout-builder-modal .button--extrasmall { min-height: 1.75rem; padding: .25rem .625rem; font-size: 12px; }
+#layout-builder-modal .button--primary,
+#layout-builder-modal > form > .form-actions .button--primary {
+  border-color: rgb(var(--primary)) !important;
+  background: rgb(var(--primary));
+  color: rgb(var(--primary-ink));
+}
+#layout-builder-modal .button--primary:hover { border-color: rgb(var(--primary)) !important; opacity: .9; }
+/* The form's submit, after a divider. */
+#layout-builder-modal > form > .button--primary { justify-self: start; }
+#layout-builder-modal > form > .form-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Paragraphs widget: each item is a card with a drag handle. */
+#layout-builder-modal .field--widget-paragraphs {
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--bg) / .6);
+}
+#layout-builder-modal .field--widget-paragraphs > div > .form-item { display: block; }
+#layout-builder-modal .tabledrag-toggle-weight-wrapper { float: right; margin: 0; }
+#layout-builder-modal .tabledrag-toggle-weight,
+#layout-builder-modal .tableresponsive-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--muted));
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+#layout-builder-modal .tabledrag-toggle-weight:hover { color: rgb(var(--primary)); text-decoration: underline; }
+#layout-builder-modal .tableresponsive-toggle-columns { display: none; }
+#layout-builder-modal .field-multiple-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0 .5rem;
+}
+#layout-builder-modal .field-multiple-table thead th {
+  padding: 0 0 .25rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+/* The header cell stays a table cell (display: flex would break colspan). */
+#layout-builder-modal .field-multiple-table .label { display: inline-block; margin: 0 .75rem 0 0; font-size: 14px; font-weight: 600; vertical-align: middle; }
+#layout-builder-modal .field-multiple-table thead .paragraphs-actions { display: inline-flex; vertical-align: middle; }
+#layout-builder-modal .field-multiple-table tbody td {
+  padding: .75rem .875rem;
+  border: 1px solid rgb(var(--line));
+  border-width: 1px 0;
+  background: rgb(var(--surface));
+  vertical-align: top;
+}
+#layout-builder-modal .field-multiple-table tbody td:first-child { border-left-width: 1px; border-radius: var(--radius) 0 0 var(--radius); }
+#layout-builder-modal .field-multiple-table tbody td:last-child,
+#layout-builder-modal .field-multiple-table tbody td:has(+ .tabledrag-hide:last-child),
+#layout-builder-modal .field-multiple-table tbody td:has(+ .delta-order[style*="none"]) {
+  border-right-width: 1px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+#layout-builder-modal .field-multiple-table tbody tr.drag td { background: rgb(var(--surface)); box-shadow: 0 4px 12px rgb(14 27 43 / .08); }
+#layout-builder-modal .field-multiple-drag { width: 2.5rem; min-width: 0 !important; padding-right: 0 !important; }
+#layout-builder-modal .field-multiple-drag + td { width: 100%; }
+#layout-builder-modal .tabledrag-handle { display: inline-block; padding: .25rem; cursor: move; opacity: .6; text-decoration: none; }
+#layout-builder-modal .tabledrag-handle .handle {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  background: url(/core/misc/icons/787878/move.svg) no-repeat center / 1rem;
+}
+#layout-builder-modal .tabledrag-handle:hover { opacity: 1; }
+#layout-builder-modal .paragraph-top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+#layout-builder-modal .paragraph-type { margin-right: auto; }
+#layout-builder-modal .paragraph-type-label { font-weight: 600; }
+#layout-builder-modal .paragraph-summary { flex-basis: 100%; order: 3; color: rgb(var(--muted)); font-size: 12px; }
+#layout-builder-modal .paragraph-info:empty { display: none; }
+#layout-builder-modal .paragraphs-actions { display: flex; align-items: center; gap: .25rem; }
+#layout-builder-modal .paragraphs-subform { margin-top: .875rem; }
+@media (min-width: 640px) {
+  #layout-builder-modal .paragraphs-subform:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+}
+#layout-builder-modal .paragraphs-dropdown { position: relative; }
+#layout-builder-modal .paragraphs-dropdown-actions {
+  z-index: 5;
+  padding: .375rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  box-shadow: 0 8px 24px rgb(14 27 43 / .14);
+}
+#layout-builder-modal .paragraphs-dropdown-action {
+  width: 100%;
+  justify-content: flex-start;
+  border-color: transparent !important;
+}
+#layout-builder-modal .paragraphs-add-wrapper { margin-top: .25rem; }
+#layout-builder-modal .field--widget-paragraphs .description { margin-top: .25rem; }
+
+/* Media library widget. */
+#layout-builder-modal .js-media-library-widget .fieldset-wrapper { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+#layout-builder-modal .js-media-library-widget .field-prefix { color: rgb(var(--muted)); }
+#layout-builder-modal .js-media-library-widget .description { flex-basis: 100%; }
+#layout-builder-modal .js-media-library-selection { display: flex; flex-wrap: wrap; gap: .75rem; flex-basis: 100%; }
+#layout-builder-modal .js-media-library-selection:empty { display: none; }
+#layout-builder-modal .js-media-library-item {
+  position: relative;
+  width: 9rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--bg));
+}
+#layout-builder-modal .js-media-library-item img { display: block; width: 100%; height: 6rem; object-fit: cover; }
+#layout-builder-modal .js-media-library-item .media-library-item__remove {
+  position: absolute;
+  top: .375rem;
+  right: .375rem;
+  min-height: 0;
+  padding: .125rem .5rem;
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------------------
+ * Media library dialog ("Додати медіа" in the block form).
+ * --------------------------------------------------------------------- */
+.ui-dialog.media-library-widget-modal {
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(var(--surface));
+  box-shadow: 0 24px 64px rgb(14 27 43 / .32);
+  color: rgb(var(--ink));
+  font-family: Onest, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.ui-dialog.media-library-widget-modal .ui-dialog-titlebar {
+  height: auto !important;
+  padding: 1.125rem 1.5rem !important;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--line));
+  border-radius: 0;
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+}
+.ui-dialog.media-library-widget-modal .ui-dialog-title {
+  margin: 0 !important;
+  color: inherit !important;
+  font-family: Geologica, Onest, sans-serif;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+}
+.ui-dialog.media-library-widget-modal .ui-dialog-titlebar-close {
+  top: 50% !important;
+  right: 1rem !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  margin: 0 !important;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  transform: translateY(-50%);
+}
+.ui-dialog.media-library-widget-modal .ui-dialog-titlebar-close:hover { border-color: rgb(var(--line)); background: rgb(var(--bg)); }
+.ui-dialog.media-library-widget-modal .ui-dialog-titlebar-close .ui-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  background-color: rgb(var(--ink)) !important;
+  transform: translate(-50%, -50%);
+}
+.ui-dialog.media-library-widget-modal .ui-dialog-content {
+  padding: 1.5rem !important;
+  background: rgb(var(--surface));
+}
+.ui-dialog.media-library-widget-modal .ui-dialog-content > div > div { display: grid; gap: 1.25rem; }
+.js .ui-dialog.media-library-widget-modal .js-hide { display: none; }
+
+/* Shared form controls. */
+.ui-dialog.media-library-widget-modal .form-item { display: grid; gap: .375rem; margin: 0; }
+.ui-dialog.media-library-widget-modal label { font-size: 13px; font-weight: 600; }
+.ui-dialog.media-library-widget-modal .form-required::after { content: " *"; color: #b91c1c; }
+.ui-dialog.media-library-widget-modal .description { color: rgb(var(--muted)); font-size: 12px; line-height: 1.45; }
+.ui-dialog.media-library-widget-modal :is(input[type="text"], input[type="search"], select, textarea) {
+  width: 100%;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: .5rem .75rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font: inherit;
+}
+.ui-dialog.media-library-widget-modal select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3e%3cpath fill='none' stroke-width='1.5' d='M1 1l6 6 6-6' stroke='%23546275'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: .75rem;
+}
+.ui-dialog.media-library-widget-modal :is(input, select, textarea):focus {
+  border-color: rgb(var(--primary));
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(var(--primary) / .15);
+}
+/* Gin's dialog CSS (Gin toolbar) styles dialogs with !important rules:
+   ".ui-dialog.media-library-widget-modal" outranks them. */
+.ui-dialog.media-library-widget-modal .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: .5rem 1rem;
+  border: 1px solid rgb(var(--line)) !important;
+  border-radius: var(--radius) !important;
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.ui-dialog.media-library-widget-modal .button:hover { border-color: rgb(var(--ink)) !important; }
+.ui-dialog.media-library-widget-modal .button--primary {
+  border-color: rgb(var(--primary)) !important;
+  background: rgb(var(--primary)) !important;
+  color: rgb(var(--primary-ink)) !important;
+}
+.ui-dialog.media-library-widget-modal .button--primary:hover { border-color: rgb(var(--primary)) !important; opacity: .9; }
+.ui-dialog.media-library-widget-modal .button:disabled { cursor: not-allowed; opacity: .5; }
+
+/* Upload: a dashed drop area. */
+.ui-dialog.media-library-widget-modal .js-media-library-add-form .form-item-upload {
+  padding: 1rem 1.25rem;
+  border: 2px dashed rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--bg) / .6);
+}
+.ui-dialog.media-library-widget-modal input[type="file"] { font: inherit; font-size: 13px; color: rgb(var(--muted)); }
+.ui-dialog.media-library-widget-modal input[type="file"]::file-selector-button {
+  margin-right: .75rem;
+  padding: .5rem 1rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ui-dialog.media-library-widget-modal input[type="file"]::file-selector-button:hover { border-color: rgb(var(--ink)); }
+/* After upload: each new item is a card, preview left and fields right. */
+.ui-dialog.media-library-widget-modal .js-media-library-add-form { display: grid; gap: 1rem; }
+.ui-dialog.media-library-widget-modal .js-media-library-add-form > p {
+  margin: 0;
+  padding: .75rem 1rem;
+  border-left: 4px solid #d97706;
+  border-radius: var(--radius);
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 13px;
+}
+.ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media > li {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: .75rem 1.25rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+}
+.ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media > li > :first-child { grid-row: span 2; }
+.ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media > li > .form-wrapper { display: grid; gap: 1rem; }
+.ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media > li > .button { justify-self: start; grid-column: 2; }
+.ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(var(--line));
+  border-radius: calc(var(--radius) * .6);
+}
+.ui-dialog.media-library-widget-modal .form-type-item { font-size: 14px; }
+/* The form's own submit duplicates the dialog's bottom-bar button. */
+.ui-dialog.media-library-widget-modal .js-media-library-add-form > .form-actions { display: none; }
+@media (max-width: 639px) {
+  .ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media > li { grid-template-columns: 1fr; }
+  .ui-dialog.media-library-widget-modal .js-media-library-add-form-added-media > li > .button { grid-column: auto; }
+}
+
+/* Grid / Table switch. */
+.ui-dialog.media-library-widget-modal .js-media-library-view { display: grid; gap: 1rem; }
+.ui-dialog.media-library-widget-modal .js-media-library-view > header {
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: rgb(var(--bg));
+}
+.ui-dialog.media-library-widget-modal .views-display-link {
+  padding: .375rem .875rem;
+  border-radius: calc(var(--radius) * .75);
+  color: rgb(var(--muted));
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ui-dialog.media-library-widget-modal .views-display-link:hover { color: rgb(var(--ink)); }
+.ui-dialog.media-library-widget-modal .views-display-link.is-active {
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  box-shadow: 0 1px 2px rgb(14 27 43 / .12);
+}
+
+/* Filters: one row. */
+.ui-dialog.media-library-widget-modal .views-exposed-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.ui-dialog.media-library-widget-modal .views-exposed-form .form-item { flex: 1 1 12rem; }
+.ui-dialog.media-library-widget-modal .views-exposed-form .form-wrapper { flex: none; }
+
+/* Media grid: selectable cards. */
+.ui-dialog.media-library-widget-modal .js-media-library-views-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: .75rem;
+}
+.ui-dialog.media-library-widget-modal .js-media-library-views-form > :not(.js-media-library-item) { grid-column: 1 / -1; }
+.ui-dialog.media-library-widget-modal .js-media-library-views-form > .form-wrapper:empty { display: none; }
+.ui-dialog.media-library-widget-modal .js-media-library-item {
+  position: relative;
+  padding: .5rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius);
+  background: rgb(var(--surface));
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ui-dialog.media-library-widget-modal .js-media-library-item:hover { border-color: rgb(var(--muted)); }
+.ui-dialog.media-library-widget-modal .js-media-library-item.checked {
+  border-color: rgb(var(--primary));
+  box-shadow: 0 0 0 2px rgb(var(--primary));
+}
+.ui-dialog.media-library-widget-modal .js-media-library-item.media-library-item--disabled,
+.ui-dialog.media-library-widget-modal .js-media-library-item.disabled-media-library-item { cursor: not-allowed; opacity: .45; }
+.ui-dialog.media-library-widget-modal .js-click-to-select-checkbox {
+  position: absolute;
+  z-index: 1;
+  top: .875rem;
+  left: .875rem;
+}
+.ui-dialog.media-library-widget-modal .js-click-to-select-checkbox input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: rgb(var(--primary));
+  cursor: pointer;
+}
+.ui-dialog.media-library-widget-modal .js-media-library-item article { display: grid; gap: .5rem; }
+.ui-dialog.media-library-widget-modal .js-media-library-item-preview {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: calc(var(--radius) * .6);
+  background: rgb(var(--bg));
+}
+.ui-dialog.media-library-widget-modal .js-media-library-item-preview > div { height: 100%; }
+.ui-dialog.media-library-widget-modal .js-media-library-item-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ui-dialog.media-library-widget-modal .js-media-library-item article > div:last-child {
+  overflow: hidden;
+  color: rgb(var(--muted));
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Table view. */
+.ui-dialog.media-library-widget-modal .js-media-library-views-form table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ui-dialog.media-library-widget-modal .js-media-library-views-form :is(th, td) { padding: .5rem .75rem; border-bottom: 1px solid rgb(var(--line)); text-align: left; vertical-align: middle; }
+.ui-dialog.media-library-widget-modal .js-media-library-views-form th { color: rgb(var(--muted)); font-weight: 600; }
+.ui-dialog.media-library-widget-modal .js-media-library-views-form td img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 4px; }
+
+/* Pager. */
+.ui-dialog.media-library-widget-modal .pager__items { display: flex; justify-content: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.ui-dialog.media-library-widget-modal .pager__item a { display: block; padding: .375rem .75rem; border-radius: var(--radius); color: rgb(var(--ink)); text-decoration: none; }
+.ui-dialog.media-library-widget-modal .pager__item.is-active a { background: rgb(var(--primary)); color: rgb(var(--primary-ink)); }
+
+/* Bottom bar: "N of M item selected" left, insert button right. */
+.ui-dialog.media-library-widget-modal .ui-dialog-buttonpane {
+  display: flex !important;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgb(var(--line));
+  background: rgb(var(--surface));
+}
+.ui-dialog.media-library-widget-modal .ui-dialog-buttonset { display: flex; gap: .5rem; margin: 0; float: none; }
+.ui-dialog.media-library-widget-modal .media-library-selected-count { color: rgb(var(--muted)); font-size: 13px; }
+
+/* ------------------------------------------------------------------------
+ * AJAX throbber ("Відкриття медіатеки", "Зачекайте…") in dialogs and the
+ * sidebar. Gin draws ".ui-dialog .ajax-progress-throbber" as a shadowed pill
+ * around core's blue SVG: use a plain spinner in the palette colour instead.
+ * --------------------------------------------------------------------- */
+:is(.ui-dialog, #drupal-off-canvas-wrapper, .layout-builder-form) .ajax-progress-throbber {
+  display: inline-flex !important;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 .5rem;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: rgb(var(--muted));
+  font-size: 13px;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+:is(.ui-dialog, #drupal-off-canvas-wrapper, .layout-builder-form) .ajax-progress-throbber .throbber {
+  display: block !important;
+  flex: none;
+  width: 1rem !important;
+  height: 1rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 2px solid rgb(var(--primary) / .2) !important;
+  border-top-color: rgb(var(--primary)) !important;
+  border-radius: 50% !important;
+  background: none !important;
+  font-size: 0;
+  animation: dxp-spin .7s linear infinite;
+}
+:is(.ui-dialog, #drupal-off-canvas-wrapper, .layout-builder-form) .ajax-progress-throbber .message {
+  display: inline !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+/* Gin adds its own spinner as an absolutely positioned ::before/::after
+   (animation gin-throbber), which lands in the dialog's top-left corner. */
+:is(.ui-dialog, #drupal-off-canvas-wrapper, .layout-builder-form) .ajax-progress-throbber::before,
+:is(.ui-dialog, #drupal-off-canvas-wrapper, .layout-builder-form) .ajax-progress-throbber::after {
+  content: none !important;
+  display: none !important;
+}
+@keyframes dxp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-dialog, #drupal-off-canvas-wrapper, .layout-builder-form) .ajax-progress-throbber .throbber { animation-duration: 2s; }
+}

@@ -10,8 +10,8 @@ libraries:
   - dxp/palette
 
 libraries-extend:
-  gin_lb/gin_lb:
-    - dxp/lb-browser
+  layout_builder/drupal.layout_builder:
+    - dxp/layout-builder
 
 regions:
   header: 'Шапка'

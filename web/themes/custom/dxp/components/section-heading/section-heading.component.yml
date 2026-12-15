@@ -15,3 +15,7 @@ props:
       type: [string, "null"]
     link_url:
       type: [string, "null"]
+    level:
+      type: [integer, "null"]
+    tone:
+      type: [string, "null"]

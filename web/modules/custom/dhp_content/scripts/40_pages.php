@@ -5,81 +5,23 @@ if (preg_match('#^/node/\d+$#', \Drupal::service('path_alias.manager')->getPathB
   return;
 }
 // Phase 6b: landing pages from the prototype, built from DHP inline blocks.
-use Drupal\block_content\Entity\BlockContent;
-use Drupal\layout_builder\Section;
-use Drupal\layout_builder\SectionComponent;
 use Drupal\node\Entity\Node;
-use Drupal\paragraphs\Entity\Paragraph;
 
-$uuid = \Drupal::service('uuid');
-$p = fn(string $type, array $v) => Paragraph::create(['type' => $type] + $v);
-$stat = fn(string $label, string $value) => $p('stat_item', ['field_label' => $label, 'field_value' => $value]);
-$link = fn(string $title, string $path) => ['uri' => 'internal:' . $path, 'title' => $title];
-$card = fn(string $title, string $text, string $tags, string $path) => $p('card_item', ['field_title' => $title, 'field_text' => $text, 'field_tags' => array_values(array_filter(array_map('trim', explode('·', $tags)))), 'field_link' => ['uri' => 'internal:' . $path]]);
-$faq = fn(string $q, string $a) => $p('faq_item', ['field_question' => $q, 'field_answer' => $a]);
-$service = fn(string $icon, string $title, string $text) => $p('service_item', ['field_icon' => $icon, 'field_title' => $title, 'field_text' => $text]);
-$step = fn(string $title, string $text) => $p('step_item', ['field_title' => $title, 'field_text' => $text]);
-$cta = fn(string $h, string $t, array $extra = []) => ['cta_band', ['field_heading' => $h, 'field_text' => $t, 'field_show_phone' => 1] + $extra];
+require __DIR__ . '/helpers.php';
 
-$page = function (string $title, string $alias, array $blocks) use ($uuid) {
+$page = function (string $title, string $alias, array $blocks) use ($section, $recordUsage) {
   $existing = \Drupal::service('path_alias.manager')->getPathByAlias($alias);
   if (preg_match('#^/node/(\d+)$#', $existing, $m)) {
     Node::load($m[1])?->delete();
   }
-  $section = new Section('dxp_one_col', ['label' => '', 'background' => 'none', 'width' => 'full', 'spacing' => 'none']);
-  foreach ($blocks as $weight => [$type, $values]) {
-    $block = BlockContent::create(['type' => $type, 'info' => $values['field_heading'] ?? $type, 'reusable' => FALSE] + $values);
-    $component = new SectionComponent($uuid->generate(), 'content', [
-      'id' => "inline_block:$type",
-      'label' => mb_substr($values['field_heading'] ?? $type, 0, 120),
-      'label_display' => '0',
-      'provider' => 'layout_builder',
-      'view_mode' => 'full',
-      'block_serialized' => serialize($block),
-      'context_mapping' => [],
-    ]);
-    $component->setWeight($weight);
-    $section->appendComponent($component);
-  }
-  $node = Node::create(['type' => 'landing_page', 'title' => $title, 'status' => 1, 'path' => ['alias' => $alias, 'pathauto' => 0], 'layout_builder__layout' => [['section' => $section]]]);
+  $node = Node::create(['type' => 'landing_page', 'title' => $title, 'status' => 1, 'path' => ['alias' => $alias, 'pathauto' => 0], 'layout_builder__layout' => [['section' => $section($blocks)]]]);
   $node->save();
-  // Blocks were saved before the node had an ID: record the owner again.
-  foreach ($node->get('layout_builder__layout')->getSection(0)->getComponents() as $c) {
-    $rid = $c->get('configuration')['block_revision_id'] ?? NULL;
-    if ($rid && ($block = \Drupal::entityTypeManager()->getStorage('block_content')->loadRevision($rid))) {
-      \Drupal::service('inline_block.usage')->addUsage($block->id(), $node);
-    }
-  }
+  $recordUsage($node);
   echo "$alias -> node/{$node->id()} (" . count($blocks) . " blocks)\n";
   return $node;
 };
 
-$home = $page('Головна', '/home', [
-  ['hero', ['field_eyebrow' => 'Хімія власних рецептур · обладнання Gema', 'field_heading' => 'Покриття тримається, коли метал підготовлено правильно',
-    'field_text' => 'Знежирення, фосфатування й пасивація від ДХП, гальванічні процеси, порошкові фарби та швейцарське обладнання Gema для нанесення. Підбираємо процес під ваш метал і вашу лінію.',
-    'field_link' => $link('Підібрати хімію', '/chemistry-catalog'), 'field_link_secondary' => $link('Обладнання Gema', '/gema-equipment'),
-    'field_stats' => [$stat('Метали', 'Fe · Al · Zn'), $stat('Полімеризація', '180–200°C'), $stat('Фосфатний шар', '0,4–1 г/м²')]]],
-  ['card_grid', ['field_heading' => 'Усе для лінії фарбування з одних рук', 'field_columns' => '4', 'field_items' => [
-    $card('Обладнання Gema', 'Ручні установки OptiFlex, пістолети, автоматика, кабіни та запчастини', 'OptiFlex · OptiCenter · MagicCylinder', '/gema-equipment'),
-    $card('Хімія підготовки', 'Знежирення, фосфатування, активація та пасивація перед фарбуванням', 'FLUTEC · FLUPASS · STANDART', '/chemistry-catalog?direction=pidgotovka-pid-farbuvannya'),
-    $card('Гальваніка', 'Цинкування, пасивація цинку, мідь-нікель-хром, анодування', 'LOKOS · BRIGHTZINC · BLUTONE', '/chemistry-catalog?direction=galvanika'),
-    $card('Порошкові фарби', 'Фарби власного виробництва за каталогом RAL', 'RAL 9005 муар · 220 грн/кг', '/powder-paints'),
-  ]]],
-  ['process_line', ['field_heading' => 'Лінія підготовки сталі перед порошковим фарбуванням', 'field_intro' => 'П’ять етапів, на кожному з яких у нас є препарат або обладнання. Натисніть етап, щоб побачити, чим його виконати.', 'field_show_products' => 1, 'field_background' => 'surface']],
-  ['product_rail', ['field_heading' => 'Популярне обладнання', 'field_source' => 'popular_equipment', 'field_link' => $link('Весь каталог', '/equipment-catalog')]],
-  ['product_rail', ['field_heading' => 'Запчастини Gema за артикулом', 'field_source' => 'spare_parts', 'field_link' => $link('Усі запчастини', '/equipment-catalog?category=zapchastini'), 'field_background' => 'surface']],
-  ['text_media', ['field_heading' => 'Препарати ДХП виробляються в Дніпрі', 'field_text' => 'Лінійки FLUTEC, FLUPASS, LOKOS, FLUSTRIP і STANDART — це рецептури Дніпрохімпрому. Тому ми підбираємо режими й сумісні препарати під ваш метал і обладнання.',
-    'field_features' => [
-      $p('feature_item', ['field_feature_lead' => 'Технологічна підтримка.', 'field_text' => 'Порадимо режими та послідовність ванн.']),
-      $p('feature_item', ['field_feature_lead' => 'Сумісні системи.', 'field_text' => 'Знежирювач, фосфат і пасивація, що працюють разом.']),
-      $p('feature_item', ['field_feature_lead' => 'Фасування.', 'field_text' => 'Мішки по 20 кг для порошкових препаратів.']),
-      $p('feature_item', ['field_feature_lead' => 'Контроль ванн.', 'field_text' => 'pH-метри та тестери якості води в каталозі.']),
-    ]]],
-  ['metal_tiles', ['field_heading' => 'Препарати за металом і процесом', 'field_intro' => 'З яким металом працюєте?', 'field_background' => 'surface']],
-  ['product_rail', ['field_heading' => 'Хімія ДХП', 'field_source' => 'chemistry', 'field_link' => $link('Каталог хімії', '/chemistry-catalog')]],
-  ['paint_showcase', ['field_heading' => 'Фарби Dniprohimprom за каталогом RAL', 'field_intro' => 'Полімерне покриття для металевих виробів, для зовнішніх і внутрішніх робіт. Полімеризація 180–200°C, 10–15 хвилин, витрата 80–120 г/м².', 'field_show_featured' => 1, 'field_show_ral' => 0, 'field_link' => $link('Усі фарби', '/powder-paints'), 'field_background' => 'surface']],
-  $cta('Не впевнені, який процес вам потрібен?', 'Опишіть метал, деталі й обсяги. Технолог ДХП запропонує препарати, режими та обладнання.'),
-]);
+$home = $page('Головна', '/home', require __DIR__ . '/home.php');
 
 $page('Обладнання Gema', '/gema-equipment', [
   ['hero', ['field_eyebrow' => 'Gema Switzerland GmbH', 'field_heading' => 'Обладнання Gema для порошкового фарбування',
@@ -98,7 +40,7 @@ $page('Хімія', '/chemistry', [
     'field_text' => 'Препарати для знежирення, фосфатування, активації й пасивації перед фарбуванням, гальванічні процеси, підготовка до гарячого цинкування та зняття фарб.',
     'field_link' => $link('Каталог хімії', '/chemistry-catalog'), 'field_link_secondary' => $link('Запитати технолога', '/contacts#request')]],
   ['category_cards', ['field_heading' => 'Оберіть задачу', 'field_vocabulary' => 'chem_direction']],
-  ['process_line', ['field_heading' => 'Лінія підготовки сталі перед порошковим фарбуванням', 'field_intro' => 'Типова послідовність для сталевих деталей. Для алюмінію та оцинковки набір ванн інший — підкажемо під ваш метал.', 'field_show_products' => 1, 'field_background' => 'surface']],
+  ['process_line', ['field_heading' => 'Лінія підготовки сталі перед порошковим фарбуванням', 'field_intro' => 'Типова послідовність для сталевих деталей. Для алюмінію та оцинковки набір ванн інший — підкажемо під ваш метал.', 'field_show_products' => 1, 'field_anchor' => 'process', 'field_background' => 'surface']],
   ['callout', ['field_label' => 'Порада технолога', 'field_text' => 'Між хімічними ваннами — промивка водою. Контролюйте pH та якість води портативними приладами з нашого каталогу: pH-метр AZ-86021, тестер AZ86031.']],
   ['metal_tiles', ['field_heading' => 'Препарати за металом']],
   ['faq', ['field_heading' => 'Часті питання технологів', 'field_background' => 'surface', 'field_items' => [

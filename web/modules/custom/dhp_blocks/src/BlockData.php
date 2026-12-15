@@ -75,16 +75,64 @@ final class BlockData {
     $content = method_exists($this, $method) ? $this->$method($block, $cache) : [];
     // Full-bleed blocks bring their own frame.
     if (!in_array($block->bundle(), ['hero', 'image_banner', 'cta_band'], TRUE) && $content) {
+      // Some layouts put the heading inside their own column.
+      $own = $this->ownHeading($block);
       $content = $this->c('dxp:block-section', [
         'background' => $this->str($block, 'field_background') ?: 'none',
         'id' => $this->str($block, 'field_anchor') ?: NULL,
-        'heading' => $this->str($block, 'field_heading') ?: NULL,
-        'intro' => $this->str($block, 'field_intro') ?: NULL,
-        'link' => $this->link($block, 'field_link'),
+        'eyebrow' => $own ? NULL : ($this->str($block, 'field_eyebrow') ?: NULL),
+        'heading' => $own ? NULL : ($this->str($block, 'field_heading') ?: NULL),
+        'intro' => $own || $this->tilesWithProducts($block) ? NULL : ($this->str($block, 'field_intro') ?: NULL),
+        'link' => $own ? NULL : $this->link($block, 'field_link'),
+        'subsection' => $this->bool($block, 'field_subsection'),
       ], ['content' => $content]);
     }
     $cache->applyTo($content);
     return $content;
+  }
+
+  /**
+   * Whether the block renders its heading itself, beside its media.
+   */
+  private function ownHeading(BlockContentInterface $b): bool {
+    return match ($b->bundle()) {
+      'text_media' => !$b->get('field_images')->isEmpty(),
+      'paint_showcase' => $this->bool($b, 'field_show_featured') && $this->bool($b, 'field_show_ral'),
+      default => FALSE,
+    };
+  }
+
+  /**
+   * Metal tiles with picked products beside them (intro labels the tiles).
+   */
+  private function tilesWithProducts(BlockContentInterface $b): bool {
+    return $b->bundle() === 'metal_tiles' && !$b->get('field_nodes')->isEmpty();
+  }
+
+  /**
+   * Heading props for blocks that render their own heading.
+   */
+  private function heading(BlockContentInterface $b): array {
+    return [
+      'eyebrow' => $this->str($b, 'field_eyebrow') ?: NULL,
+      'heading' => $this->str($b, 'field_heading') ?: NULL,
+      'intro' => $this->str($b, 'field_intro') ?: NULL,
+      'link' => $this->link($b, 'field_link'),
+    ];
+  }
+
+  /**
+   * Card render arrays for referenced, viewable products.
+   */
+  private function cards(BlockContentInterface $b, string $field, CacheableMetadata $cache): array {
+    $cards = [];
+    foreach ($b->get($field)->referencedEntities() as $node) {
+      if ($node instanceof NodeInterface && $node->access('view')) {
+        $card = $this->products->card($node, $cache);
+        $cards[] = $this->c($card['component'], $card['props']);
+      }
+    }
+    return $cards;
   }
 
   /**
@@ -101,7 +149,12 @@ final class BlockData {
       'stats' => $this->stats($b, $cache),
       'image' => $image['src'] ?? NULL,
       'image_alt' => $image['alt'] ?? '',
-      'caption' => NULL,
+      'caption' => $this->str($b, 'field_caption') ? [
+        'title' => $this->str($b, 'field_caption'),
+        'text' => $this->str($b, 'field_caption_text') ?: NULL,
+        'link_title' => $this->link($b, 'field_caption_link')['title'] ?? NULL,
+        'url' => $this->link($b, 'field_caption_link')['url'] ?? NULL,
+      ] : NULL,
     ]);
   }
 
@@ -173,13 +226,25 @@ final class BlockData {
         $by_step[$step][] = $node;
       }
     }
+    // Products picked for steps win over the first product by title.
+    $picked = [];
+    foreach ($b->hasField('field_nodes') ? $b->get('field_nodes')->referencedEntities() : [] as $node) {
+      if ($node instanceof NodeInterface && $node->access('view') && ($step = (int) $node->get('field_process')->entity?->get('field_line_step')->value)) {
+        $cache->addCacheableDependency($node);
+        $picked[$step] ??= $node;
+      }
+    }
     foreach (ProductData::LINE_STEPS as $i => $title) {
       $nodes = $by_step[$i + 1] ?? [];
+      $node = $picked[$i + 1] ?? $nodes[0] ?? NULL;
+      $note = ProductData::LINE_STEP_NOTES[$i];
       $steps[] = [
         'number' => sprintf('%02d', $i + 1),
         'title' => $title,
+        'text' => $note['text'],
+        'meta' => $note['meta'],
         'product' => implode(', ', array_map(fn($n) => $n->label(), array_slice($nodes, 0, 3))),
-        'url' => $nodes ? $nodes[0]->toUrl()->toString() : NULL,
+        'url' => $node ? $node->toUrl()->toString() : $note['url'],
       ];
     }
     return $this->c('dxp:process-stepper', ['steps' => $steps, 'variant' => 'links']);
@@ -193,14 +258,7 @@ final class BlockData {
     if ($source !== 'selected') {
       return ['#type' => 'view', '#name' => 'product_rails', '#display_id' => $source];
     }
-    $cards = [];
-    foreach ($b->get('field_nodes')->referencedEntities() as $node) {
-      if ($node instanceof NodeInterface && $node->access('view')) {
-        $card = $this->products->card($node, $cache);
-        $cards[] = $this->c($card['component'], $card['props']);
-      }
-    }
-    return $this->grid($cards, 4);
+    return $this->grid($this->cards($b, 'field_nodes', $cache), 4);
   }
 
   /**
@@ -214,7 +272,11 @@ final class BlockData {
         ->condition('type', 'chemical')->condition('status', 1)->condition('field_metals', $term->id())->count()->execute();
       $items[] = ['symbol' => (string) $term->get('field_symbol')->value, 'name' => $term->label(), 'count' => $count, 'url' => '/chemistry-catalog?metal=' . $term->id()];
     }
-    return $this->c('dxp:metal-tiles', ['items' => $items]);
+    $products = $this->cards($b, 'field_nodes', $cache);
+    return $this->c('dxp:metal-tiles', [
+      'items' => $items,
+      'label' => $products ? ($this->str($b, 'field_intro') ?: NULL) : NULL,
+    ], $products ? ['products' => $products] : []);
   }
 
   /**
@@ -225,7 +287,8 @@ final class BlockData {
     foreach ($this->paragraphs($b, 'field_features', $cache) as $p) {
       $features[] = ['lead' => $this->str($p, 'field_feature_lead'), 'text' => $this->str($p, 'field_text')];
     }
-    return $this->c('dxp:text-media', [
+    return $this->c('dxp:text-media', ($this->ownHeading($b) ? $this->heading($b) : []) + [
+      'tone' => $this->str($b, 'field_background') === 'dark' ? 'dark' : 'light',
       'paragraphs' => ProductData::splitParagraphs($this->str($b, 'field_text')),
       'bullets' => $this->strs($b, 'field_bullets'),
       'features' => $features,
@@ -315,6 +378,23 @@ final class BlockData {
    * Paint showcase: featured paints and RAL chips.
    */
   private function paintShowcase(BlockContentInterface $b, CacheableMetadata $cache): array {
+    if ($this->ownHeading($b)) {
+      // Heading, RAL chips and link beside the featured paint.
+      $cache->addCacheTags(['node_list:powder_paint']);
+      $storage = $this->entityTypeManager->getStorage('node');
+      $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'powder_paint')->condition('status', 1)->sort('nid')->execute();
+      $chips = $featured = [];
+      foreach ($storage->loadMultiple($ids) as $node) {
+        $cache->addCacheableDependency($node);
+        if ($node->get('field_featured')->value) {
+          $featured[] = $node;
+          continue;
+        }
+        $chips[] = ['code' => 'RAL ' . $this->str($node, 'field_ral_code'), 'hex' => $this->str($node, 'field_hex') ?: '#cccccc'];
+      }
+      $card = $featured ? $this->products->card($featured[0], $cache) : NULL;
+      return $this->c('dxp:paint-showcase', $this->heading($b) + ['chips' => $chips], $card ? ['featured' => $this->c($card['component'], $card['props'])] : []);
+    }
     $build = [];
     if ($this->bool($b, 'field_show_featured')) {
       $build['featured'] = ['#type' => 'view', '#name' => 'product_rails', '#display_id' => 'paints_featured'];

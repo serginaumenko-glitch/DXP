@@ -7,6 +7,7 @@ dependencies:
     - field.field.block_content.text_media.field_background
     - field.field.block_content.text_media.field_bullets
     - field.field.block_content.text_media.field_button
+    - field.field.block_content.text_media.field_eyebrow
     - field.field.block_content.text_media.field_features
     - field.field.block_content.text_media.field_heading
     - field.field.block_content.text_media.field_image_side
@@ -21,6 +22,7 @@ hidden:
   field_background: true
   field_bullets: true
   field_button: true
+  field_eyebrow: true
   field_features: true
   field_heading: true
   field_image_side: true

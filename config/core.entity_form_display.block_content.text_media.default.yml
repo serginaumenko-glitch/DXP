@@ -7,6 +7,7 @@ dependencies:
     - field.field.block_content.text_media.field_background
     - field.field.block_content.text_media.field_bullets
     - field.field.block_content.text_media.field_button
+    - field.field.block_content.text_media.field_eyebrow
     - field.field.block_content.text_media.field_features
     - field.field.block_content.text_media.field_heading
     - field.field.block_content.text_media.field_image_side
@@ -42,6 +43,14 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_eyebrow:
+    type: string_textfield
+    weight: -11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_features:
     type: paragraphs

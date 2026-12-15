@@ -5,8 +5,11 @@ dependencies:
   config:
     - block_content.type.metal_tiles
     - field.field.block_content.metal_tiles.field_background
+    - field.field.block_content.metal_tiles.field_eyebrow
     - field.field.block_content.metal_tiles.field_heading
     - field.field.block_content.metal_tiles.field_intro
+    - field.field.block_content.metal_tiles.field_link
+    - field.field.block_content.metal_tiles.field_nodes
 id: block_content.metal_tiles.default
 targetEntityType: block_content
 bundle: metal_tiles
@@ -14,7 +17,10 @@ mode: default
 content: {  }
 hidden:
   field_background: true
+  field_eyebrow: true
   field_heading: true
   field_intro: true
+  field_link: true
+  field_nodes: true
   langcode: true
   search_api_excerpt: true

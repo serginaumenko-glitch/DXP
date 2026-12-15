@@ -28,6 +28,15 @@ function dhp_content_deploy_initial_content(): string {
 }
 
 /**
+ * Homepage: rebuild its layout to match the prototype homepage.
+ */
+function dhp_content_deploy_home_prototype(): string {
+  ob_start();
+  require __DIR__ . '/scripts/50_home.php';
+  return trim((string) ob_get_clean());
+}
+
+/**
  * English URLs: aliases, anchors and stored links.
  *
  * Old aliases get 301 redirects (redirect module, auto_redirect). Runs after

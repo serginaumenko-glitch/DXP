@@ -126,42 +126,6 @@
 .dhp-lead-note { @apply m-0 text-sm text-muted; }
 .dhp-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-/* Layout Builder Modal: match Gin's admin dialogs (white title bar, legends inside the box). */
-.ui-dialog:has(#layout-builder-modal) {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgb(0 0 0 / .25);
-}
-.ui-dialog:has(#layout-builder-modal) .ui-dialog-titlebar {
-  height: auto !important;
-  padding: 1.25rem 1.5rem !important;
-  background: var(--gin-bg-layer, #fff) !important;
-  color: var(--gin-color-title, #222330) !important;
-  border-bottom: 1px solid var(--gin-border-color, #e0e0e8);
-}
-.ui-dialog:has(#layout-builder-modal) .ui-dialog-title {
-  margin: 0 !important;
-  color: inherit !important;
-  font-size: 1.25rem !important;
-  font-weight: 600 !important;
-}
-.ui-dialog:has(#layout-builder-modal) .ui-icon-closethick {
-  background-color: var(--gin-color-text, #222330) !important;
-}
-#layout-builder-modal {
-  padding: 1.5rem !important;
-}
-#layout-builder-modal fieldset > .glb-fieldset__legend {
-  float: left;
-  width: 100%;
-  margin: 0;
-  padding: 1.25rem 1.5rem .25rem;
-  font-weight: 600;
-}
-#layout-builder-modal fieldset > .glb-fieldset__legend + * {
-  clear: both;
-}
-
 /* Admin tabs (local tasks), Gin look. */
 .dxp-tabs { margin: .75rem 0 1.5rem; border-bottom: 1px solid var(--gin-border-color, #dedfe4); font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .dxp-tabs__list { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
@@ -176,3 +140,35 @@
 }
 .dxp-tabs--secondary { margin-top: -1rem; border-bottom: 0; }
 .dxp-tabs--secondary .dxp-tabs__item a { padding: .5rem .75rem; font-size: .875rem; }
+
+/* Drupal messages (templates/misc/status-messages.html.twig and core JS). */
+.messages {
+  @apply my-3 rounded-card border border-l-4 border-line bg-surface px-4 py-3 text-sm;
+  border-left-color: rgb(var(--accent));
+}
+.messages a { @apply font-medium underline underline-offset-2; color: rgb(var(--primary)); }
+.messages__list { @apply m-0 grid list-disc gap-1 pl-5; }
+.messages--status { @apply border-l-green-600 bg-green-50 text-green-900; }
+.messages--warning { @apply border-l-amber-500 bg-amber-50 text-amber-900; }
+.messages--error { @apply border-l-red-600 bg-red-50 text-red-900; }
+
+/* Confirmation forms (ConfirmFormBase), e.g. Layout Builder "Revert to
+   defaults" (/node/N/layout/revert) and "Discard changes": a centred card
+   with the page title, question text and actions. */
+.wrap:has(form.confirmation) { @apply py-16; }
+main:has(form.confirmation) .contextual-region:has(> h1),
+main:has(form.confirmation) form.confirmation { @apply mx-auto max-w-xl; }
+main:has(form.confirmation) .contextual-region > h1 { @apply mb-4 font-display text-2xl font-semibold text-ink; }
+form.confirmation {
+  @apply block rounded-card border border-line bg-surface p-6 leading-relaxed text-ink shadow-sm sm:p-8;
+}
+form.confirmation em.placeholder { @apply font-semibold not-italic; }
+form.confirmation .form-actions { @apply mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-6; }
+form.confirmation .button {
+  @apply inline-flex min-h-[2.75rem] cursor-pointer items-center justify-center rounded-card border border-line bg-surface px-5 font-semibold text-ink no-underline transition hover:border-ink;
+}
+form.confirmation .button--primary { @apply border-primary bg-primary text-primary-ink hover:border-primary hover:opacity-90; }
+/* Layout Builder revert and other destructive confirmations: red action. */
+form.confirmation:is(.layout-builder-revert-overrides, [class*="-delete-"], [class*="delete-form"]) .button--primary {
+  @apply border-red-600 bg-red-600 text-white;
+}

@@ -20,12 +20,14 @@
 {% else %}
   <ol class="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
     {% for step in steps %}
-      <li class="flex bg-surface">
-        <a href="{{ step.url|default('#') }}" class="group flex w-full flex-col p-5 hover:bg-surface2">
-          <span class="num font-mono text-xs text-muted">{{ step.number|default('%02d'|format(loop.index)) }}</span>
+      {# The last step (painting) is the goal of the line: dark. #}
+      {% set last = loop.last %}
+      <li class="flex {{ last ? 'bg-hero text-hero-ink' : 'bg-surface' }}">
+        <a href="{{ step.url|default('#') }}" class="group flex w-full flex-col p-5{{ last ? '' : ' hover:bg-surface2' }}">
+          <span class="num font-mono text-xs {{ last ? 'text-hero-ink/60' : 'text-muted' }}">{{ step.number|default('%02d'|format(loop.index)) }}</span>
           <span class="mt-3 font-display text-lg font-semibold">{{ step.title }}</span>
-          {% if step.text %}<span class="mt-1 text-sm text-muted">{{ step.text }}</span>{% endif %}
-          {% if step.meta %}<span class="num mt-auto pt-5 font-mono text-sm text-primary">{{ step.meta }}</span>{% endif %}
+          {% if step.text %}<span class="mt-1 text-sm {{ last ? 'text-hero-ink/70' : 'text-muted' }}">{{ step.text }}</span>{% endif %}
+          {% if step.meta %}<span class="num mt-auto pt-5 font-mono text-sm {{ last ? 'text-accent-on-hero' : 'text-primary' }}">{{ step.meta }}</span>{% endif %}
         </a>
       </li>
     {% endfor %}

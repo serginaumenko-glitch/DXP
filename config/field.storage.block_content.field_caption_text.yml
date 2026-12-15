@@ -1,0 +1,21 @@
+uuid: 94a3a50c-6e86-472a-96d8-f2ae2d24255a
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.field_caption_text
+field_name: field_caption_text
+entity_type: block_content
+type: string
+settings:
+  max_length: 120
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
