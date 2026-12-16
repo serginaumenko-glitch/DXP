@@ -43,14 +43,15 @@
     "config": {
         "allow-plugins": {
             "composer/installers": true,
-            "drupal/core-composer-scaffold": true,
-            "drupal/core-recipe-unpack": true,
-            "drupal/core-project-message": true,
-            "phpstan/extension-installer": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
+            "drupal/core-composer-scaffold": true,
+            "drupal/core-project-message": true,
+            "drupal/core-recipe-unpack": true,
             "php-http/discovery": true,
             "php-tuf/composer-integration": true,
-            "symfony/runtime": true
+            "phpstan/extension-installer": true,
+            "symfony/runtime": true,
+            "tbachert/spi": true
         },
         "sort-packages": true
     },
@@ -121,12 +122,14 @@
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
-        "drupal/coder": "^8.3",
+        "drupal/coder": "^9",
+        "drupal/core-dev": "^11",
         "drush/drush": "^13.6",
         "mglaman/phpstan-drupal": "^2.5",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.4",
-        "phpstan/phpstan-deprecation-rules": "^2.0"
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "weitzman/drupal-test-traits": "^2"
     },
     "scripts": {
         "phpcs": "phpcs",

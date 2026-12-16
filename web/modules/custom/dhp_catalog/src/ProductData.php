@@ -58,7 +58,7 @@ final class ProductData {
    */
   public const HUBS = [
     'equipment' => ['Обладнання Gema', '/gema-equipment'],
-    'spare_part' => ['Запчастини', '/equipment-catalog?category=zapchastini'],
+    'spare_part' => ['Запчастини', CatalogUrl::SPARE_PARTS],
     'chemical' => ['Хімія', '/chemistry'],
     'powder_paint' => ['Порошкові фарби', '/powder-paints'],
   ];
@@ -196,7 +196,7 @@ final class ProductData {
         if ($category) {
           $props['breadcrumb'][] = [
             'title' => $category->label(),
-            'url' => '/equipment-catalog?category=' . TermSlug::of($category),
+            'url' => CatalogUrl::equipment(['category' => TermSlug::of($category)]),
           ];
         }
         $props['images'] = $this->images($node, 'field_gallery', 'wide', $cache, 'medium');
@@ -205,7 +205,7 @@ final class ProductData {
         $props['note'] = $this->str($node, 'field_price_note') ?: 'Ціна залежить від комплектації. Надішлемо пропозицію після уточнення задачі.';
         $props['services'] = [
           ['title' => 'Підбір режимів під ваші деталі й порошки', 'url' => NULL],
-          ['title' => 'Запчастини Gema за артикулом', 'url' => '/equipment-catalog?category=zapchastini'],
+          ['title' => 'Запчастини Gema за артикулом', 'url' => CatalogUrl::SPARE_PARTS],
           ['title' => 'Сервіс і ремонт обладнання Gema', 'url' => '/service'],
         ];
         break;
@@ -216,7 +216,7 @@ final class ProductData {
         if ($direction) {
           $props['breadcrumb'][] = [
             'title' => $direction->label(),
-            'url' => '/chemistry-catalog?direction=' . TermSlug::of($direction),
+            'url' => CatalogUrl::chemistry(['direction' => TermSlug::of($direction)]),
           ];
         }
         $props['images'] = $this->images($node, 'field_image', 'wide', $cache);
@@ -263,7 +263,7 @@ final class ProductData {
         $props['breadcrumb'] = [
           ['title' => 'Головна', 'url' => Url::fromRoute('<front>')->toString()],
           ['title' => 'Обладнання Gema', 'url' => '/gema-equipment'],
-          ['title' => 'Запчастини', 'url' => '/equipment-catalog?category=zapchastini'],
+          ['title' => 'Запчастини', 'url' => CatalogUrl::SPARE_PARTS],
         ];
         break;
     }
@@ -311,7 +311,10 @@ final class ProductData {
       'lists' => $lists,
       'tip' => $this->str($node, 'field_tip'),
       'tip_accent' => $node->bundle() === 'chemical',
-      'tip_label' => match ($node->bundle()) {'chemical' => 'Технологічна порада', 'equipment' => 'Порада для професіоналів', default => 'Порада технолога'
+      'tip_label' => match ($node->bundle()) {
+        'chemical' => 'Технологічна порада',
+        'equipment' => 'Порада для професіоналів',
+        default => 'Порада технолога',
       },
     ];
     return ($props['paragraphs'] || $benefits || $lists || $props['tip']) ? $props : NULL;
@@ -493,10 +496,10 @@ final class ProductData {
    */
   public function relatedLink(NodeInterface $node, string $field, CacheableMetadata $cache): ?array {
     return match ($field) {
-      'field_compatible_parts' => ['title' => 'Усі запчастини', 'url' => '/equipment-catalog?category=zapchastini'],
+      'field_compatible_parts' => ['title' => 'Усі запчастини', 'url' => CatalogUrl::SPARE_PARTS],
       'field_related' => ($category = $this->term($node, 'field_category', $cache)) ? [
         'title' => 'Усі в розділі',
-        'url' => '/equipment-catalog?category=' . TermSlug::of($category),
+        'url' => CatalogUrl::equipment(['category' => TermSlug::of($category)]),
       ] : NULL,
       default => NULL,
     };
@@ -536,7 +539,10 @@ final class ProductData {
    * Contact URL for a price request about this product (prefill: Phase 7).
    */
   public function requestUrl(NodeInterface $node): string {
-    return Url::fromUserInput('/contacts', ['query' => ['product' => $node->label()], 'fragment' => 'request'])->toString();
+    return Url::fromUserInput(SiteData::CONTACTS_PATH, [
+      'query' => ['product' => $node->label()],
+      'fragment' => SiteData::REQUEST_ANCHOR,
+    ])->toString();
   }
 
   /**

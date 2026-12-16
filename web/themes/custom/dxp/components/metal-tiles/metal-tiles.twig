@@ -1,5 +1,5 @@
 {#
-  items: [{symbol, name, text, count («15 препаратів»), url}].
+  items: [{symbol, name, text, count («15 препаратів», empty: none), url}].
   With the products slot: compact tiles under `label` on the left, the
   product cards on the right.
 #}
@@ -26,7 +26,7 @@
       <span class="grid h-16 w-16 place-items-center rounded-card bg-surface2 font-mono text-2xl font-medium group-hover:bg-primary group-hover:text-primary-ink">{{ m.symbol }}</span>
       <span class="mt-5 block font-display text-xl font-semibold">{{ m.name }}</span>
       {% if m.text %}<span class="mt-1 block text-sm text-muted">{{ m.text }}</span>{% endif %}
-      <span class="num mt-4 block text-sm font-semibold text-primary">{{ m.count }} <span aria-hidden="true">→</span></span>
+      <span class="num mt-4 block text-sm font-semibold text-primary">{% if m.count %}{{ m.count }} {% endif %}<span aria-hidden="true">→</span></span>
     </a></li>
   {% endfor %}
 </ul>

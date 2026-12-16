@@ -35,5 +35,11 @@ props:
       type: [string, "null"]
     image_alt:
       type: [string, "null"]
+    image_width:
+      type: [integer, "null"]
+      description: 'Intrinsic width of the side image (reserves its space).'
+    image_height:
+      type: [integer, "null"]
+      description: 'Intrinsic height of the side image.'
     caption:
       type: [object, "null"]

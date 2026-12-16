@@ -40,11 +40,15 @@
   {% elseif images %}
     {% if images|length == 2 %}
       <div class="grid grid-cols-5 gap-3">
-        {% for img in images %}<img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy" class="{{ loop.first ? 'col-span-2' : 'col-span-3' }} aspect-[3/4] h-full w-full rounded-card object-cover">{% endfor %}
+        {% for img in images %}
+          <img src="{{ img.src }}" alt="{{ img.alt }}"{% if img.width and img.height %} width="{{ img.width }}" height="{{ img.height }}"{% endif %} loading="lazy" class="{{ loop.first ? 'col-span-2' : 'col-span-3' }} aspect-[3/4] h-full w-full rounded-card object-cover">
+        {% endfor %}
       </div>
     {% else %}
       <div class="grid gap-3{{ images|length > 1 ? ' grid-cols-2' }}">
-        {% for img in images %}<img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy" class="w-full rounded-card object-cover{{ loop.first and images|length > 1 ? ' col-span-2 aspect-[16/9]' : ' aspect-[4/3]' }}">{% endfor %}
+        {% for img in images %}
+          <img src="{{ img.src }}" alt="{{ img.alt }}"{% if img.width and img.height %} width="{{ img.width }}" height="{{ img.height }}"{% endif %} loading="lazy" class="w-full rounded-card object-cover{{ loop.first and images|length > 1 ? ' col-span-2 aspect-[16/9]' : ' aspect-[4/3]' }}">
+        {% endfor %}
       </div>
     {% endif %}
   {% endif %}

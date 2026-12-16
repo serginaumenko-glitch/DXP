@@ -10,6 +10,7 @@ use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\dhp_site\SiteData;
 use Drupal\link\LinkItemInterface;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 
@@ -100,7 +101,7 @@ final class DhpSiteHooks {
           'menu' => [],
           'front_url' => '/',
           'search_url' => '/search',
-          'consult_url' => '/contacts#request',
+          'consult_url' => SiteData::requestUrl(),
         ],
       ],
       'dhp_site_footer' => [

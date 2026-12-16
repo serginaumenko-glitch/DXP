@@ -1,5 +1,5 @@
 # Optional texts of a catalog view (a view with a «catalog» display), read
-# by BlockData::catalogSettings(). Everything else comes from the view.
+# by CatalogBuilder::settings(). Everything else comes from the view.
 views.view.*.third_party.dhp_blocks:
   type: mapping
   label: 'DHP catalog'
@@ -18,7 +18,7 @@ views.view.*.third_party.dhp_blocks:
             title: { type: label, label: Title }
             text: { type: label, label: Text }
             link_title: { type: label, label: 'Link title' }
-            link_url: { type: string, label: 'Link URL' }
+            link_url: { type: path, label: 'Link URL' }
         filters:
           type: sequence
           label: 'Filters by identifier'
@@ -26,4 +26,8 @@ views.view.*.third_party.dhp_blocks:
             type: mapping
             mapping:
               all: { type: label, label: '«All» option' }
-              style: { type: string, label: 'stack or pills' }
+              style:
+                type: string
+                label: 'stack or pills'
+                constraints:
+                  Choice: [stack, pills]

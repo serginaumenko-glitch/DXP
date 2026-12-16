@@ -50,12 +50,12 @@
     {% if mosaic %}
       <div class="grid grid-cols-2 gap-3">
         {% for img in mosaic %}
-          <img src="{{ img.src }}" alt="{{ img.alt }}"{% if not loop.first %} loading="lazy"{% endif %} class="{{ loop.first ? 'col-span-2 aspect-[16/9]' : 'aspect-square' }} w-full rounded-card object-cover">
+          <img src="{{ img.src }}" alt="{{ img.alt }}"{% if img.width and img.height %} width="{{ img.width }}" height="{{ img.height }}"{% endif %}{% if not loop.first %} loading="lazy"{% endif %} class="{{ loop.first ? 'col-span-2 aspect-[16/9]' : 'aspect-square' }} w-full rounded-card object-cover">
         {% endfor %}
       </div>
     {% elseif image and not bg_image %}
       <figure class="relative min-w-0">
-        <img src="{{ image }}" alt="{{ image_alt }}" class="{{ light ? 'w-full rounded-card bg-plate object-contain p-6' : 'aspect-[4/3] w-full rounded-card object-cover' }}">
+        <img src="{{ image }}" alt="{{ image_alt }}"{% if image_width and image_height %} width="{{ image_width }}" height="{{ image_height }}"{% endif %} class="{{ light ? 'w-full rounded-card bg-plate object-contain p-6' : 'aspect-[4/3] w-full rounded-card object-cover' }}">
         {% if caption.title %}
           <figcaption class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-card bg-hero/85 px-4 py-3 text-sm backdrop-blur sm:bottom-5 sm:left-5 sm:right-auto">
             <span><span class="block font-semibold">{{ caption.title }}</span>{% if caption.text %}<span class="block text-xs text-hero-ink/60">{{ caption.text }}</span>{% endif %}</span>

@@ -24,7 +24,12 @@ final class SpecRowWidget extends WidgetBase {
    * {@inheritdoc}
    */
   public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
-    $element += ['#type' => 'container', '#attributes' => ['class' => ['container-inline']]];
+    $element += [
+      '#type' => 'container',
+      '#attributes' => [
+        'class' => ['container-inline']
+      ],
+    ];
     $element['label'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Назва'),

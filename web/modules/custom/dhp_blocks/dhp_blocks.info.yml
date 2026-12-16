@@ -5,8 +5,14 @@ package: DHP
 core_version_requirement: ^11.5 || ^12
 dependencies:
   - drupal:block_content
+  - drupal:file
+  - drupal:image
   - drupal:layout_builder
+  - drupal:link
+  - drupal:media
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:views
   - dhp_catalog:dhp_catalog
-  - dhp_site:dhp_site
   - dhp_leads:dhp_leads
-  - layout_builder_restrictions:layout_builder_restrictions
+  - dhp_site:dhp_site

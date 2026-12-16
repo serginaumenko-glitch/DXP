@@ -24,6 +24,16 @@ use Drupal\menu_link_content\MenuLinkContentInterface;
  */
 final class SiteData {
 
+  /**
+   * The contacts page.
+   */
+  public const CONTACTS_PATH = '/contacts';
+
+  /**
+   * Anchor of the request form on the contacts page.
+   */
+  public const REQUEST_ANCHOR = 'request';
+
   public function __construct(
     private readonly ConfigFactoryInterface $configFactory,
     private readonly MenuLinkTreeInterface $menuTree,
@@ -207,6 +217,13 @@ final class SiteData {
     $generated = $url->toString(TRUE);
     $cache->addCacheableDependency($generated);
     return $generated->getGeneratedUrl();
+  }
+
+  /**
+   * The request form on the contacts page («Залишити заявку» links).
+   */
+  public static function requestUrl(): string {
+    return self::CONTACTS_PATH . '#' . self::REQUEST_ANCHOR;
   }
 
   /**

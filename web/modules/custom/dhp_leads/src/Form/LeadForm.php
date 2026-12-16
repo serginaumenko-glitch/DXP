@@ -8,6 +8,7 @@ use Drupal\Component\Utility\Crypt;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\DependencyInjection\AutowireTrait;
 use Drupal\Core\Flood\FloodInterface;
+use Drupal\Core\Form\BaseFormIdInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
@@ -24,13 +25,18 @@ use Drupal\dhp_site\SiteData;
  * Spam protection without contrib: a hidden trap field, a signed form
  * timestamp (min. fill time) and a flood limit per IP.
  */
-final class LeadForm extends FormBase {
+final class LeadForm extends FormBase implements BaseFormIdInterface {
 
   use AutowireTrait;
 
   private const MIN_SECONDS = 3;
   private const FLOOD_LIMIT = 5;
   private const FLOOD_WINDOW = 3600;
+
+  /**
+   * Section anchor of this instance; part of the form ID.
+   */
+  protected string $anchor = 'request';
 
   public function __construct(
     protected readonly FloodInterface $flood,
@@ -42,8 +48,27 @@ final class LeadForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId(): string {
+  public function getBaseFormId(): string {
     return 'dhp_lead_form';
+  }
+
+  /**
+   * {@inheritdoc}
+   *
+   * One ID per anchor, so two lead forms on a page do not process each
+   * other's submissions. Build instances with \Drupal\dhp_leads\LeadForms.
+   */
+  public function getFormId(): string {
+    $suffix = preg_replace('/[^a-z0-9_]+/', '_', strtolower($this->anchor));
+    return $suffix === 'request' ? 'dhp_lead_form' : 'dhp_lead_form__' . $suffix;
+  }
+
+  /**
+   * Sets the section anchor (before the form is built).
+   */
+  public function forAnchor(string $anchor): static {
+    $this->anchor = $anchor;
+    return $this;
   }
 
   /**

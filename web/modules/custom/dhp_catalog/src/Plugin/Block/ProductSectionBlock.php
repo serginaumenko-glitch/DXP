@@ -7,13 +7,13 @@ namespace Drupal\dhp_catalog\Plugin\Block;
 use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Cache\CacheableMetadata;
-use Drupal\Core\Form\FormBuilderInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\Context\EntityContextDefinition;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\dhp_catalog\CatalogUrl;
 use Drupal\dhp_catalog\ProductData;
-use Drupal\dhp_leads\Form\LeadForm;
+use Drupal\dhp_leads\LeadForms;
 use Drupal\dhp_site\SiteData;
 use Drupal\node\NodeInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -47,7 +47,7 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
   /**
    * {@inheritdoc}
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected readonly ProductData $products, protected readonly SiteData $siteData, protected readonly FormBuilderInterface $formBuilder) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected readonly ProductData $products, protected readonly SiteData $siteData, protected readonly LeadForms $leadForms) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 
@@ -55,7 +55,7 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
-    return new static($configuration, $plugin_id, $plugin_definition, $container->get(ProductData::class), $container->get(SiteData::class), $container->get('form_builder'));
+    return new static($configuration, $plugin_id, $plugin_definition, $container->get(ProductData::class), $container->get(SiteData::class), $container->get(LeadForms::class));
   }
 
   /**
@@ -221,7 +221,7 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
               'title' => 'Інші запчастини Gema',
               'band' => 'surface',
               'eyebrow' => 'Запчастини',
-              'link' => ['title' => 'Усі запчастини', 'url' => '/equipment-catalog?category=zapchastini'],
+              'link' => ['title' => 'Усі запчастини', 'url' => CatalogUrl::SPARE_PARTS],
             ], ['content' => $grid]);
           }
         }
@@ -239,7 +239,7 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
               'eyebrow' => 'Замовлення фарби',
               'heading' => $node->label() . ' RAL ' . $node->get('field_ral_code')->value,
               'text' => 'Вкажіть потрібний обсяг у кг — підтвердимо наявність, ціну та строки відвантаження.',
-            ], ['form' => $this->formBuilder->getForm(LeadForm::class, 'quote', 'paint', 'RAL ' . $node->get('field_ral_code')->value . ' ' . $node->label())]),
+            ], ['form' => $this->leadForms->build('quote', 'paint', 'RAL ' . $node->get('field_ral_code')->value . ' ' . $node->label())]),
           ]);
         }
         if ($this->twoCol($node) || $this->chemical($node)) {
@@ -249,7 +249,7 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
               'eyebrow' => $chem ? 'Ціна та технічні дані' : 'Запит ціни',
               'heading' => $node->label(),
               'text' => $chem ? 'Надішлемо ціну, технічну документацію та рекомендації щодо режиму для вашого металу.' : 'Надішлемо комерційну пропозицію з комплектацією та строками поставки.',
-            ], ['form' => $this->formBuilder->getForm(LeadForm::class, 'quote', 'price', $node->label())]),
+            ], ['form' => $this->leadForms->build('quote', 'price', $node->label())]),
           ]);
         }
         return $c('dxp:product-section', ['id' => 'quote'], [

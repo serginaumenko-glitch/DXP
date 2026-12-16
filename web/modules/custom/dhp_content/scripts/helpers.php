@@ -6,7 +6,7 @@
  */
 
 // Closures here are used by the scripts that include this file.
-// phpcs:disable DrupalPractice.CodeAnalysis.VariableAnalysis.UnusedVariable
+// phpcs:disable VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
 
 // Defines closures in the including scope.
 use Drupal\block_content\Entity\BlockContent;
