@@ -1,0 +1,19 @@
+uuid: 1c966c96-42dd-4b59-9c94-35104495f814
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_answer
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.field_answer
+field_name: field_answer
+entity_type: paragraph
+bundle: line_step
+label: Примітка
+description: 'Пунктирна рамка замість препаратів, наприклад про промивку водою.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

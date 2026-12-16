@@ -10,9 +10,16 @@ dependencies:
     - taxonomy.vocabulary.powder_intake
   module:
     - better_exposed_filters
+    - dhp_blocks
     - node
     - taxonomy
     - user
+third_party_settings:
+  dhp_blocks:
+    catalog:
+      filters:
+        category:
+          all: 'Усе обладнання'
 id: catalog_equipment
 label: 'Каталог обладнання Gema'
 module: views
@@ -145,6 +152,7 @@ display:
           expose:
             operator_id: field_powder_intake_target_id_op
             label: 'Забір порошку'
+            description: 'для ручних установок'
             identifier: intake
             required: false
             remember: false
@@ -171,6 +179,7 @@ display:
         options:
           distinct: true
       css_class: dxp-catalog
+      use_ajax: true
       header:
         result:
           id: result

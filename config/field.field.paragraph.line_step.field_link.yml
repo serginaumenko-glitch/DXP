@@ -1,0 +1,23 @@
+uuid: 96e9bca2-22ed-4214-bc69-2dcf08016329
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_link
+    - paragraphs.paragraphs_type.line_step
+  module:
+    - link
+id: paragraph.line_step.field_link
+field_name: field_link
+entity_type: paragraph
+bundle: line_step
+label: 'Темна картка: посилання'
+description: 'Замість препаратів: темна картка з посиланням (текст посилання = заголовок картки), наприклад «Обладнання Gema та порошкові фарби» → /gema-equipment.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

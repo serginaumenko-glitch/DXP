@@ -1,0 +1,19 @@
+uuid: 29230e2e-d845-4b62-a0dd-a72db6020100
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: line_step
+label: 'Рядок під назвою'
+description: 'Коротко: чим виконати, наприклад «FLUTEC 2100 або FLUTEC 659».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,10 @@
+uuid: 66d028aa-2293-4adc-af4f-574bb917abfe
+langcode: uk
+status: true
+dependencies: {  }
+id: line_step
+label: 'Крок лінії'
+icon_uuid: null
+icon_default: null
+description: 'Етап лінії підготовки: назва, препарати або примітка, картка.'
+behavior_plugins: {  }

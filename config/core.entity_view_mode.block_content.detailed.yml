@@ -1,0 +1,11 @@
+uuid: da37a7b9-e948-46ac-9f23-7001aef1a032
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.detailed
+label: Детально
+description: null
+targetEntityType: block_content
+cache: true

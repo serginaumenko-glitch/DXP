@@ -64,6 +64,24 @@ function dhp_content_deploy_powder_paints_prototype(): string {
 }
 
 /**
+ * «Хімія» as in the prototype: detailed process line, large metal tiles.
+ */
+function dhp_content_deploy_chemistry_prototype(): string {
+  ob_start();
+  require __DIR__ . '/scripts/90_chemistry.php';
+  return trim(ob_get_clean());
+}
+
+/**
+ * The preparation line as one library block, shared by /chemistry and /home.
+ */
+function dhp_content_deploy_library_line(): string {
+  ob_start();
+  require __DIR__ . '/scripts/95_library_line.php';
+  return trim(ob_get_clean());
+}
+
+/**
  * Imported subtitles that captured the «Фото незабаром» placeholder text.
  *
  * The real text follows the product title: «Фото незабаром Gema · CH

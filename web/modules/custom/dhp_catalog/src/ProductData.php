@@ -30,10 +30,12 @@ final class ProductData {
    */
   public const LINE_STEP_NOTES = [
     ['text' => 'Нейтральний знежирювач, STANDART', 'meta' => '45–55°C', 'url' => NULL],
-    ['text' => 'Контроль pH портативним pH-метром', 'meta' => 'вода', 'url' => '/chemistry#process'],
+    ['text' => 'Контроль pH портативним pH-метром', 'meta' => 'вода', 'url' => '/chemistry#process',
+      'note' => 'Між хімічними ваннами — промивка водою. Контролюйте pH та якість води портативними приладами з нашого каталогу: pH-метр AZ-86021, тестер AZ86031.'],
     ['text' => 'FLUTEC 2100 або FLUTEC 659', 'meta' => '0,4–1,0 г/м²', 'url' => NULL],
     ['text' => 'Безпромивна або FLUTEC-NANO', 'meta' => 'No-Rinse', 'url' => NULL],
-    ['text' => 'OptiFlex Pro та порошкові фарби', 'meta' => '180–200°C', 'url' => '/gema-equipment'],
+    ['text' => 'OptiFlex Pro та порошкові фарби', 'meta' => '180–200°C', 'url' => '/gema-equipment',
+      'card' => ['title' => 'Обладнання Gema та порошкові фарби', 'text' => 'Полімеризація 180–200°C, 10–15 хв', 'url' => '/gema-equipment']],
   ];
 
   /**

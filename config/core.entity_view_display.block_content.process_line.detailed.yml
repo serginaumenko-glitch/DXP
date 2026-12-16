@@ -1,0 +1,39 @@
+uuid: a865de3b-3bbb-444e-9c66-dd468c5eb867
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - core.entity_view_mode.block_content.detailed
+    - field.field.block_content.process_line.field_anchor
+    - field.field.block_content.process_line.field_background
+    - field.field.block_content.process_line.field_eyebrow
+    - field.field.block_content.process_line.field_heading
+    - field.field.block_content.process_line.field_image
+    - field.field.block_content.process_line.field_intro
+    - field.field.block_content.process_line.field_layout_mode
+    - field.field.block_content.process_line.field_line
+    - field.field.block_content.process_line.field_link
+    - field.field.block_content.process_line.field_nodes
+    - field.field.block_content.process_line.field_show_products
+    - field.field.block_content.process_line.field_steps
+id: block_content.process_line.detailed
+targetEntityType: block_content
+bundle: process_line
+mode: detailed
+content: {  }
+hidden:
+  field_anchor: true
+  field_background: true
+  field_eyebrow: true
+  field_heading: true
+  field_image: true
+  field_intro: true
+  field_layout_mode: true
+  field_line: true
+  field_link: true
+  field_nodes: true
+  field_show_products: true
+  field_steps: true
+  langcode: true
+  search_api_excerpt: true

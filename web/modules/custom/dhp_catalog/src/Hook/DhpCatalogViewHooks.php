@@ -68,13 +68,21 @@ final class DhpCatalogViewHooks {
    */
   #[Hook('views_pre_view')]
   public function viewsPreView(ViewExecutable $view, string $display_id, array &$args): void {
-    $map = ['catalog_equipment' => ['category' => 'equipment_category'], 'catalog_chemistry' => ['direction' => 'chem_direction']][$view->id()] ?? NULL;
+    // Every exposed taxonomy filter of the display: identifier => vocabulary.
+    $map = [];
+    foreach ($view->getHandlers('filter', $display_id) as $filter) {
+      if (!empty($filter['exposed']) && !empty($filter['vid']) && !empty($filter['expose']['identifier'])) {
+        $map[$filter['expose']['identifier']] = $filter['vid'];
+      }
+    }
     if (!$map) {
       return;
     }
     $input = $view->getExposedInput();
+    $changed = FALSE;
     foreach ($map as $key => $vid) {
       if (!empty($input[$key]) && is_string($input[$key]) && !ctype_digit($input[$key])) {
+        $changed = TRUE;
         $tid = TermSlug::find($vid, $input[$key]);
         if ($tid) {
           $input[$key] = (string) $tid;
@@ -85,6 +93,9 @@ final class DhpCatalogViewHooks {
           \Drupal::request()->query->remove($key);
         }
       }
+    }
+    if (!$changed) {
+      return;
     }
     $view->setExposedInput($input);
   }

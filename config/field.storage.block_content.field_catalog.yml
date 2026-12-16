@@ -17,7 +17,7 @@ settings:
     -
       value: catalog_chemistry
       label: Хімія
-  allowed_values_function: ''
+  allowed_values_function: 'Drupal\dhp_blocks\BlockData::catalogOptions'
 module: options
 locked: false
 cardinality: 1

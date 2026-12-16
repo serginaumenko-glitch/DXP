@@ -1,0 +1,18 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Process detail
+description: The preparation line step by step, each with its products (metal badges), a note or a link card.
+props:
+  type: object
+  properties:
+    steps:
+      type: array
+      items:
+        type: object
+        properties:
+          number: { type: string }
+          title: { type: string }
+          text: { type: [string, 'null'] }
+          meta: { type: [string, 'null'] }
+          products: { type: array }
+          note: { type: [string, 'null'] }
+          card: { type: [object, 'null'] }

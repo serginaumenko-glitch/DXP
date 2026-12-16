@@ -1,0 +1,29 @@
+uuid: cb11f3c6-6b1c-4f0a-a529-9d45bf464c16
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.line_step.field_answer
+    - field.field.paragraph.line_step.field_image
+    - field.field.paragraph.line_step.field_link
+    - field.field.paragraph.line_step.field_nodes
+    - field.field.paragraph.line_step.field_note
+    - field.field.paragraph.line_step.field_text
+    - field.field.paragraph.line_step.field_title
+    - field.field.paragraph.line_step.field_value
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.default
+targetEntityType: paragraph
+bundle: line_step
+mode: default
+content: {  }
+hidden:
+  field_answer: true
+  field_image: true
+  field_link: true
+  field_nodes: true
+  field_note: true
+  field_text: true
+  field_title: true
+  field_value: true
+  search_api_excerpt: true

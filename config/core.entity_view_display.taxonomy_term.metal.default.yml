@@ -3,6 +3,7 @@ langcode: uk
 status: true
 dependencies:
   config:
+    - field.field.taxonomy_term.metal.field_short_text
     - field.field.taxonomy_term.metal.field_symbol
     - taxonomy.vocabulary.metal
 id: taxonomy_term.metal.default
@@ -21,5 +22,6 @@ content:
     region: content
 hidden:
   description: true
+  field_short_text: true
   langcode: true
   search_api_excerpt: true

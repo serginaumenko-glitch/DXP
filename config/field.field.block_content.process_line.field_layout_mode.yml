@@ -1,0 +1,23 @@
+uuid: 37866903-370e-414b-9637-ed3d3ca52990
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - field.storage.block_content.field_layout_mode
+  module:
+    - options
+id: block_content.process_line.field_layout_mode
+field_name: field_layout_mode
+entity_type: block_content
+bundle: process_line
+label: Вигляд
+description: 'Компактно — для головної; детально — для сторінки «Хімія».'
+required: false
+translatable: true
+default_value:
+  -
+    value: compact
+default_value_callback: ''
+settings: {  }
+field_type: list_string

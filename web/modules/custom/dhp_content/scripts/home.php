@@ -16,7 +16,7 @@ return [
     $card('Порошкові фарби', 'Фарби власного виробництва за каталогом RAL', 'RAL 9005 муар · 220 грн/кг', '/powder-paints', 'powder-paints.jpg'),
   ]]],
   ['process_line', ['field_eyebrow' => 'Технологія', 'field_heading' => 'Лінія підготовки сталі перед порошковим фарбуванням', 'field_intro' => 'П’ять етапів, на кожному з яких у нас є препарат або обладнання. Натисніть етап, щоб побачити, чим його виконати.',
-    'field_link' => $link('Детально про процес', '/chemistry#process'), 'field_show_products' => 1, 'field_nodes' => $nodes('chemical', ['NEUTRAL', 'FLUTEC 2100', 'NO-RINSE']), 'field_background' => 'surface']],
+    'field_link' => $link('Детально про процес', '/chemistry#process'), 'field_layout_mode' => 'compact', 'field_line' => $libraryLine(), 'field_background' => 'surface']],
   ['product_rail', ['field_eyebrow' => 'Обладнання Gema', 'field_heading' => 'Популярне обладнання', 'field_source' => 'selected',
     'field_nodes' => $nodes('equipment', ['OptiFlex Pro B', 'OptiFlex Pro F', 'OptiFlex Pro C', 'OptiFlex Pro Q', 'OptiCenter OC07', 'OptiSpray AP01', 'Контролер MultiStar', 'Маніпулятор ZA13']),
     'field_link' => $link('Увесь каталог', '/equipment-catalog')]],

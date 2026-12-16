@@ -3,6 +3,6 @@ langcode: uk
 status: true
 dependencies: {  }
 id: process_line
-label: 'Лінія підготовки'
+label: 'Технологічна лінія'
 revision: true
 description: 'DHP: Лінія підготовки'

@@ -1,0 +1,24 @@
+uuid: 4b71d2b2-8048-46b4-b59d-88d534b7429c
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: line_step
+label: 'Темна картка: зображення'
+description: 'Мініатюра в картці.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

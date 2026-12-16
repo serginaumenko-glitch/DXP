@@ -14,6 +14,7 @@ use Drupal\dhp_leads\Form\LeadForm;
 use Drupal\dhp_site\SiteData;
 use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
+use Drupal\views\ViewExecutable;
 use Drupal\views\Views;
 
 /**
@@ -50,31 +51,17 @@ final class BlockData {
   ];
 
   /**
-   * Catalog views: fixed interface texts around the filters and results.
-   *
-   * Filters: exposed identifier => label of the «all» option, an optional
-   * hint, and the chip style (stack: full-width buttons, pills: wrapping).
+   * Views display that makes a view a catalog: the «Каталог» block lists
+   * every view with it, and the theme gives it the catalog layout.
    */
-  public const CATALOGS = [
-    'catalog_equipment' => [
-      'noun' => 'позицій',
-      'sidebar' => '240px',
-      'filters' => [
-        'category' => ['all' => 'Усе обладнання', 'style' => 'stack'],
-        'intake' => ['all' => 'Будь-який', 'hint' => 'для ручних установок', 'style' => 'pills'],
-      ],
-      'empty' => ['title' => 'Нічого не знайдено', 'text' => 'Спробуйте інший розділ або скиньте фільтри.'],
-    ],
-    'catalog_chemistry' => [
-      'noun' => 'препаратів',
-      'sidebar' => '250px',
-      'filters' => [
-        'direction' => ['all' => 'Усі напрямки', 'style' => 'stack'],
-        'metal' => ['all' => 'Будь-який', 'style' => 'pills', 'symbols' => TRUE],
-        'process' => ['all' => 'Будь-який', 'style' => 'pills'],
-      ],
-      'empty' => ['title' => 'Немає препаратів з таким поєднанням', 'text' => 'Змініть метал чи процес або запитайте технолога.', 'link_title' => 'Запитати технолога', 'link_url' => '/contacts#request'],
-    ],
+  public const CATALOG_DISPLAY = 'catalog';
+
+  /**
+   * Catalog settings when the view sets none (third-party settings).
+   */
+  private const CATALOG_DEFAULTS = [
+    'noun' => 'позицій',
+    'empty' => ['title' => 'Нічого не знайдено', 'text' => 'Спробуйте інший розділ або скиньте фільтри.'],
   ];
 
   /**
@@ -99,10 +86,10 @@ final class BlockData {
    * @return array<string|int, mixed>
    *   Render array.
    */
-  public function build(BlockContentInterface $block): array {
+  public function build(BlockContentInterface $block, string $view_mode = 'full'): array {
     $cache = CacheableMetadata::createFromObject($block);
     $method = lcfirst(str_replace('_', '', ucwords($block->bundle(), '_')));
-    $content = method_exists($this, $method) ? $this->$method($block, $cache) : [];
+    $content = method_exists($this, $method) ? $this->$method($block, $cache, $view_mode) : [];
     // Full-bleed blocks bring their own frame.
     if (!in_array($block->bundle(), ['hero', 'image_banner', 'cta_band', 'catalog'], TRUE) && $content) {
       // Some layouts put the heading inside their own column.
@@ -130,6 +117,7 @@ final class BlockData {
     return match ($b->bundle()) {
       'text_media' => !$b->get('field_images')->isEmpty() || $this->str($b, 'field_caption') !== '',
       'paint_showcase' => $this->bool($b, 'field_show_featured') && $this->bool($b, 'field_show_ral'),
+      'faq' => TRUE,
       default => FALSE,
     };
   }
@@ -173,9 +161,10 @@ final class BlockData {
   private function hero(BlockContentInterface $b, CacheableMetadata $cache): array {
     $image = $this->images($b, 'field_image', 'wide', $cache)[0] ?? NULL;
     $light = in_array($this->str($b, 'field_background'), ['none', 'surface'], TRUE);
+    // Breadcrumbs on every page but the front page.
     $crumbs = [];
-    if ($light) {
-      $cache->addCacheContexts(['route']);
+    $cache->addCacheContexts(['url.path.is_front', 'route']);
+    if (!\Drupal::service('path.matcher')->isFrontPage()) {
       $node = \Drupal::routeMatch()->getParameter('node');
       $crumbs = [['title' => 'Головна', 'url' => '/'], ['title' => $node instanceof NodeInterface ? $node->label() : $this->str($b, 'field_heading'), 'url' => NULL]];
     }
@@ -190,6 +179,7 @@ final class BlockData {
       'stats' => $this->stats($b, $cache),
       'image' => $image['src'] ?? NULL,
       'image_alt' => $image['alt'] ?? '',
+      'image_position' => $this->str($b, 'field_image_position') === 'background' ? 'background' : 'side',
       'caption' => $this->str($b, 'field_caption') ? [
         'title' => $this->str($b, 'field_caption'),
         'text' => $this->str($b, 'field_caption_text') ?: NULL,
@@ -247,60 +237,132 @@ final class BlockData {
         'title' => $term->label(),
         'text' => (string) $term->get('field_short_text')->value,
         'image' => $this->images($term, 'field_image', 'large', $cache)[0]['src'] ?? NULL,
-        'count' => $count ? (string) $count : NULL,
+        'count' => $count ? $count . ' ' . self::plural($count, $vid === 'chem_direction' ? ['препарат', 'препарати', 'препаратів'] : ['позиція', 'позиції', 'позицій']) : NULL,
+        'image_fit' => 'cover',
       ]);
     }
     return $this->grid($cards, count($cards) >= 4 ? 4 : 3);
   }
 
   /**
-   * The 5-step preparation line, optionally with products per step.
+   * The preparation line: compact (one row of steps) or detailed.
+   *
+   * Steps: the block's own (field_steps), else those of the library block it
+   * points to (field_line), else the built-in ones (ProductData). Placed as
+   * a library block, the display mode (compact / detailed) of the placement
+   * wins over the block's «Вигляд».
    */
-  private function processLine(BlockContentInterface $b, CacheableMetadata $cache): array {
+  private function processLine(BlockContentInterface $b, CacheableMetadata $cache, string $view_mode = 'full'): array {
+    $steps = $this->lineSteps($b, $cache);
+    $mode = in_array($view_mode, ['compact', 'detailed'], TRUE) ? $view_mode : ($this->str($b, 'field_layout_mode') ?: 'compact');
+    if ($mode === 'detailed') {
+      $metals = $this->entityTypeManager->getStorage('taxonomy_term')->loadTree('metal', 0, 1, TRUE);
+      $cache->addCacheTags(['taxonomy_term_list:metal']);
+      foreach ($steps as &$step) {
+        $step['products'] = array_map(function (NodeInterface $node) use ($metals) {
+          $has = $node->hasField('field_metals') ? array_column($node->get('field_metals')->getValue(), 'target_id') : [];
+          return [
+            'url' => $node->toUrl()->toString(),
+            'code' => $node->label(),
+            'title' => $this->str($node, 'field_subtitle'),
+            'metals' => array_map(fn($m) => ['symbol' => (string) $m->get('field_symbol')->value, 'name' => $m->label(), 'on' => in_array($m->id(), $has)], $metals),
+          ];
+        }, $step['products']);
+      }
+      return $this->c('dxp:process-detail', ['steps' => $steps]);
+    }
+    $compact = [];
+    foreach ($steps as $step) {
+      $first = $step['products'][0] ?? NULL;
+      $compact[] = [
+        'number' => $step['number'],
+        'title' => $step['title'],
+        'text' => $step['text'],
+        'meta' => $step['meta'],
+        'product' => implode(', ', array_map(fn($n) => $n->label(), array_slice($step['products'], 0, 3))),
+        'url' => $first ? $first->toUrl()->toString() : ($step['card']['url'] ?? $step['url'] ?? NULL),
+      ];
+    }
+    return $this->c('dxp:process-stepper', ['steps' => $compact, 'variant' => 'links']);
+  }
+
+  /**
+   * Steps of a line: [{number, title, text, meta, products (nodes), note, card, url}].
+   */
+  private function lineSteps(BlockContentInterface $b, CacheableMetadata $cache): array {
+    $source = $b;
+    if ($b->get('field_steps')->isEmpty() && ($line = $b->get('field_line')->entity) instanceof BlockContentInterface && !$line->get('field_steps')->isEmpty()) {
+      $cache->addCacheableDependency($line);
+      $source = $line;
+    }
+    $products = function ($entity) use ($cache): array {
+      $nodes = [];
+      foreach ($entity->get('field_nodes')->referencedEntities() as $node) {
+        if ($node instanceof NodeInterface && $node->isPublished()) {
+          $cache->addCacheableDependency($node);
+          $nodes[] = $node;
+        }
+      }
+      return $nodes;
+    };
     $steps = [];
+    foreach ($this->paragraphs($source, 'field_steps', $cache) as $i => $p) {
+      $link = $this->link($p, 'field_link');
+      $image = $this->images($p, 'field_image', 'thumbnail', $cache)[0] ?? NULL;
+      $steps[] = [
+        'number' => sprintf('%02d', $i + 1),
+        'title' => $this->str($p, 'field_title'),
+        'text' => $this->str($p, 'field_text') ?: NULL,
+        'meta' => $this->str($p, 'field_value') ?: NULL,
+        'products' => $products($p),
+        'note' => $this->str($p, 'field_answer') ?: NULL,
+        'card' => $link ? ['title' => $link['title'], 'text' => $this->str($p, 'field_note') ?: NULL, 'url' => $link['url'], 'image' => $image['src'] ?? NULL] : NULL,
+      ];
+    }
+    if ($steps) {
+      return $steps;
+    }
+
+    // Built-in line. Products: picked in the block (by their process step),
+    // else every product of the step when «show products» is on.
     $by_step = [];
-    if ($this->bool($b, 'field_show_products')) {
+    foreach ($products($b) as $node) {
+      if ($step = (int) $node->get('field_process')->entity?->get('field_line_step')->value) {
+        $by_step[$step][] = $node;
+      }
+    }
+    if (!$by_step && $this->bool($b, 'field_show_products')) {
       $cache->addCacheTags(['node_list:chemical', 'taxonomy_term_list:chem_process']);
       $storage = $this->entityTypeManager->getStorage('node');
       $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'chemical')->condition('status', 1)->condition('field_process.entity.field_line_step', 0, '>')->sort('title')->execute();
       foreach ($storage->loadMultiple($ids) as $node) {
-        $step = (int) $node->get('field_process')->entity?->get('field_line_step')->value;
-        $by_step[$step][] = $node;
+        $by_step[(int) $node->get('field_process')->entity->get('field_line_step')->value][] = $node;
       }
     }
-    // Products picked for steps win over the first product by title.
-    $picked = [];
-    foreach ($b->hasField('field_nodes') ? $b->get('field_nodes')->referencedEntities() : [] as $node) {
-      if ($node instanceof NodeInterface && $node->access('view') && ($step = (int) $node->get('field_process')->entity?->get('field_line_step')->value)) {
-        $cache->addCacheableDependency($node);
-        $picked[$step] ??= $node;
-      }
-    }
+    $image = $this->images($b, 'field_image', 'thumbnail', $cache)[0] ?? NULL;
     foreach (ProductData::LINE_STEPS as $i => $title) {
-      $nodes = $by_step[$i + 1] ?? [];
-      $node = $picked[$i + 1] ?? $nodes[0] ?? NULL;
       $note = ProductData::LINE_STEP_NOTES[$i];
       $steps[] = [
         'number' => sprintf('%02d', $i + 1),
         'title' => $title,
         'text' => $note['text'],
         'meta' => $note['meta'],
-        'product' => implode(', ', array_map(fn($n) => $n->label(), array_slice($nodes, 0, 3))),
-        'url' => $node ? $node->toUrl()->toString() : $note['url'],
+        'products' => $by_step[$i + 1] ?? [],
+        'note' => $note['note'] ?? NULL,
+        'card' => isset($note['card']) ? $note['card'] + ['image' => $image['src'] ?? NULL] : NULL,
+        'url' => $note['url'],
       ];
     }
-    return $this->c('dxp:process-stepper', ['steps' => $steps, 'variant' => 'links']);
+    return $steps;
   }
 
   /**
-   * Product rail: a product_rails view display or selected products.
+   * Ukrainian plural: 1 препарат, 3 препарати, 8 препаратів.
    */
-  private function productRail(BlockContentInterface $b, CacheableMetadata $cache): array {
-    $source = $this->str($b, 'field_source') ?: 'popular_equipment';
-    if ($source !== 'selected') {
-      return ['#type' => 'view', '#name' => 'product_rails', '#display_id' => $source];
-    }
-    return $this->grid($this->cards($b, 'field_nodes', $cache), 4);
+  public static function plural(int $n, array $forms): string {
+    $tens = $n % 100;
+    $ones = $n % 10;
+    return $forms[$ones === 1 && $tens !== 11 ? 0 : ($ones >= 2 && $ones <= 4 && ($tens < 12 || $tens > 14) ? 1 : 2)];
   }
 
   /**
@@ -312,7 +374,13 @@ final class BlockData {
     foreach ($this->entityTypeManager->getStorage('taxonomy_term')->loadTree('metal', 0, 1, TRUE) as $term) {
       $count = (int) $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(TRUE)
         ->condition('type', 'chemical')->condition('status', 1)->condition('field_metals', $term->id())->count()->execute();
-      $items[] = ['symbol' => (string) $term->get('field_symbol')->value, 'name' => $term->label(), 'count' => $count, 'url' => '/chemistry-catalog?metal=' . $term->id()];
+      $items[] = [
+        'symbol' => (string) $term->get('field_symbol')->value,
+        'name' => $term->label(),
+        'text' => $term->hasField('field_short_text') ? ((string) $term->get('field_short_text')->value ?: NULL) : NULL,
+        'count' => $count . ' ' . self::plural($count, ['препарат', 'препарати', 'препаратів']),
+        'url' => '/chemistry-catalog?metal=' . TermSlug::of($term),
+      ];
     }
     $products = $this->cards($b, 'field_nodes', $cache);
     return $this->c('dxp:metal-tiles', [
@@ -409,7 +477,7 @@ final class BlockData {
     foreach ($this->paragraphs($b, 'field_items', $cache) as $p) {
       $items[] = ['question' => $this->str($p, 'field_question'), 'answer' => $this->str($p, 'field_answer')];
     }
-    return $items ? $this->c('dxp:faq', ['items' => $items]) : [];
+    return $items ? $this->c('dxp:faq', $this->heading($b) + ['items' => $items]) : [];
   }
 
   /**
@@ -504,13 +572,49 @@ final class BlockData {
    */
   private function catalog(BlockContentInterface $b, CacheableMetadata $cache): array {
     $id = $this->str($b, 'field_catalog');
-    if (!isset(self::CATALOGS[$id]) || !($view = Views::getView($id)) || !$view->access('catalog')) {
+    if (!$id || !($view = Views::getView($id)) || !$view->setDisplay(self::CATALOG_DISPLAY) || $view->current_display !== self::CATALOG_DISPLAY || !$view->access(self::CATALOG_DISPLAY)) {
       return [];
+    }
+    // The block ID travels as an (unused) argument: Views sends it back with
+    // AJAX requests, and catalogSettings() rebuilds the settings from it.
+    $this->catalogSettings($view, $b);
+    return $view->executeDisplay(self::CATALOG_DISPLAY, [(string) $b->id()]) ?? [];
+  }
+
+  /**
+   * Attaches the catalog block's settings to its view (#dxp_catalog).
+   *
+   * The theme reads them for the page band, sidebar and filter styles. Page
+   * requests pass the block; AJAX requests (/views/ajax) pass only the view,
+   * whose first argument is the block ID.
+   *
+   * Works for any view with a «catalog» display. Filters come from its
+   * exposed filters: label (eyebrow), description (hint); the first is a
+   * stack of buttons, the others pills; terms with a symbol show it. Texts
+   * can be set in the view's third-party settings (dhp_blocks.catalog):
+   * noun, empty {title, text, link_title, link_url}, filters.IDENTIFIER
+   * {all, style}.
+   */
+  public function catalogSettings(ViewExecutable $view, ?BlockContentInterface $b = NULL): void {
+    $id = $view->id();
+    if ($view->current_display !== self::CATALOG_DISPLAY || isset($view->element['#dxp_catalog'])) {
+      return;
+    }
+    if (!$b) {
+      $bid = $view->args[0] ?? NULL;
+      $b = is_string($bid) && ctype_digit($bid) ? $this->entityTypeManager->getStorage('block_content')->load($bid) : NULL;
+      // Only a catalog block for this very view.
+      if (!$b instanceof BlockContentInterface || $b->bundle() !== 'catalog' || $this->str($b, 'field_catalog') !== $id) {
+        return;
+      }
     }
     $parent = $this->link($b, 'field_link');
     $box = $this->link($b, 'field_caption_link');
-    $view->setDisplay('catalog');
-    $view->element['#dxp_catalog'] = self::CATALOGS[$id] + [
+    $own = $view->storage->getThirdPartySetting('dhp_blocks', 'catalog', []);
+    $view->element['#dxp_catalog'] = [
+      'noun' => $own['noun'] ?? self::CATALOG_DEFAULTS['noun'],
+      'empty' => ($own['empty'] ?? []) + self::CATALOG_DEFAULTS['empty'],
+      'filters' => $this->catalogFilters($view, $own['filters'] ?? []),
       'title' => $this->str($b, 'field_heading') ?: (string) $view->getTitle(),
       'lead' => $this->str($b, 'field_text') ?: NULL,
       'crumbs' => array_values(array_filter([
@@ -525,7 +629,43 @@ final class BlockData {
         'url' => $box['url'] ?? NULL,
       ] : NULL,
     ];
-    return $view->executeDisplay('catalog') ?? [];
+  }
+
+  /**
+   * Exposed filters of a catalog view: identifier => {style, all, hint, symbols}.
+   */
+  private function catalogFilters(ViewExecutable $view, array $own): array {
+    $fields = \Drupal::service('entity_field.manager');
+    $filters = [];
+    foreach ($view->display_handler->getOption('filters') ?? [] as $filter) {
+      $key = !empty($filter['exposed']) ? ($filter['expose']['identifier'] ?? '') : '';
+      if ($key === '') {
+        continue;
+      }
+      $style = $own[$key]['style'] ?? ($filters ? 'pills' : 'stack');
+      $vid = $filter['vid'] ?? NULL;
+      $filters[$key] = [
+        'style' => $style,
+        'all' => $own[$key]['all'] ?? ($style === 'stack' ? 'Усі' : 'Будь-який'),
+        'hint' => ($filter['expose']['description'] ?? '') ?: NULL,
+        'symbols' => $vid && isset($fields->getFieldDefinitions('taxonomy_term', $vid)['field_symbol']),
+      ];
+    }
+    return $filters;
+  }
+
+  /**
+   * Allowed values of field_catalog: views with a «catalog» display.
+   */
+  public static function catalogOptions(): array {
+    $options = [];
+    foreach (\Drupal::entityTypeManager()->getStorage('view')->loadMultiple() as $view) {
+      if ($view->status() && isset($view->get('display')[self::CATALOG_DISPLAY])) {
+        $options[$view->id()] = $view->label();
+      }
+    }
+    asort($options);
+    return $options;
   }
 
   /**

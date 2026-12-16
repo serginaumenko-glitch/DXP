@@ -1,0 +1,19 @@
+uuid: 777dce1a-23de-493d-9b43-f32b5e6c7653
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_value
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.field_value
+field_name: field_value
+entity_type: paragraph
+bundle: line_step
+label: Позначка
+description: 'Коротке значення в рамці: температура, витрата, «вода». До 20 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: 38271d6f-89d2-48f4-9e54-bf91082c6395
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_image_position
+  module:
+    - options
+id: block_content.hero.field_image_position
+field_name: field_image_position
+entity_type: block_content
+bundle: hero
+label: Зображення
+description: 'Праворуч від тексту або фоном усього блоку (затемнене, текст поверх).'
+required: false
+translatable: true
+default_value:
+  -
+    value: side
+default_value_callback: ''
+settings: {  }
+field_type: list_string

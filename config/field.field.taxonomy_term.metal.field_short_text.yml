@@ -1,0 +1,19 @@
+uuid: 83da64f2-1a8b-403d-875b-6832a4744c1c
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_short_text
+    - taxonomy.vocabulary.metal
+id: taxonomy_term.metal.field_short_text
+field_name: field_short_text
+entity_type: taxonomy_term
+bundle: metal
+label: 'Короткий опис'
+description: 'Рядок під назвою металу на плитці, наприклад «Знежирення, фосфатування, пасивація». До 200 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

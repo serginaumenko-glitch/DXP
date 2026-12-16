@@ -133,6 +133,9 @@ function dxp_form_views_exposed_form_alter(array &$form, FormStateInterface $for
     }
     $form[$key]['#dxp_chip'] = $filter['style'];
     $form[$key]['#title_display'] = 'invisible';
+    // The description shows as the hint under the eyebrow (template); below
+    // the chips it stays for screen readers only (aria-describedby).
+    $form[$key]['#description_display'] = 'invisible';
     if (isset($form[$key]['#options']['All'])) {
       $form[$key]['#options']['All'] = $filter['all'];
     }

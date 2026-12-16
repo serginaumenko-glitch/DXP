@@ -4,11 +4,12 @@
  * Catalog view (DHP «Каталог» block): header band with breadcrumb, H1 and
  * count; filter sidebar (exposed form) beside the results.
  *
- * catalog: see BlockData::CATALOGS and BlockData::catalog(), plus total.
+ * catalog: see BlockData::catalogSettings(), plus total. data-dxp-catalog
+ * and data-dxp-results: AJAX loading state and scrolling (js/catalog.js).
  */
 #}
 {% set c = catalog %}
-<div{{ attributes.addClass(dom_id ? 'js-view-dom-id-' ~ dom_id) }}>
+<div{{ attributes.addClass(dom_id ? 'js-view-dom-id-' ~ dom_id).setAttribute('data-dxp-catalog', '') }}>
   <section class="border-b border-line bg-surface">
     <div class="wrap py-8">
       {% if c.crumbs %}
@@ -32,9 +33,9 @@
   </section>
 
   <div class="wrap py-8">
-    <div class="relative grid gap-8 {{ c.sidebar == '250px' ? 'lg:grid-cols-[250px_1fr]' : 'lg:grid-cols-[240px_1fr]' }}">
+    <div class="relative grid gap-8 lg:grid-cols-[240px_1fr]">
       <aside class="min-w-0" aria-label="{{ 'Фільтри'|t }}">{{ exposed }}</aside>
-      <div class="min-w-0 lg:pt-16">
+      <div class="dxp-results relative min-w-0 scroll-mt-28 lg:pt-16" data-dxp-results>
         {% if rows %}
           {{ rows }}
         {% else %}

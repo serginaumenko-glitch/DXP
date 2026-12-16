@@ -63,10 +63,26 @@ $service = fn(string $icon, string $title, string $text) => $p('service_item', [
 $step = fn(string $title, string $text) => $p('step_item', ['field_title' => $title, 'field_text' => $text]);
 $cta = fn(string $h, string $t, array $extra = []) => ['cta_band', ['field_heading' => $h, 'field_text' => $t, 'field_show_phone' => 1] + $extra];
 
-// One full-width section of inline blocks: [[bundle, values], ...].
+// One full-width section of blocks: [[bundle, values], ...] are inline
+// blocks; ['@library', block, view mode] places a library (reusable) block.
 $section = function (array $blocks) use ($uuid): Section {
   $section = new Section('dxp_one_col', ['label' => '', 'background' => 'none', 'width' => 'full', 'spacing' => 'none']);
   foreach ($blocks as $weight => [$type, $values]) {
+    if ($type === '@library') {
+      $component = new SectionComponent($uuid->generate(), 'content', [
+        'id' => 'block_content:' . $values->uuid(),
+        'label' => mb_substr($values->label(), 0, 120),
+        'label_display' => '0',
+        'provider' => 'block_content',
+        'status' => TRUE,
+        'info' => '',
+        'view_mode' => $blocks[$weight][2] ?? 'full',
+        'context_mapping' => [],
+      ]);
+      $component->setWeight($weight);
+      $section->appendComponent($component);
+      continue;
+    }
     $block = BlockContent::create(['type' => $type, 'info' => $values['field_heading'] ?? $type, 'reusable' => FALSE] + $values);
     $component = new SectionComponent($uuid->generate(), 'content', [
       'id' => "inline_block:$type",
@@ -96,4 +112,35 @@ $recordUsage = function (NodeInterface $node): void {
       }
     }
   }
+};
+
+// The library line «Лінія підготовки сталі» (reusable process_line block):
+// the 5 steps once, shown on several pages. Created when missing.
+$libraryLine = function () use ($p, $nodes, $media, $link): BlockContent {
+  $storage = \Drupal::entityTypeManager()->getStorage('block_content');
+  $found = $storage->loadByProperties(['type' => 'process_line', 'reusable' => TRUE, 'info' => 'Лінія підготовки сталі']);
+  if ($found) {
+    return reset($found);
+  }
+  $step = fn(string $title, string $text, string $value, array $extra = []) => $p('line_step', ['field_title' => $title, 'field_text' => $text, 'field_value' => $value] + $extra);
+  $block = BlockContent::create([
+    'type' => 'process_line',
+    'info' => 'Лінія підготовки сталі',
+    'reusable' => TRUE,
+    'field_eyebrow' => 'Технологія',
+    'field_heading' => 'Лінія підготовки сталі перед порошковим фарбуванням',
+    'field_intro' => 'Типова послідовність для сталевих деталей. Для алюмінію та оцинковки набір ванн інший — підкажемо під ваш метал.',
+    'field_layout_mode' => 'detailed',
+    'field_anchor' => 'process',
+    'field_background' => 'surface',
+    'field_steps' => [
+      $step('Знежирення', 'Нейтральний знежирювач, STANDART', '45–55°C', ['field_nodes' => $nodes('chemical', ['NEUTRAL', 'STANDART', 'LOKOS 2008'])]),
+      $step('Промивка', 'Контроль pH портативним pH-метром', 'вода', ['field_answer' => 'Між хімічними ваннами — промивка водою. Контролюйте pH та якість води портативними приладами з нашого каталогу: pH-метр AZ-86021, тестер AZ86031.']),
+      $step('Фосфатування', 'FLUTEC 2100 або FLUTEC 659', '0,4–1,0 г/м²', ['field_nodes' => $nodes('chemical', ['FLUTEC 2100', 'FLUTEC 659', 'FLUTEC 2100/3'])]),
+      $step('Пасивація', 'Безпромивна або FLUTEC-NANO', 'No-Rinse', ['field_nodes' => $nodes('chemical', ['NO-RINSE', 'FLUTEC-NANO'])]),
+      $step('Фарбування', 'OptiFlex Pro та порошкові фарби', '180–200°C', ['field_link' => $link('Обладнання Gema та порошкові фарби', '/gema-equipment'), 'field_note' => 'Полімеризація 180–200°C, 10–15 хв', 'field_image' => $media('optiflex-pro-b.jpg', 'Ручна установка OptiFlex Pro B')]),
+    ],
+  ]);
+  $block->save();
+  return $block;
 };

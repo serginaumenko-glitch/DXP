@@ -1,0 +1,27 @@
+uuid: 7bce11f8-351e-4f50-b8c0-a7505d1c0334
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_image_position
+field_name: field_image_position
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: side
+      label: 'Праворуч від тексту'
+    -
+      value: background
+      label: 'Фоном (затемнене)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

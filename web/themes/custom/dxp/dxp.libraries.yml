@@ -40,4 +40,5 @@ catalog:
     js/catalog.js: {}
   dependencies:
     - core/drupal
+    - core/drupal.ajax
     - core/once

@@ -1,4 +1,4 @@
-{# image_fit: contain (product shots on white) or cover (photos). #}
+{# image_fit: contain (product shots on white) or cover (photos). count: «8 препаратів», at the bottom. #}
 <a href="{{ url }}" class="group flex flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-primary">
   <div class="aspect-[16/10] max-w-full overflow-hidden {{ image_fit == 'cover' ? 'bg-surface2' : 'bg-plate' }}">
     {% if image %}
@@ -8,8 +8,9 @@
     {% endif %}
   </div>
   <div class="flex flex-1 flex-col p-5">
-    <h3 class="flex items-baseline justify-between gap-2 font-display text-lg font-semibold">{{ title }}{% if count %}<span class="num font-mono text-sm font-normal text-muted">{{ count }}</span>{% endif %}</h3>
+    <h3 class="font-display text-lg font-semibold">{{ title }}</h3>
     {% if text %}<p class="mt-1 text-sm text-muted">{{ text }}</p>{% endif %}
-    {% if footnote %}<p class="mt-auto pt-4 font-mono text-[11px] uppercase tracking-wide text-muted">{{ footnote }}</p>{% endif %}
+    {% if count %}<p class="num mt-auto pt-4 font-mono text-xs text-muted">{{ count }}</p>{% endif %}
+    {% if footnote and not count %}<p class="mt-auto pt-4 font-mono text-[11px] uppercase tracking-wide text-muted">{{ footnote }}</p>{% endif %}
   </div>
 </a>

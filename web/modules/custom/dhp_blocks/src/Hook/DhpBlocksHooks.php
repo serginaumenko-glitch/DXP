@@ -9,6 +9,7 @@ use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\dhp_blocks\BlockData;
+use Drupal\views\ViewExecutable;
 
 /**
  * Renders DHP block types with components; simplifies the block form.
@@ -31,7 +32,18 @@ final class DhpBlocksHooks {
     foreach ($block->getFields() as $name => $field) {
       unset($build[$name]);
     }
-    $build['dhp'] = $this->blocks->build($block);
+    $build['dhp'] = $this->blocks->build($block, $view_mode);
+  }
+
+  /**
+   * Implements hook_views_pre_view(): catalog settings on AJAX requests.
+   */
+  #[Hook('views_pre_view')]
+  public function viewsPreView(ViewExecutable $view, string $display_id, array &$args): void {
+    if ($display_id === BlockData::CATALOG_DISPLAY) {
+      $view->args = $view->args ?: $args;
+      $this->blocks->catalogSettings($view);
+    }
   }
 
   /**

@@ -5,6 +5,7 @@ dependencies:
   config:
     - block_content.type.category_cards
     - field.field.block_content.category_cards.field_background
+    - field.field.block_content.category_cards.field_eyebrow
     - field.field.block_content.category_cards.field_heading
     - field.field.block_content.category_cards.field_intro
     - field.field.block_content.category_cards.field_terms
@@ -16,6 +17,7 @@ mode: default
 content: {  }
 hidden:
   field_background: true
+  field_eyebrow: true
   field_heading: true
   field_intro: true
   field_terms: true

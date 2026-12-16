@@ -5,6 +5,7 @@ dependencies:
   config:
     - block_content.type.faq
     - field.field.block_content.faq.field_background
+    - field.field.block_content.faq.field_eyebrow
     - field.field.block_content.faq.field_heading
     - field.field.block_content.faq.field_items
 id: block_content.faq.default
@@ -14,6 +15,7 @@ mode: default
 content: {  }
 hidden:
   field_background: true
+  field_eyebrow: true
   field_heading: true
   field_items: true
   langcode: true

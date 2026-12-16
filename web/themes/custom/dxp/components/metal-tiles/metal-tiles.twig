@@ -1,5 +1,5 @@
 {#
-  items: [{symbol, name, count, url}].
+  items: [{symbol, name, text, count («15 препаратів»), url}].
   With the products slot: compact tiles under `label` on the left, the
   product cards on the right.
 #}
@@ -20,12 +20,13 @@
     </div>
   </div>
 {% else %}
-<ul class="grid gap-4 sm:grid-cols-3">
+<ul class="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
   {% for m in items %}
-    <li><a href="{{ m.url }}" class="group flex items-center gap-4 rounded-card border border-line bg-bg p-5 hover:border-ink">
-      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-card bg-plate font-mono text-xl font-semibold">{{ m.symbol }}</span>
-      <span class="min-w-0"><span class="block font-display font-semibold">{{ m.name }}</span><span class="num block font-mono text-sm text-muted">{{ m.count }} {{ 'препаратів'|t }}</span></span>
-      <span class="ml-auto text-muted group-hover:text-ink" aria-hidden="true">→</span>
+    <li class="flex"><a href="{{ m.url }}" class="group w-full rounded-card border border-line bg-surface p-6 hover:border-primary">
+      <span class="grid h-16 w-16 place-items-center rounded-card bg-surface2 font-mono text-2xl font-medium group-hover:bg-primary group-hover:text-primary-ink">{{ m.symbol }}</span>
+      <span class="mt-5 block font-display text-xl font-semibold">{{ m.name }}</span>
+      {% if m.text %}<span class="mt-1 block text-sm text-muted">{{ m.text }}</span>{% endif %}
+      <span class="num mt-4 block text-sm font-semibold text-primary">{{ m.count }} <span aria-hidden="true">→</span></span>
     </a></li>
   {% endfor %}
 </ul>

@@ -10,9 +10,22 @@ dependencies:
     - taxonomy.vocabulary.metal
   module:
     - better_exposed_filters
+    - dhp_blocks
     - node
     - taxonomy
     - user
+third_party_settings:
+  dhp_blocks:
+    catalog:
+      noun: препаратів
+      empty:
+        title: 'Немає препаратів з таким поєднанням'
+        text: 'Змініть метал чи процес або запитайте технолога.'
+        link_title: 'Запитати технолога'
+        link_url: '/contacts#request'
+      filters:
+        direction:
+          all: 'Усі напрямки'
 id: catalog_chemistry
 label: 'Каталог хімії'
 module: views
@@ -193,6 +206,7 @@ display:
         options:
           distinct: true
       css_class: dxp-catalog
+      use_ajax: true
       header:
         result:
           id: result
