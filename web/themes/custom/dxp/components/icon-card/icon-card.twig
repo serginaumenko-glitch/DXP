@@ -6,8 +6,8 @@
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   beaker: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7 15h10"/>',
 } %}
-<div class="h-full rounded-card border border-line bg-bg p-6">
-  <span class="grid h-11 w-11 place-items-center rounded-card bg-surface2 text-primary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ (paths[icon] ?? paths.check)|raw }}</svg></span>
+<div class="h-full rounded-card border border-line bg-surface p-6">
+  <svg class="text-primary" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ (paths[icon] ?? paths.check)|raw }}</svg>
   <h3 class="mt-4 font-display text-lg font-semibold">{{ title }}</h3>
-  {% if text %}<p class="mt-2 text-muted">{{ text }}</p>{% endif %}
+  {% if text %}<p class="mt-1 text-sm text-muted">{{ text }}</p>{% endif %}
 </div>

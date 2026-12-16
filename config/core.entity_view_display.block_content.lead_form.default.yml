@@ -6,6 +6,7 @@ dependencies:
     - block_content.type.lead_form
     - field.field.block_content.lead_form.field_anchor
     - field.field.block_content.lead_form.field_background
+    - field.field.block_content.lead_form.field_eyebrow
     - field.field.block_content.lead_form.field_heading
     - field.field.block_content.lead_form.field_need
     - field.field.block_content.lead_form.field_text
@@ -17,6 +18,7 @@ content: {  }
 hidden:
   field_anchor: true
   field_background: true
+  field_eyebrow: true
   field_heading: true
   field_need: true
   field_text: true

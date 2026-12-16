@@ -5,6 +5,8 @@ description: 'Dark hero: eyebrow, H1, lead, 2 CTAs, stat tiles, optional image w
 props:
   type: object
   properties:
+    mosaic:
+      type: [array, "null"]
     image_position:
       type: string
       enum: [side, background]

@@ -117,7 +117,7 @@ final class BlockData {
     return match ($b->bundle()) {
       'text_media' => !$b->get('field_images')->isEmpty() || $this->str($b, 'field_caption') !== '',
       'paint_showcase' => $this->bool($b, 'field_show_featured') && $this->bool($b, 'field_show_ral'),
-      'faq' => TRUE,
+      'faq', 'lead_form', 'locations', 'contacts' => TRUE,
       default => FALSE,
     };
   }
@@ -179,6 +179,7 @@ final class BlockData {
       'stats' => $this->stats($b, $cache),
       'image' => $image['src'] ?? NULL,
       'image_alt' => $image['alt'] ?? '',
+      'mosaic' => array_slice($this->images($b, 'field_images', 'card', $cache), 0, 3),
       'image_position' => $this->str($b, 'field_image_position') === 'background' ? 'background' : 'side',
       'caption' => $this->str($b, 'field_caption') ? [
         'title' => $this->str($b, 'field_caption'),
@@ -202,7 +203,16 @@ final class BlockData {
    */
   private function cardGrid(BlockContentInterface $b, CacheableMetadata $cache): array {
     $cards = [];
-    foreach ($this->paragraphs($b, 'field_items', $cache) as $p) {
+    $items = $this->paragraphs($b, 'field_items', $cache);
+    // Cards without any photo: a joined text panel, two per row.
+    if ($items && !array_filter($items, fn($p) => !$p->get('field_image')->isEmpty())) {
+      foreach ($items as $p) {
+        $link = $this->link($p, 'field_link');
+        $cards[] = $this->c('dxp:direction-card', ['variant' => 'text', 'url' => $link['url'] ?? NULL, 'title' => $this->str($p, 'field_title'), 'text' => $this->str($p, 'field_text')]);
+      }
+      return ['#type' => 'container', '#attributes' => ['class' => ['grid', 'gap-px', 'overflow-hidden', 'rounded-card', 'border', 'border-line', 'bg-line', 'md:grid-cols-2']]] + $cards;
+    }
+    foreach ($items as $p) {
       $link = $this->link($p, 'field_link');
       $cards[] = $this->c('dxp:direction-card', [
         'url' => $link['url'] ?? NULL,
@@ -688,7 +698,13 @@ final class BlockData {
    */
   private function locations(BlockContentInterface $b, CacheableMetadata $cache): array {
     $cards = array_map(fn($l) => $this->c('dxp:location-card', $l), $this->siteData->contacts($cache)['locations']);
-    return $this->grid($cards, 2);
+    if (!$cards) {
+      return [];
+    }
+    // Heading on the left, cards on the right.
+    return $this->c('dxp:split-section', ['eyebrow' => $this->str($b, 'field_eyebrow') ?: NULL, 'heading' => $this->str($b, 'field_heading') ?: NULL], [
+      'content' => ['#type' => 'container', '#attributes' => ['class' => ['grid', 'gap-4', 'sm:grid-cols-2']]] + $cards,
+    ]);
   }
 
   /**
@@ -696,12 +712,22 @@ final class BlockData {
    */
   private function contacts(BlockContentInterface $b, CacheableMetadata $cache): array {
     $c = $this->siteData->contacts($cache);
+    $heading = $this->str($b, 'field_heading');
     return $this->c('dxp:contacts-panel', [
-      'phones' => array_merge([$c['main_phone']], $c['extra_phones']),
+      'main_phone' => $c['main_phone'],
+      'phones' => $c['extra_phones'],
       'email' => $c['email'],
       'viber' => $c['viber'],
       'telegram' => $c['telegram'],
-    ]);
+      'locations' => $c['locations'],
+      // With a heading, the request form stands beside the contacts.
+      'form_id' => $heading !== '' ? ($this->str($b, 'field_anchor') ?: 'request') : NULL,
+      'eyebrow' => $this->str($b, 'field_eyebrow') ?: NULL,
+      'heading' => $heading ?: NULL,
+      'text' => $this->str($b, 'field_text') ?: NULL,
+    ], $heading !== '' ? [
+      'form' => \Drupal::formBuilder()->getForm(LeadForm::class, $this->str($b, 'field_anchor') ?: 'request', NULL),
+    ] : []);
   }
 
   /**
@@ -711,6 +737,8 @@ final class BlockData {
     $c = $this->siteData->contacts($cache);
     $anchor = $this->str($b, 'field_anchor') ?: 'request';
     return $this->c('dxp:lead-section', [
+      'eyebrow' => $this->str($b, 'field_eyebrow') ?: NULL,
+      'heading' => $this->str($b, 'field_heading') ?: NULL,
       'text' => $this->str($b, 'field_text'),
       'phone' => $c['main_phone'],
       'email' => $c['email'],

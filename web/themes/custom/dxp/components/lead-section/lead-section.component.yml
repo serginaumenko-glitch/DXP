@@ -5,6 +5,10 @@ description: 'Lead form beside an intro and direct contacts.'
 props:
   type: object
   properties:
+    eyebrow:
+      type: [string, "null"]
+    heading:
+      type: [string, "null"]
     text:
       type: [string, "null"]
     phone:

@@ -40,11 +40,12 @@ final class Lead extends ContentEntityBase {
    * Options of «Що потрібно».
    */
   public const NEEDS = [
-    'equipment' => 'Обладнання Gema',
-    'parts' => 'Запчастини',
-    'chemistry' => 'Хімія',
+    'price' => 'Ціна та наявність',
+    'chemistry' => 'Підбір хімії для підготовки поверхні',
+    'equipment' => 'Обладнання Gema: підбір і ціна',
+    'parts' => 'Запчастини Gema за артикулом',
     'paint' => 'Порошкова фарба',
-    'service' => 'Сервіс',
+    'service' => 'Сервіс і ремонт',
     'other' => 'Інше',
   ];
 

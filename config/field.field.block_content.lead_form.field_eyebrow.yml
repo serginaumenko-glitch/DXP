@@ -1,0 +1,19 @@
+uuid: 41f29f78-d927-44f0-b1d0-54bf8198e6d8
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.lead_form
+    - field.storage.block_content.field_eyebrow
+id: block_content.lead_form.field_eyebrow
+field_name: field_eyebrow
+entity_type: block_content
+bundle: lead_form
+label: Надзаголовок
+description: 'Дрібний текст над заголовком, наприклад «Послуги».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

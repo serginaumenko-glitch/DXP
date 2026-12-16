@@ -5,7 +5,8 @@
   image_position: side (default) or background (dimmed, under a gradient).
 #}
 {% set light = tone == 'light' %}
-{% set bg_image = image and image_position == 'background' %}
+{% set bg_image = image and image_position == 'background' and not mosaic %}
+{% set side = mosaic or (image and not bg_image) %}
 <section class="relative overflow-hidden {{ light ? 'border-b border-line bg-surface text-ink' : 'bg-hero text-hero-ink' }}">
   {% if bg_image %}
     <img src="{{ image }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-25">
@@ -17,7 +18,7 @@
     <polygon points="20.0,14.0 25.2,17.0 25.2,23.0 20.0,26.0 14.8,23.0 14.8,17.0" fill="none" stroke="currentColor" stroke-width=".4"/>
   </svg>
   {% endif %}
-  <div class="wrap relative grid {{ light ? 'gap-10 py-10 lg:py-14' : 'gap-10 py-12 lg:gap-14 lg:py-20' }}{{ image and not bg_image ? (light ? ' lg:grid-cols-2 lg:items-center' : ' lg:grid-cols-[1.05fr_1fr] lg:items-center') }}">
+  <div class="wrap relative grid {{ light ? 'gap-10 py-10 lg:py-14' : 'gap-10 py-12 lg:gap-14 lg:py-20' }}{{ side ? (mosaic ? ' lg:grid-cols-[1fr_1.1fr] lg:items-center' : (light ? ' lg:grid-cols-[1.1fr_1fr] lg:items-center' : ' lg:grid-cols-[1.05fr_1fr] lg:items-center')) }}">
     <div class="min-w-0">
       {% if crumbs %}
         <nav aria-label="{{ 'Навігаційний ланцюжок'|t }}" class="mb-8 text-sm {{ light ? 'text-muted' : 'text-hero-ink/70' }}">
@@ -34,8 +35,8 @@
       {% if lead %}<p class="{{ light ? 'mt-5 max-w-xl text-lg text-muted' : (bg_image ? 'mt-5 max-w-2xl text-lg text-hero-ink/75' : 'mt-6 max-w-xl text-lg text-hero-ink/75') }}">{{ lead }}</p>{% endif %}
       {% if primary.url or secondary.url %}
         <div class="mt-8 flex flex-wrap gap-3">
-          {% if primary.url %}<a href="{{ primary.url }}" class="rounded-card bg-accent px-5 py-3 font-semibold text-accent-ink hover:opacity-90">{{ primary.title }}</a>{% endif %}
-          {% if secondary.url %}<a href="{{ secondary.url }}" class="rounded-card border px-5 py-3 font-semibold hover:bg-hero-ink/10" style="border-color:rgb(var(--hero-ink)/.3)">{{ secondary.title }}</a>{% endif %}
+          {% if primary.url %}<a href="{{ primary.url }}" class="rounded-card {{ light ? 'bg-primary text-primary-ink' : 'bg-accent text-accent-ink' }} px-5 py-3 font-semibold hover:opacity-90">{{ primary.title }}</a>{% endif %}
+          {% if secondary.url %}{% if light %}<a href="{{ secondary.url }}" class="rounded-card border border-line px-5 py-3 font-semibold hover:border-ink">{{ secondary.title }}</a>{% else %}<a href="{{ secondary.url }}" class="rounded-card border px-5 py-3 font-semibold hover:bg-hero-ink/10" style="border-color:rgb(var(--hero-ink)/.3)">{{ secondary.title }}</a>{% endif %}{% endif %}
         </div>
       {% endif %}
       {% if stats %}
@@ -46,9 +47,15 @@
         </dl>
       {% endif %}
     </div>
-    {% if image and not bg_image %}
+    {% if mosaic %}
+      <div class="grid grid-cols-2 gap-3">
+        {% for img in mosaic %}
+          <img src="{{ img.src }}" alt="{{ img.alt }}"{% if not loop.first %} loading="lazy"{% endif %} class="{{ loop.first ? 'col-span-2 aspect-[16/9]' : 'aspect-square' }} w-full rounded-card object-cover">
+        {% endfor %}
+      </div>
+    {% elseif image and not bg_image %}
       <figure class="relative min-w-0">
-        <img src="{{ image }}" alt="{{ image_alt }}" class="{{ light ? 'w-full rounded-card object-cover' : 'aspect-[4/3] w-full rounded-card object-cover' }}">
+        <img src="{{ image }}" alt="{{ image_alt }}" class="{{ light ? 'w-full rounded-card bg-plate object-contain p-6' : 'aspect-[4/3] w-full rounded-card object-cover' }}">
         {% if caption.title %}
           <figcaption class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-card bg-hero/85 px-4 py-3 text-sm backdrop-blur sm:bottom-5 sm:left-5 sm:right-auto">
             <span><span class="block font-semibold">{{ caption.title }}</span>{% if caption.text %}<span class="block text-xs text-hero-ink/60">{{ caption.text }}</span>{% endif %}</span>

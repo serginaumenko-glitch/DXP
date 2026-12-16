@@ -1,4 +1,11 @@
 {# image_fit: contain (product shots on white) or cover (photos). count: «8 препаратів», at the bottom. #}
+{% if variant == 'text' %}
+<a href="{{ url }}" class="group bg-surface p-8 hover:bg-surface2">
+  <h3 class="font-display text-xl font-semibold">{{ title }}</h3>
+  {% if text %}<p class="mt-2 max-w-md text-muted">{{ text }}</p>{% endif %}
+  <span class="mt-4 inline-block text-sm font-semibold text-primary group-hover:underline">{{ 'Детальніше'|t }} →</span>
+</a>
+{% else %}
 <a href="{{ url }}" class="group flex flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-primary">
   <div class="aspect-[16/10] max-w-full overflow-hidden {{ image_fit == 'cover' ? 'bg-surface2' : 'bg-plate' }}">
     {% if image %}
@@ -14,3 +21,4 @@
     {% if footnote and not count %}<p class="mt-auto pt-4 font-mono text-[11px] uppercase tracking-wide text-muted">{{ footnote }}</p>{% endif %}
   </div>
 </a>
+{% endif %}

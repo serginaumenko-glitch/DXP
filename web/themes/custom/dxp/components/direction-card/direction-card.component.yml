@@ -5,6 +5,9 @@ description: 'Image card linking to a section: title, text, footnote (tags), opt
 props:
   type: object
   properties:
+    variant:
+      type: [string, "null"]
+      description: 'text: no image, for a joined panel.'
     url:
       type: [string, "null"]
     title:

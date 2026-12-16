@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Split section'
+status: stable
+description: 'Section heading on the left, content on the right.'
+props:
+  type: object
+  properties:
+    eyebrow:
+      type: [string, "null"]
+    heading:
+      type: [string, "null"]
+slots:
+  content:
+    title: Content

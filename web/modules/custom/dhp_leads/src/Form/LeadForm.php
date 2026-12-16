@@ -10,6 +10,8 @@ use Drupal\Core\DependencyInjection\AutowireTrait;
 use Drupal\Core\Flood\FloodInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\node\NodeInterface;
 use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\PrivateKey;
 use Drupal\Core\Url;
@@ -58,14 +60,24 @@ final class LeadForm extends FormBase {
     $form['#cache']['contexts'][] = 'url.query_args:product';
     $form_state->set('anchor', $anchor);
 
-    $form['name'] = ['#type' => 'textfield', '#title' => $this->t('Ім’я'), '#required' => TRUE, '#maxlength' => 120, '#attributes' => ['autocomplete' => 'name']];
-    $form['phone'] = ['#type' => 'tel', '#title' => $this->t('Телефон'), '#required' => TRUE, '#maxlength' => 40, '#attributes' => ['autocomplete' => 'tel', 'placeholder' => '+38 (0__) ___-__-__']];
-    $form['email'] = ['#type' => 'email', '#title' => $this->t('Email'), '#maxlength' => 254, '#attributes' => ['autocomplete' => 'email']];
-    $form['need'] = ['#type' => 'select', '#title' => $this->t('Що потрібно'), '#options' => Lead::NEEDS, '#empty_option' => $this->t('— Оберіть —'), '#default_value' => $product ? NULL : $need];
+    $form['name'] = ['#type' => 'textfield', '#title' => $this->t('Ім’я'), '#required' => TRUE, '#maxlength' => 120, '#attributes' => ['autocomplete' => 'name', 'placeholder' => $this->t('Як до вас звертатися')]];
+    $form['phone'] = ['#type' => 'tel', '#title' => $this->t('Телефон'), '#required' => TRUE, '#maxlength' => 40, '#attributes' => ['autocomplete' => 'tel', 'placeholder' => '+380']];
+    // As in the prototype: "price and availability" for this page or product first, no "other".
+    $options = array_diff_key(Lead::NEEDS, ['other' => TRUE]);
+    $node = $this->getRouteMatch()->getParameter('node');
+    $subject = $product ?: ($need && $node instanceof NodeInterface ? $node->label() : '');
+    if ($subject !== '') {
+      $options['price'] .= ': ' . $subject;
+      $form['#cache']['contexts'][] = 'route';
+    }
+    else {
+      unset($options['price']);
+    }
+    $form['need'] = ['#type' => 'select', '#title' => $this->t('Що потрібно'), '#options' => $options, '#default_value' => $product ? 'price' : ($need ?: array_key_first($options))];
     if ($product) {
       $form['product'] = ['#type' => 'textfield', '#title' => $this->t('Товар'), '#default_value' => $product, '#maxlength' => 255];
     }
-    $form['message'] = ['#type' => 'textarea', '#title' => $this->t('Повідомлення'), '#rows' => 4, '#maxlength' => 2000, '#description' => $this->t('Метал, деталі, обсяги, модель обладнання або артикул — що знаєте.')];
+    $form['message'] = ['#type' => 'textarea', '#title' => Markup::create($this->t('Деталі') . ' <span class="font-normal text-muted">' . $this->t('(необов’язково)') . '</span>'), '#rows' => 3, '#maxlength' => 2000, '#attributes' => ['placeholder' => $this->t('Метал, розміри деталей, обсяг на місяць, артикул')]];
 
     // Trap: hidden from people, filled in by bots.
     $form['website'] = ['#type' => 'textfield', '#title' => 'Website', '#attributes' => ['tabindex' => '-1', 'autocomplete' => 'off'], '#wrapper_attributes' => ['class' => ['dhp-trap'], 'aria-hidden' => 'true']];
@@ -74,7 +86,7 @@ final class LeadForm extends FormBase {
 
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = ['#type' => 'submit', '#value' => $this->t('Надіслати заявку')];
-    $form['actions']['note'] = ['#markup' => '<p class="dhp-lead-note">' . $this->t('Ми зателефонуємо, щоб уточнити деталі.') . '</p>'];
+    $form['actions']['note'] = ['#markup' => '<p class="dhp-lead-note">' . $this->t('Ми зателефонуємо, щоб уточнити деталі') . '</p>'];
     return $form;
   }
 

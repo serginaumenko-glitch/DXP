@@ -4,15 +4,21 @@ status: true
 dependencies:
   config:
     - block_content.type.contacts
+    - field.field.block_content.contacts.field_anchor
     - field.field.block_content.contacts.field_background
+    - field.field.block_content.contacts.field_eyebrow
     - field.field.block_content.contacts.field_heading
+    - field.field.block_content.contacts.field_text
 id: block_content.contacts.default
 targetEntityType: block_content
 bundle: contacts
 mode: default
 content: {  }
 hidden:
+  field_anchor: true
   field_background: true
+  field_eyebrow: true
   field_heading: true
+  field_text: true
   langcode: true
   search_api_excerpt: true
