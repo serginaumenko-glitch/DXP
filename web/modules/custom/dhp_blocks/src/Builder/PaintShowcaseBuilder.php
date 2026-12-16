@@ -80,8 +80,7 @@ final class PaintShowcaseBuilder extends BlockBuilderBase {
       if ($this->fields->bool($node, 'field_featured')) {
         $featured[] = $this->component('dxp:paint-card', $this->products->paintCard($node, $cache));
       }
-      else {
-        $card = $this->products->card($node, $cache);
+      elseif ($card = $this->products->card($node, $cache)) {
         $colours[] = $this->component($card['component'], $card['props']);
       }
     }

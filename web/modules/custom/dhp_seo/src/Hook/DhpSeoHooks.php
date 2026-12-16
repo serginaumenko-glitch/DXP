@@ -60,8 +60,10 @@ final class DhpSeoHooks {
       $cache->addCacheContexts(['url.path.is_front']);
     }
     $node = $this->routeMatch->getParameter('node');
-    if ($node instanceof NodeInterface && $this->routeMatch->getRouteName() === 'entity.node.canonical' && isset(ProductData::HUBS[$node->bundle()]) && $node->bundle() !== 'powder_paint') {
-      $hero = $this->products->hero($node, $cache);
+    $hero = $node instanceof NodeInterface && $node->bundle() !== 'powder_paint' && $this->routeMatch->getRouteName() === 'entity.node.canonical'
+      ? $this->products->hero($node, $cache)
+      : NULL;
+    if ($hero) {
       $url = $node->toUrl('canonical', ['absolute' => TRUE])->toString();
       $image = $hero['images'][0]['src'] ?? NULL;
       $data[] = array_filter([

@@ -7,9 +7,9 @@ namespace Drupal\dhp_catalog;
 use Drupal\Component\Utility\UrlHelper;
 
 /**
- * Links to the catalog pages and their filters.
+ * Links to the catalog pages, their filters and the section hubs.
  *
- * The catalogs are landing pages (aliases below); old aliases are kept as
+ * These are landing pages (aliases below); old aliases are kept as
  * redirects (dhp_content deploy hooks). One place to change them.
  */
 final class CatalogUrl {
@@ -25,9 +25,34 @@ final class CatalogUrl {
   public const CHEMISTRY = '/chemistry-catalog';
 
   /**
+   * Slug of the equipment category every spare part belongs to.
+   */
+  public const SPARE_PARTS_SLUG = 'zapchastini';
+
+  /**
    * The equipment catalog filtered to spare parts.
    */
-  public const SPARE_PARTS = self::EQUIPMENT . '?category=zapchastini';
+  public const SPARE_PARTS = self::EQUIPMENT . '?category=' . self::SPARE_PARTS_SLUG;
+
+  /**
+   * Section hub: Gema equipment.
+   */
+  public const EQUIPMENT_HUB = '/gema-equipment';
+
+  /**
+   * Section hub: chemistry.
+   */
+  public const CHEMISTRY_HUB = '/chemistry';
+
+  /**
+   * Section hub: powder paints.
+   */
+  public const PAINTS_HUB = '/powder-paints';
+
+  /**
+   * The equipment service page.
+   */
+  public const SERVICE = '/service';
 
   /**
    * The equipment catalog with filters, e.g. ['category' => 'slug'].

@@ -6,7 +6,6 @@ namespace Drupal\dhp_blocks\Builder;
 
 use Drupal\block_content\BlockContentInterface;
 use Drupal\Core\Cache\CacheableMetadata;
-use Drupal\dhp_catalog\ProductData;
 
 /**
  * Text with images («Текст і фото»): paragraphs, bullets, features, a card.
@@ -33,7 +32,7 @@ final class TextMediaBuilder extends BlockBuilderBase {
     }
     return $this->component('dxp:text-media', ($this->ownsHeading($block) ? $f->heading($block, $cache) : []) + [
       'tone' => $f->str($block, 'field_background') === 'dark' ? 'dark' : 'light',
-      'paragraphs' => ProductData::splitParagraphs($f->str($block, 'field_text')),
+      'paragraphs' => $f->textParagraphs($block, 'field_text'),
       'bullets' => $f->strs($block, 'field_bullets'),
       'features' => $features,
       'images' => $f->images($block, 'field_images', 'large', $cache),

@@ -5,7 +5,11 @@ package: DHP
 core_version_requirement: ^11.5 || ^12
 dependencies:
   - drupal:block
+  - drupal:file
+  - drupal:image
   - drupal:link
   - drupal:media
   - drupal:menu_link_content
+  - drupal:node
+  - drupal:taxonomy
 configure: dhp_site.contacts

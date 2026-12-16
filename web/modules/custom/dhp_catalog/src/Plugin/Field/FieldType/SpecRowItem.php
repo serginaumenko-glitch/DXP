@@ -6,6 +6,7 @@ namespace Drupal\dhp_catalog\Plugin\Field\FieldType;
 
 use Drupal\Core\Field\Attribute\FieldType;
 use Drupal\Core\Field\FieldItemBase;
+use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Field\FieldStorageDefinitionInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\TypedData\DataDefinition;
@@ -41,6 +42,25 @@ final class SpecRowItem extends FieldItemBase {
         'value' => ['type' => 'varchar', 'length' => 255],
       ],
     ];
+  }
+
+  /**
+   * The rows of a spec_row field.
+   *
+   * @return list<array{label: string, value: string}>
+   *   Rows, in order.
+   */
+  public static function rows(FieldItemListInterface $items): array {
+    $rows = [];
+    foreach ($items as $item) {
+      if ($item instanceof self && !$item->isEmpty()) {
+        $rows[] = [
+          'label' => (string) $item->get('label')->getValue(),
+          'value' => (string) $item->get('value')->getValue(),
+        ];
+      }
+    }
+    return $rows;
   }
 
   /**

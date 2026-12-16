@@ -257,11 +257,12 @@ function dhp_content_deploy_term_slugs(): string {
       'Зняття фарб' => ['znyattya-farb', 'paint-stripping'],
     ],
   ];
+  $term_slug = \Drupal::service(TermSlug::class);
   $map = [];
   foreach ($old as $key => $terms) {
     foreach ($terms as $name => $slugs) {
       foreach ($slugs as $slug) {
-        $map[$key][$slug] = TermSlug::fromName($name);
+        $map[$key][$slug] = $term_slug->fromName($name);
       }
     }
   }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\dhp_site;
 
+use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -221,9 +222,12 @@ final class SiteData {
 
   /**
    * The request form on the contacts page («Залишити заявку» links).
+   *
+   * @param array<string, string> $query
+   *   Prefill for the form, e.g. ['product' => 'OptiFlex Pro B'].
    */
-  public static function requestUrl(): string {
-    return self::CONTACTS_PATH . '#' . self::REQUEST_ANCHOR;
+  public static function requestUrl(array $query = []): string {
+    return self::CONTACTS_PATH . ($query ? '?' . UrlHelper::buildQuery($query) : '') . '#' . self::REQUEST_ANCHOR;
   }
 
   /**

@@ -23,6 +23,7 @@ final class MetalTilesBuilder extends BlockBuilderBase {
   public function __construct(
     BlockFields $fields,
     private readonly ProductData $products,
+    private readonly TermSlug $termSlug,
   ) {
     parent::__construct($fields);
   }
@@ -54,7 +55,7 @@ final class MetalTilesBuilder extends BlockBuilderBase {
         'name' => (string) $term->label(),
         'text' => $f->str($term, 'field_short_text') ?: NULL,
         'count' => $count ? Plural::count($count, ['препарат', 'препарати', 'препаратів']) : NULL,
-        'url' => CatalogUrl::chemistry(['metal' => TermSlug::of($term)]),
+        'url' => CatalogUrl::chemistry(['metal' => $this->termSlug->of($term)]),
       ];
     }
     $products = $this->productCards($f->references($block, 'field_nodes', $cache), $this->products, $cache);

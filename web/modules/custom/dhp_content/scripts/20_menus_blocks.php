@@ -59,7 +59,7 @@ else {
     ['Запчастини', 'Форсунки, втулки, електроди, шланги — за артикулом Gema'],
   ];
   foreach ($equipment as $i => [$title, $description]) {
-    $link('main', $title, 'internal:/equipment-catalog?category=' . TermSlug::fromName($title), $i, $gema, ['description' => $description]);
+    $link('main', $title, 'internal:/equipment-catalog?category=' . \Drupal::service(TermSlug::class)->fromName($title), $i, $gema, ['description' => $description]);
   }
 
   $chem = $link('main', 'Хімія', 'internal:/chemistry', 1, NULL, [
@@ -76,7 +76,7 @@ else {
     ['Зняття фарб', 'Змивки для підвісок, браку та автомобільних дисків'],
   ];
   foreach ($directions as $i => [$title, $description]) {
-    $link('main', $title, 'internal:/chemistry-catalog?direction=' . TermSlug::fromName($title), $i, $chem, ['description' => $description]);
+    $link('main', $title, 'internal:/chemistry-catalog?direction=' . \Drupal::service(TermSlug::class)->fromName($title), $i, $chem, ['description' => $description]);
   }
 
   $link('main', 'Порошкові фарби', 'internal:/powder-paints', 2);

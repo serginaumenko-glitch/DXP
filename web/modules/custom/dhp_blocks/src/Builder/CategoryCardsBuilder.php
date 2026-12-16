@@ -7,6 +7,7 @@ namespace Drupal\dhp_blocks\Builder;
 use Drupal\block_content\BlockContentInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\dhp_catalog\CatalogUrl;
+use Drupal\dhp_blocks\BlockFields;
 use Drupal\dhp_catalog\TermSlug;
 use Drupal\dhp_site\Plural;
 use Drupal\taxonomy\TermInterface;
@@ -37,6 +38,13 @@ final class CategoryCardsBuilder extends BlockBuilderBase {
     ],
   ];
 
+  public function __construct(
+    BlockFields $fields,
+    private readonly TermSlug $termSlug,
+  ) {
+    parent::__construct($fields);
+  }
+
   /**
    * {@inheritdoc}
    */
@@ -54,7 +62,7 @@ final class CategoryCardsBuilder extends BlockBuilderBase {
     foreach ($terms as $term) {
       $count = $counts[(int) $term->id()] ?? 0;
       $cards[] = $this->component('dxp:direction-card', [
-        'url' => ($vocabulary['url'])([$vocabulary['filter'] => TermSlug::of($term)]),
+        'url' => ($vocabulary['url'])([$vocabulary['filter'] => $this->termSlug->of($term)]),
         'title' => (string) $term->label(),
         'text' => $f->str($term, 'field_short_text'),
         'image' => $f->images($term, 'field_image', 'large', $cache)[0]['src'] ?? NULL,

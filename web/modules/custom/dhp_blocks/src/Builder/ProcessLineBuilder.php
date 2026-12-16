@@ -10,14 +10,14 @@ use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\dhp_blocks\BlockFields;
-use Drupal\dhp_catalog\ProductData;
+use Drupal\dhp_catalog\ProcessLine;
 use Drupal\node\NodeInterface;
 
 /**
  * The preparation line («Лінія підготовки»): compact (one row) or detailed.
  *
  * Steps: the block's own (field_steps), else those of the library block it
- * points to (field_line), else the built-in ones (ProductData). Placed as a
+ * points to (field_line), else the built-in ones (ProcessLine). Placed as a
  * library block, the display mode (compact / detailed) of the placement wins
  * over the block's «Вигляд».
  */
@@ -135,7 +135,7 @@ final class ProcessLineBuilder extends BlockBuilderBase {
   }
 
   /**
-   * The built-in line (ProductData::LINE_STEPS).
+   * The built-in line (ProcessLine).
    *
    * Products: picked in the block (by their process step), else every
    * product of the step when «show products» is on.
@@ -169,8 +169,8 @@ final class ProcessLineBuilder extends BlockBuilderBase {
 
     $image = $this->fields->images($block, 'field_image', 'thumbnail', $cache)[0] ?? NULL;
     $steps = [];
-    foreach (ProductData::LINE_STEPS as $i => $title) {
-      $note = ProductData::LINE_STEP_NOTES[$i];
+    foreach (ProcessLine::STEPS as $i => $title) {
+      $note = ProcessLine::NOTES[$i];
       $steps[] = [
         'number' => sprintf('%02d', $i + 1),
         'title' => $title,

@@ -117,8 +117,7 @@ abstract class BlockBuilderBase implements BlockBuilderInterface {
   protected function productCards(array $nodes, ProductData $products, CacheableMetadata $cache): array {
     $cards = [];
     foreach ($nodes as $node) {
-      if ($node instanceof NodeInterface) {
-        $card = $products->card($node, $cache);
+      if ($node instanceof NodeInterface && ($card = $products->card($node, $cache))) {
         $cards[] = $this->component($card['component'], $card['props']);
       }
     }

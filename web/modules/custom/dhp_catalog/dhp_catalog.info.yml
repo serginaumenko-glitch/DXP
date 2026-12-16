@@ -1,13 +1,15 @@
 name: 'DHP Catalog'
 type: module
-description: 'DHP catalog: spec-row field, plain-text length limits, no-rich-text check.'
+description: 'DHP products: product types and page sections, catalog filters, spec-row field, editor field rules.'
 package: DHP
 core_version_requirement: ^11.5 || ^12
 dependencies:
   - drupal:field
+  - drupal:filter
+  - drupal:layout_builder
   - drupal:node
   - drupal:taxonomy
-  - dhp_site:dhp_site
+  - drupal:views
   - dhp_leads:dhp_leads
-  - drupal:layout_builder
+  - dhp_site:dhp_site
   - pathauto:pathauto

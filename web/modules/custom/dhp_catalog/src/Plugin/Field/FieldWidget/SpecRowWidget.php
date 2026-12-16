@@ -27,7 +27,7 @@ final class SpecRowWidget extends WidgetBase {
     $element += [
       '#type' => 'container',
       '#attributes' => [
-        'class' => ['container-inline']
+        'class' => ['container-inline'],
       ],
     ];
     $element['label'] = [
