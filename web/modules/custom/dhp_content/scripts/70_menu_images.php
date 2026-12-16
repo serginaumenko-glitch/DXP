@@ -1,6 +1,11 @@
 <?php
-// Thumbnails for the Обладнання Gema mega menu (prototype header). Only
-// sets an image where a menu link has none.
+
+/**
+ * @file
+ * Thumbnails for the Обладнання Gema mega menu (prototype header). Only.
+ */
+
+// Sets an image where a menu link has none.
 require __DIR__ . '/helpers.php';
 
 $images = [

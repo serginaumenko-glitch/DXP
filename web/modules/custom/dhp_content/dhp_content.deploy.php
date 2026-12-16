@@ -10,6 +10,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\RevisionableInterface;
 use Drupal\dhp_catalog\TermSlug;
 use Drupal\dhp_content\ContentImporter;
@@ -167,21 +168,28 @@ function dhp_content_deploy_english_urls(): string {
     $storage = $etm->getStorage($et);
     $count = 0;
     foreach ($storage->loadMultiple() as $entity) {
+      if (!$entity instanceof FieldableEntityInterface) {
+        continue;
+      }
       $changed = FALSE;
       foreach ($link_fields as $name) {
         if (!$entity->hasField($name)) {
           continue;
         }
         foreach ($entity->get($name) as $item) {
-          $new = $fix($item->uri);
-          if ($new !== $item->uri) {
-            $item->uri = $new;
+          $uri = $item->get('uri')->getValue();
+          $new = $fix($uri);
+          if ($new !== $uri) {
+            $item->set('uri', $new);
             $changed = TRUE;
           }
         }
       }
       foreach ($anchor_fields as $name) {
-        if ($entity->hasField($name) && ($v = $entity->get($name)->value) && ($new = ['zayavka' => 'request', 'zayavka-servis' => 'service-request'][$v] ?? NULL)) {
+        if ($entity->hasField($name) && ($v = $entity->get($name)->value) && ($new = [
+          'zayavka' => 'request',
+          'zayavka-servis' => 'service-request',
+        ][$v] ?? NULL)) {
           $entity->set($name, $new);
           $changed = TRUE;
         }
@@ -200,7 +208,9 @@ function dhp_content_deploy_english_urls(): string {
 
   // Product aliases from the new pathauto patterns (old ones redirect).
   $generator = \Drupal::service('pathauto.generator');
-  $nodes = $etm->getStorage('node')->loadByProperties(['type' => ['equipment', 'chemical', 'spare_part', 'powder_paint']]);
+  $nodes = $etm->getStorage('node')->loadByProperties([
+    'type' => ['equipment', 'chemical', 'spare_part', 'powder_paint'],
+  ]);
   foreach ($nodes as $node) {
     $generator->updateEntityAlias($node, 'bulkupdate');
   }
@@ -211,7 +221,12 @@ function dhp_content_deploy_english_urls(): string {
     $redirects = $etm->getStorage('redirect');
     foreach (['katalog-obladnannya' => '/equipment-catalog', 'katalog-khimiyi' => '/chemistry-catalog'] as $from => $to) {
       if (!$redirects->loadByProperties(['redirect_source__path' => $from])) {
-        $redirects->create(['redirect_source' => $from, 'redirect_redirect' => "internal:$to", 'status_code' => 301, 'language' => 'und'])->save();
+        $redirects->create([
+          'redirect_source' => $from,
+          'redirect_redirect' => "internal:$to",
+          'status_code' => 301,
+          'language' => 'und',
+        ])->save();
         $log[] = "redirect /$from -> $to";
       }
     }
@@ -261,14 +276,18 @@ function dhp_content_deploy_term_slugs(): string {
     $link_fields = array_keys(array_filter($fields->getFieldStorageDefinitions($et), fn($d) => $d->getType() === 'link'));
     $count = 0;
     foreach ($etm->getStorage($et)->loadMultiple() as $entity) {
+      if (!$entity instanceof FieldableEntityInterface) {
+        continue;
+      }
       $changed = FALSE;
       foreach ($link_fields as $name) {
         if (!$entity->hasField($name)) {
           continue;
         }
         foreach ($entity->get($name) as $item) {
-          if ($item->uri && ($new = $fix($item->uri)) !== $item->uri) {
-            $item->uri = $new;
+          $uri = $item->get('uri')->getValue();
+          if ($uri && ($new = $fix($uri)) !== $uri) {
+            $item->set('uri', $new);
             $changed = TRUE;
           }
         }

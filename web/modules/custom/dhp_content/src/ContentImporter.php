@@ -8,7 +8,6 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
-use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 
@@ -20,11 +19,38 @@ use Drupal\paragraphs\Entity\Paragraph;
  */
 final class ContentImporter {
 
-  private const CATEGORY = ['manual' => 'Ручні установки', 'components' => 'Компоненти', 'automation' => 'Автоматика', 'booths' => 'Кабіни'];
-  private const INTAKE = ['box' => 'З коробки', 'tank' => 'З бака', 'container' => 'З контейнера', 'wall' => 'Настінна', 'lab' => 'Лабораторна'];
-  private const DIRECTION = ['paint' => 'Підготовка під фарбування', 'galv' => 'Гальваніка', 'hdg' => 'Перед гарячим цинкуванням', 'strip' => 'Зняття фарб'];
+  private const CATEGORY = [
+    'manual' => 'Ручні установки',
+    'components' => 'Компоненти',
+    'automation' => 'Автоматика',
+    'booths' => 'Кабіни',
+  ];
+  private const INTAKE = [
+    'box' => 'З коробки',
+    'tank' => 'З бака',
+    'container' => 'З контейнера',
+    'wall' => 'Настінна',
+    'lab' => 'Лабораторна',
+  ];
+  private const DIRECTION = [
+    'paint' => 'Підготовка під фарбування',
+    'galv' => 'Гальваніка',
+    'hdg' => 'Перед гарячим цинкуванням',
+    'strip' => 'Зняття фарб',
+  ];
   private const METAL = ['fe' => 'Fe', 'al' => 'Al', 'zn' => 'Zn'];
-  private const SERIES = ['OptiFlex Pro', 'OptiSelect', 'OptiStar', 'OptiFlow', 'OptiCenter', 'OptiSpray', 'MagicCylinder', 'ZA', 'MultiStar', 'Classic'];
+  private const SERIES = [
+    'OptiFlex Pro',
+    'OptiSelect',
+    'OptiStar',
+    'OptiFlow',
+    'OptiCenter',
+    'OptiSpray',
+    'MagicCylinder',
+    'ZA',
+    'MultiStar',
+    'Classic',
+  ];
   private const POPULAR = ['OptiFlex Pro B', 'OptiFlex Pro F', 'OptiFlex Pro C', 'OptiFlex Pro Q'];
 
   /**
@@ -201,7 +227,11 @@ final class ContentImporter {
     $node->set('field_hex', '#0A0A0A');
     $node->set('field_price_per_kg', '220');
     $node->set('field_featured', TRUE);
-    $node->set('field_bullets', ['Фактура: матове муар, ефект «наждачки»', 'Висока адгезія до металу', 'Стійкість до механічних пошкоджень і корозії']);
+    $node->set('field_bullets', [
+      'Фактура: матове муар, ефект «наждачки»',
+      'Висока адгезія до металу',
+      'Стійкість до механічних пошкоджень і корозії',
+    ]);
     $node->set('field_image', $this->mediaFor('ral-9005-muar.jpg', 'RAL 9005 муар'));
     $node->save();
     foreach ($ral as [$code, $name, $hex]) {
@@ -254,7 +284,7 @@ final class ContentImporter {
     }
     $media_storage = $this->entityTypeManager->getStorage('media');
     $existing = $media_storage->loadByProperties(['bundle' => 'image', 'name' => $file]);
-    if ($existing && reset($existing) instanceof MediaInterface) {
+    if ($existing) {
       return $this->media[$file] = (int) reset($existing)->id();
     }
     $dir = 'public://products';
@@ -262,7 +292,12 @@ final class ContentImporter {
     $uri = $this->fileSystem->copy($source, "$dir/$file", FileExists::Replace);
     $file_entity = $this->entityTypeManager->getStorage('file')->create(['uri' => $uri, 'status' => 1, 'uid' => 1]);
     $file_entity->save();
-    $media = $media_storage->create(['bundle' => 'image', 'name' => $file, 'uid' => 1, 'field_media_image' => ['target_id' => $file_entity->id(), 'alt' => $alt]]);
+    $media = $media_storage->create([
+      'bundle' => 'image',
+      'name' => $file,
+      'uid' => 1,
+      'field_media_image' => ['target_id' => $file_entity->id(), 'alt' => $alt],
+    ]);
     $media->save();
     return $this->media[$file] = (int) $media->id();
   }
@@ -278,7 +313,11 @@ final class ContentImporter {
    * Benefit paragraphs.
    */
   private function benefits(array $items): array {
-    return array_map(fn($b) => Paragraph::create(['type' => 'feature_item', 'field_feature_lead' => mb_substr($b[0] ?: '•', 0, 80), 'field_text' => $b[1]]), $items);
+    return array_map(fn($b) => Paragraph::create([
+      'type' => 'feature_item',
+      'field_feature_lead' => mb_substr($b[0] ?: '•', 0, 80),
+      'field_text' => $b[1],
+    ]), $items);
   }
 
   /**
@@ -295,7 +334,11 @@ final class ContentImporter {
         $main = array_map(fn($i) => mb_substr($i, 0, 255), $items);
       }
       else {
-        $extra[] = Paragraph::create(['type' => 'bullet_section', 'field_heading' => mb_substr($heading, 0, 120), 'field_bullets' => array_map(fn($i) => mb_substr($i, 0, 255), $items)]);
+        $extra[] = Paragraph::create([
+          'type' => 'bullet_section',
+          'field_heading' => mb_substr($heading, 0, 120),
+          'field_bullets' => array_map(fn($i) => mb_substr($i, 0, 255), $items),
+        ]);
       }
     }
     return ['main' => $main, 'extra' => $extra];
@@ -308,10 +351,11 @@ final class ContentImporter {
     return DRUPAL_ROOT . '/' . $this->moduleList->getPath('dhp_content') . '/' . $relative;
   }
 
-
   /**
-   * The hero summary of an equipment item: the prototype's hero paragraph
-   * that is neither the subtitle nor the price note.
+   * The hero summary of an equipment item.
+   *
+   * The prototype's hero paragraph that is neither the subtitle nor the
+   * price note.
    */
   public static function equipmentSummary(array $e): string {
     foreach ($e['detail']['hero_ps'] ?? [] as $p) {

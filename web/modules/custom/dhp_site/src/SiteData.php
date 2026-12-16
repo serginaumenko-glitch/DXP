@@ -8,10 +8,11 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Menu\MenuActiveTrailInterface;
-use Drupal\Core\Menu\MenuLinkTreeElement;
 use Drupal\Core\Menu\MenuLinkTreeInterface;
 use Drupal\Core\Menu\MenuTreeParameters;
 use Drupal\Core\Url;
+use Drupal\file\FileInterface;
+use Drupal\link\LinkItemInterface;
 use Drupal\media\MediaInterface;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 
@@ -103,6 +104,8 @@ final class SiteData {
    *
    * @param \Drupal\Core\Menu\MenuLinkTreeElement[] $tree
    *   Menu tree elements.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cache
+   *   Collects cacheability of the items.
    *
    * @return list<array<string, mixed>>
    *   Items.
@@ -110,7 +113,6 @@ final class SiteData {
   private function buildItems(array $tree, CacheableMetadata $cache): array {
     $items = [];
     foreach ($tree as $element) {
-      assert($element instanceof MenuLinkTreeElement);
       if ($element->access !== NULL) {
         $cache->addCacheableDependency($element->access);
         if (!$element->access->isAllowed()) {
@@ -145,6 +147,10 @@ final class SiteData {
    *
    * @param array<string, mixed> $item
    *   The item.
+   * @param \Drupal\menu_link_content\MenuLinkContentInterface $entity
+   *   The menu link content entity.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cache
+   *   Collects cacheability.
    *
    * @return array<string, mixed>
    *   The item with image, overview label and promo.
@@ -154,7 +160,7 @@ final class SiteData {
     if ($media instanceof MediaInterface) {
       $cache->addCacheableDependency($media);
       $file = $media->get('field_media_image')->entity;
-      if ($file) {
+      if ($file instanceof FileInterface) {
         $style = $this->entityTypeManager->getStorage('image_style')->load('thumbnail');
         $item['image'] = $style
           ? $style->buildUrl($file->getFileUri())
@@ -167,11 +173,12 @@ final class SiteData {
     $promo_title = (string) $entity->get('dhp_promo_title')->value;
     $promo_field = $entity->get('dhp_promo_link');
     $promo_link = $promo_field->isEmpty() ? NULL : $promo_field->first();
+    $promo_link = $promo_link instanceof LinkItemInterface ? $promo_link : NULL;
     if ($promo_title !== '' || $promo_link) {
       $item['promo'] = [
         'eyebrow' => (string) $entity->get('dhp_promo_eyebrow')->value,
         'title' => $promo_title,
-        'link_title' => $promo_link ? (string) $promo_link->title : '',
+        'link_title' => $promo_link ? (string) $promo_link->get('title')->getValue() : '',
         'url' => $promo_link ? $this->urlString($promo_link->getUrl(), $cache) : '',
       ];
     }

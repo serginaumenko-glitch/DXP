@@ -29,7 +29,7 @@ final class FooterBlock extends BlockBase implements ContainerFactoryPluginInter
   /**
    * {@inheritdoc}
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, private readonly SiteData $siteData) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected readonly SiteData $siteData) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 

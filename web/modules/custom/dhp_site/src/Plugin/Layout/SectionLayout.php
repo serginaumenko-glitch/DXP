@@ -66,9 +66,9 @@ final class SectionLayout extends LayoutDefault implements PluginFormInterface {
         '#type' => 'select',
         '#title' => $this->t('Співвідношення колонок'),
         '#options' => [
-          '60_40' => '60 / 40',
-          '50_50' => '50 / 50',
-          '40_60' => '40 / 60',
+          '60_40' => $this->t('60 / 40'),
+          '50_50' => $this->t('50 / 50'),
+          '40_60' => $this->t('40 / 60'),
         ],
         '#default_value' => $this->configuration['split'],
       ];

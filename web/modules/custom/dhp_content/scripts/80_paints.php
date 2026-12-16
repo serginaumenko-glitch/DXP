@@ -1,6 +1,11 @@
 <?php
-// Rebuilds /powder-paints from paints.php (the prototype page) and frames the
-// catalog pages' CTA in their main section (the band now frames itself).
+
+/**
+ * @file
+ * Rebuilds /powder-paints from paints.php (the prototype page) and frames the.
+ */
+
+// Catalog pages' CTA in their main section (the band now frames itself).
 use Drupal\node\Entity\Node;
 
 require __DIR__ . '/helpers.php';
@@ -20,7 +25,7 @@ if ($node) {
 // A CTA band alone in a second, framed section: move it into the first one.
 foreach (['/equipment-catalog', '/chemistry-catalog'] as $alias) {
   $page = preg_match('#^/node/(\d+)$#', $aliases->getPathByAlias($alias), $m) ? Node::load($m[1]) : NULL;
-  $sections = $page ? $page->get('layout_builder__layout')->getSections() : [];
+  $sections = $page ? $layoutSections($page) : [];
   if (count($sections) !== 2) {
     continue;
   }

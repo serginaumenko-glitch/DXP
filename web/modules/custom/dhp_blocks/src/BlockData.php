@@ -7,11 +7,19 @@ namespace Drupal\dhp_blocks;
 use Drupal\block_content\BlockContentInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
+use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Form\FormBuilderInterface;
+use Drupal\Core\Path\PathMatcherInterface;
+use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\dhp_catalog\ProductData;
 use Drupal\dhp_catalog\TermSlug;
 use Drupal\dhp_leads\Form\LeadForm;
 use Drupal\dhp_site\SiteData;
+use Drupal\file\FileInterface;
+use Drupal\image\Plugin\Field\FieldType\ImageItem;
+use Drupal\link\LinkItemInterface;
 use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
 use Drupal\views\ViewExecutable;
@@ -51,8 +59,10 @@ final class BlockData {
   ];
 
   /**
-   * Views display that makes a view a catalog: the «Каталог» block lists
-   * every view with it, and the theme gives it the catalog layout.
+   * Views display that makes a view a catalog.
+   *
+   * The «Каталог» block lists every view with it, and the theme gives it the
+   * catalog layout.
    */
   public const CATALOG_DISPLAY = 'catalog';
 
@@ -78,6 +88,10 @@ final class BlockData {
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly ProductData $products,
     private readonly SiteData $siteData,
+    private readonly PathMatcherInterface $pathMatcher,
+    private readonly RouteMatchInterface $routeMatch,
+    private readonly FormBuilderInterface $formBuilder,
+    private readonly EntityFieldManagerInterface $entityFieldManager,
   ) {}
 
   /**
@@ -88,8 +102,29 @@ final class BlockData {
    */
   public function build(BlockContentInterface $block, string $view_mode = 'full'): array {
     $cache = CacheableMetadata::createFromObject($block);
-    $method = lcfirst(str_replace('_', '', ucwords($block->bundle(), '_')));
-    $content = method_exists($this, $method) ? $this->$method($block, $cache, $view_mode) : [];
+    $content = match ($block->bundle()) {
+      'hero' => $this->hero($block, $cache),
+      'image_banner' => $this->imageBanner($block, $cache),
+      'card_grid' => $this->cardGrid($block, $cache),
+      'category_cards' => $this->categoryCards($block, $cache),
+      'process_line' => $this->processLine($block, $cache, $view_mode),
+      'metal_tiles' => $this->metalTiles($block, $cache),
+      'text_media' => $this->textMedia($block, $cache),
+      'stat_strip' => $this->statStrip($block, $cache),
+      'comparison' => $this->comparison($block, $cache),
+      'callout' => $this->callout($block, $cache),
+      'faq' => $this->faq($block, $cache),
+      'service_cards' => $this->serviceCards($block, $cache),
+      'steps' => $this->steps($block, $cache),
+      'paint_showcase' => $this->paintShowcase($block, $cache),
+      'catalog' => $this->catalog($block, $cache),
+      'cta_band' => $this->ctaBand($block, $cache),
+      'locations' => $this->locations($block, $cache),
+      'contacts' => $this->contacts($block, $cache),
+      'lead_form' => $this->leadForm($block, $cache),
+      // Rendered elsewhere (e.g. product_rail: a views block) or no content.
+      default => [],
+    };
     // Full-bleed blocks bring their own frame.
     if (!in_array($block->bundle(), ['hero', 'image_banner', 'cta_band', 'catalog'], TRUE) && $content) {
       // Some layouts put the heading inside their own column.
@@ -164,9 +199,12 @@ final class BlockData {
     // Breadcrumbs on every page but the front page.
     $crumbs = [];
     $cache->addCacheContexts(['url.path.is_front', 'route']);
-    if (!\Drupal::service('path.matcher')->isFrontPage()) {
-      $node = \Drupal::routeMatch()->getParameter('node');
-      $crumbs = [['title' => 'Головна', 'url' => '/'], ['title' => $node instanceof NodeInterface ? $node->label() : $this->str($b, 'field_heading'), 'url' => NULL]];
+    if (!$this->pathMatcher->isFrontPage()) {
+      $node = $this->routeMatch->getParameter('node');
+      $crumbs = [
+        ['title' => 'Головна', 'url' => '/'],
+        ['title' => $node instanceof NodeInterface ? $node->label() : $this->str($b, 'field_heading'), 'url' => NULL],
+      ];
     }
     return $this->c('dxp:hero', [
       'tone' => $light ? 'light' : 'dark',
@@ -195,7 +233,11 @@ final class BlockData {
    */
   private function imageBanner(BlockContentInterface $b, CacheableMetadata $cache): array {
     $image = $this->images($b, 'field_image', 'wide', $cache)[0] ?? NULL;
-    return $image ? $this->c('dxp:image-banner', ['image' => $image['src'], 'alt' => $image['alt'], 'caption' => $this->str($b, 'field_caption')]) : [];
+    return $image ? $this->c('dxp:image-banner', [
+      'image' => $image['src'],
+      'alt' => $image['alt'],
+      'caption' => $this->str($b, 'field_caption'),
+    ]) : [];
   }
 
   /**
@@ -208,9 +250,28 @@ final class BlockData {
     if ($items && !array_filter($items, fn($p) => !$p->get('field_image')->isEmpty())) {
       foreach ($items as $p) {
         $link = $this->link($p, 'field_link');
-        $cards[] = $this->c('dxp:direction-card', ['variant' => 'text', 'url' => $link['url'] ?? NULL, 'title' => $this->str($p, 'field_title'), 'text' => $this->str($p, 'field_text')]);
+        $cards[] = $this->c('dxp:direction-card', [
+          'variant' => 'text',
+          'url' => $link['url'] ?? NULL,
+          'title' => $this->str($p, 'field_title'),
+          'text' => $this->str($p, 'field_text'),
+        ]);
       }
-      return ['#type' => 'container', '#attributes' => ['class' => ['grid', 'gap-px', 'overflow-hidden', 'rounded-card', 'border', 'border-line', 'bg-line', 'md:grid-cols-2']]] + $cards;
+      return [
+        '#type' => 'container',
+        '#attributes' => [
+          'class' => [
+            'grid',
+            'gap-px',
+            'overflow-hidden',
+            'rounded-card',
+            'border',
+            'border-line',
+            'bg-line',
+            'md:grid-cols-2',
+          ],
+        ],
+      ] + $cards;
     }
     foreach ($items as $p) {
       $link = $this->link($p, 'field_link');
@@ -236,7 +297,11 @@ final class BlockData {
       $terms = $this->entityTypeManager->getStorage('taxonomy_term')->loadTree($vid, 0, 1, TRUE);
     }
     $cache->addCacheTags(['taxonomy_term_list:' . $vid, 'node_list']);
-    [$path, $key, $field] = $vid === 'chem_direction' ? ['/chemistry-catalog', 'direction', 'field_direction'] : ['/equipment-catalog', 'category', 'field_category'];
+    [$path, $key, $field] = $vid === 'chem_direction' ? ['/chemistry-catalog', 'direction', 'field_direction'] : [
+      '/equipment-catalog',
+      'category',
+      'field_category',
+    ];
     $cards = [];
     foreach ($terms as $term) {
       $cache->addCacheableDependency($term);
@@ -247,7 +312,15 @@ final class BlockData {
         'title' => $term->label(),
         'text' => (string) $term->get('field_short_text')->value,
         'image' => $this->images($term, 'field_image', 'large', $cache)[0]['src'] ?? NULL,
-        'count' => $count ? $count . ' ' . self::plural($count, $vid === 'chem_direction' ? ['препарат', 'препарати', 'препаратів'] : ['позиція', 'позиції', 'позицій']) : NULL,
+        'count' => $count ? $count . ' ' . self::plural($count, $vid === 'chem_direction' ? [
+          'препарат',
+          'препарати',
+          'препаратів',
+        ] : [
+          'позиція',
+          'позиції',
+          'позицій',
+        ]) : NULL,
         'image_fit' => 'cover',
       ]);
     }
@@ -275,7 +348,11 @@ final class BlockData {
             'url' => $node->toUrl()->toString(),
             'code' => $node->label(),
             'title' => $this->str($node, 'field_subtitle'),
-            'metals' => array_map(fn($m) => ['symbol' => (string) $m->get('field_symbol')->value, 'name' => $m->label(), 'on' => in_array($m->id(), $has)], $metals),
+            'metals' => array_map(fn($m) => [
+              'symbol' => (string) $m->get('field_symbol')->value,
+              'name' => $m->label(),
+              'on' => in_array($m->id(), $has),
+            ], $metals),
           ];
         }, $step['products']);
       }
@@ -297,7 +374,9 @@ final class BlockData {
   }
 
   /**
-   * Steps of a line: [{number, title, text, meta, products (nodes), note, card, url}].
+   * Steps of a line.
+   *
+   * Each: {number, title, text, meta, products (nodes), note, card, url}.
    */
   private function lineSteps(BlockContentInterface $b, CacheableMetadata $cache): array {
     $source = $b;
@@ -326,7 +405,12 @@ final class BlockData {
         'meta' => $this->str($p, 'field_value') ?: NULL,
         'products' => $products($p),
         'note' => $this->str($p, 'field_answer') ?: NULL,
-        'card' => $link ? ['title' => $link['title'], 'text' => $this->str($p, 'field_note') ?: NULL, 'url' => $link['url'], 'image' => $image['src'] ?? NULL] : NULL,
+        'card' => $link ? [
+          'title' => $link['title'],
+          'text' => $this->str($p, 'field_note') ?: NULL,
+          'url' => $link['url'],
+          'image' => $image['src'] ?? NULL,
+        ] : NULL,
       ];
     }
     if ($steps) {
@@ -337,7 +421,7 @@ final class BlockData {
     // else every product of the step when «show products» is on.
     $by_step = [];
     foreach ($products($b) as $node) {
-      if ($step = (int) $node->get('field_process')->entity?->get('field_line_step')->value) {
+      if ($step = $this->lineStep($node)) {
         $by_step[$step][] = $node;
       }
     }
@@ -346,7 +430,7 @@ final class BlockData {
       $storage = $this->entityTypeManager->getStorage('node');
       $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'chemical')->condition('status', 1)->condition('field_process.entity.field_line_step', 0, '>')->sort('title')->execute();
       foreach ($storage->loadMultiple($ids) as $node) {
-        $by_step[(int) $node->get('field_process')->entity->get('field_line_step')->value][] = $node;
+        $by_step[$this->lineStep($node)][] = $node;
       }
     }
     $image = $this->images($b, 'field_image', 'thumbnail', $cache)[0] ?? NULL;
@@ -420,7 +504,9 @@ final class BlockData {
   }
 
   /**
-   * Card from the field_caption* fields: {eyebrow, title, text, link_title, url}.
+   * Card from the field_caption* fields.
+   *
+   * Keys: eyebrow, title, text, link_title, url.
    */
   private function card(BlockContentInterface $b): ?array {
     if (!$this->str($b, 'field_caption')) {
@@ -466,7 +552,11 @@ final class BlockData {
     }
     $build = ['table' => $this->c('dxp:comparison-table', ['rows' => $rows])];
     if ($tip = $this->str($b, 'field_tip')) {
-      $build['tip'] = ['#type' => 'container', '#attributes' => ['class' => ['mt-6', 'max-w-[68ch]']], 'callout' => $this->c('dxp:callout', ['label' => 'Порада технолога', 'text' => $tip])];
+      $build['tip'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['mt-6', 'max-w-[68ch]']],
+        'callout' => $this->c('dxp:callout', ['label' => 'Порада технолога', 'text' => $tip]),
+      ];
     }
     return $build;
   }
@@ -476,7 +566,14 @@ final class BlockData {
    */
   private function callout(BlockContentInterface $b, CacheableMetadata $cache): array {
     $text = $this->str($b, 'field_text');
-    return $text ? ['#type' => 'container', '#attributes' => ['class' => ['max-w-[68ch]']], 'callout' => $this->c('dxp:callout', ['label' => $this->str($b, 'field_label') ?: 'Порада технолога', 'text' => $text])] : [];
+    return $text ? [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['max-w-[68ch]']],
+      'callout' => $this->c('dxp:callout', [
+        'label' => $this->str($b, 'field_label') ?: 'Порада технолога',
+        'text' => $text,
+      ]),
+    ] : [];
   }
 
   /**
@@ -496,7 +593,11 @@ final class BlockData {
   private function serviceCards(BlockContentInterface $b, CacheableMetadata $cache): array {
     $cards = [];
     foreach ($this->paragraphs($b, 'field_items', $cache) as $p) {
-      $cards[] = $this->c('dxp:icon-card', ['icon' => $this->str($p, 'field_icon') ?: 'check', 'title' => $this->str($p, 'field_title'), 'text' => $this->str($p, 'field_text')]);
+      $cards[] = $this->c('dxp:icon-card', [
+        'icon' => $this->str($p, 'field_icon') ?: 'check',
+        'title' => $this->str($p, 'field_title'),
+        'text' => $this->str($p, 'field_text'),
+      ]);
     }
     return $this->grid($cards, 3);
   }
@@ -528,7 +629,10 @@ final class BlockData {
           $featured[] = $node;
           continue;
         }
-        $chips[] = ['code' => 'RAL ' . $this->str($node, 'field_ral_code'), 'hex' => $this->str($node, 'field_hex') ?: '#cccccc'];
+        $chips[] = [
+          'code' => 'RAL ' . $this->str($node, 'field_ral_code'),
+          'hex' => $this->str($node, 'field_hex') ?: '#cccccc',
+        ];
       }
       // The picked paint, else the first paint with a price.
       $picked = array_values(array_filter($b->get('field_nodes')->referencedEntities(), fn($n) => $n instanceof NodeInterface && $n->bundle() === 'powder_paint' && $n->access('view')));
@@ -576,9 +680,11 @@ final class BlockData {
   }
 
   /**
-   * Catalog: the view's block display with filters, framed by the page
-   * header (breadcrumb, H1, count) and the editor's sidebar box. The views
-   * templates (dxp theme) read the texts from $view->element['#dxp_catalog'].
+   * Catalog: the view's block display with filters.
+   *
+   * Framed by the page header (breadcrumb, H1, count) and the editor's
+   * sidebar box. The views templates (dxp theme) read the texts from
+   * $view->element['#dxp_catalog'].
    */
   private function catalog(BlockContentInterface $b, CacheableMetadata $cache): array {
     $id = $this->str($b, 'field_catalog');
@@ -642,10 +748,12 @@ final class BlockData {
   }
 
   /**
-   * Exposed filters of a catalog view: identifier => {style, all, hint, symbols}.
+   * Exposed filters of a catalog view.
+   *
+   * Keyed by identifier: {style, all, hint, symbols}.
    */
   private function catalogFilters(ViewExecutable $view, array $own): array {
-    $fields = \Drupal::service('entity_field.manager');
+    $fields = $this->entityFieldManager;
     $filters = [];
     foreach ($view->display_handler->getOption('filters') ?? [] as $filter) {
       $key = !empty($filter['exposed']) ? ($filter['expose']['identifier'] ?? '') : '';
@@ -684,13 +792,17 @@ final class BlockData {
   private function ctaBand(BlockContentInterface $b, CacheableMetadata $cache): array {
     $button = $this->link($b, 'field_link') ?? ['title' => 'Залишити заявку', 'url' => '/contacts#request'];
     // Framed like the other blocks, also in a full-width section.
-    return ['#type' => 'container', '#attributes' => ['class' => ['wrap', 'w-full', 'py-12', 'lg:py-16']], 'band' => $this->c('dxp:cta-band', [
-      'title' => $this->str($b, 'field_heading'),
-      'text' => $this->str($b, 'field_text'),
-      'button_title' => $button['title'],
-      'button_url' => $button['url'],
-      'phone' => $this->bool($b, 'field_show_phone') ? $this->siteData->contacts($cache)['main_phone'] : NULL,
-    ])];
+    return [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['wrap', 'w-full', 'py-12', 'lg:py-16']],
+      'band' => $this->c('dxp:cta-band', [
+        'title' => $this->str($b, 'field_heading'),
+        'text' => $this->str($b, 'field_text'),
+        'button_title' => $button['title'],
+        'button_url' => $button['url'],
+        'phone' => $this->bool($b, 'field_show_phone') ? $this->siteData->contacts($cache)['main_phone'] : NULL,
+      ]),
+    ];
   }
 
   /**
@@ -702,7 +814,10 @@ final class BlockData {
       return [];
     }
     // Heading on the left, cards on the right.
-    return $this->c('dxp:split-section', ['eyebrow' => $this->str($b, 'field_eyebrow') ?: NULL, 'heading' => $this->str($b, 'field_heading') ?: NULL], [
+    return $this->c('dxp:split-section', [
+      'eyebrow' => $this->str($b, 'field_eyebrow') ?: NULL,
+      'heading' => $this->str($b, 'field_heading') ?: NULL,
+    ], [
       'content' => ['#type' => 'container', '#attributes' => ['class' => ['grid', 'gap-4', 'sm:grid-cols-2']]] + $cards,
     ]);
   }
@@ -726,7 +841,7 @@ final class BlockData {
       'heading' => $heading ?: NULL,
       'text' => $this->str($b, 'field_text') ?: NULL,
     ], $heading !== '' ? [
-      'form' => \Drupal::formBuilder()->getForm(LeadForm::class, $this->str($b, 'field_anchor') ?: 'request', NULL),
+      'form' => $this->formBuilder->getForm(LeadForm::class, $this->str($b, 'field_anchor') ?: 'request', NULL),
     ] : []);
   }
 
@@ -743,7 +858,7 @@ final class BlockData {
       'phone' => $c['main_phone'],
       'email' => $c['email'],
     ], [
-      'form' => \Drupal::formBuilder()->getForm(LeadForm::class, $anchor, $this->str($b, 'field_need') ?: NULL),
+      'form' => $this->formBuilder->getForm(LeadForm::class, $anchor, $this->str($b, 'field_need') ?: NULL),
     ]);
   }
 
@@ -761,7 +876,14 @@ final class BlockData {
     if (!$items) {
       return [];
     }
-    $classes = [2 => ['md:grid-cols-2'], 3 => ['sm:grid-cols-2', 'lg:grid-cols-3'], 4 => ['sm:grid-cols-2', 'lg:grid-cols-4']][$columns] ?? ['sm:grid-cols-2', 'lg:grid-cols-3'];
+    $classes = [
+      2 => ['md:grid-cols-2'],
+      3 => ['sm:grid-cols-2', 'lg:grid-cols-3'],
+      4 => ['sm:grid-cols-2', 'lg:grid-cols-4'],
+    ][$columns] ?? [
+      'sm:grid-cols-2',
+      'lg:grid-cols-3',
+    ];
     return ['#type' => 'container', '#attributes' => ['class' => array_merge(['grid', 'gap-4'], $classes)]] + $items;
   }
 
@@ -770,7 +892,11 @@ final class BlockData {
    */
   private function stats(BlockContentInterface $b, CacheableMetadata $cache): array {
     $field = $b->hasField('field_stats') ? 'field_stats' : 'field_items';
-    return array_map(fn($p) => ['value' => $this->str($p, 'field_value'), 'label' => $this->str($p, 'field_label'), 'note' => $this->str($p, 'field_note') ?: NULL], $this->paragraphs($b, $field, $cache));
+    return array_map(fn($p) => [
+      'value' => $this->str($p, 'field_value'),
+      'label' => $this->str($p, 'field_label'),
+      'note' => $this->str($p, 'field_note') ?: NULL,
+    ], $this->paragraphs($b, $field, $cache));
   }
 
   /**
@@ -800,11 +926,23 @@ final class BlockData {
       }
       $cache->addCacheableDependency($media);
       $item = $media->get('field_media_image')->first();
-      if ($file = $item?->entity) {
-        $images[] = ['src' => $image_style?->buildUrl($file->getFileUri()) ?? $file->createFileUrl(), 'alt' => (string) $item->alt];
+      $file = $item instanceof ImageItem ? $item->entity : NULL;
+      if ($file instanceof FileInterface) {
+        $images[] = [
+          'src' => $image_style?->buildUrl($file->getFileUri()) ?? $file->createFileUrl(),
+          'alt' => (string) $item->alt,
+        ];
       }
     }
     return $images;
+  }
+
+  /**
+   * Line step of a chemical (its process term's field_line_step), or 0.
+   */
+  private function lineStep(FieldableEntityInterface $node): int {
+    $process = $node->get('field_process')->entity;
+    return $process instanceof FieldableEntityInterface ? (int) $process->get('field_line_step')->value : 0;
   }
 
   /**
@@ -815,7 +953,10 @@ final class BlockData {
       return NULL;
     }
     $item = $e->get($field)->first();
-    return ['title' => (string) ($item->title ?: 'Детальніше'), 'url' => $item->getUrl()->toString()];
+    if (!$item instanceof LinkItemInterface) {
+      return NULL;
+    }
+    return ['title' => (string) ($item->get('title')->getValue() ?: 'Детальніше'), 'url' => $item->getUrl()->toString()];
   }
 
   /**

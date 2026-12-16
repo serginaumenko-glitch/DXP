@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\dhp_catalog\Hook;
 
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Hook\Order\Order;
@@ -13,6 +14,7 @@ use Drupal\dhp_catalog\TermSlug;
 use Drupal\node\NodeInterface;
 use Drupal\search_api\Query\QueryInterface;
 use Drupal\views\ViewExecutable;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Renders products in the "card" view mode with the dxp card components.
@@ -21,6 +23,8 @@ final class DhpCatalogViewHooks {
 
   public function __construct(
     private readonly ProductData $products,
+    private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly RequestStack $requestStack,
   ) {}
 
   /**
@@ -33,7 +37,11 @@ final class DhpCatalogViewHooks {
     }
     $cache = new CacheableMetadata();
     if ($view_mode === 'search_result') {
-      $build['dhp_card'] = ['#type' => 'component', '#component' => 'dxp:search-result', '#props' => $this->products->searchResult($node, $cache)];
+      $build['dhp_card'] = [
+        '#type' => 'component',
+        '#component' => 'dxp:search-result',
+        '#props' => $this->products->searchResult($node, $cache),
+      ];
       $cache->applyTo($build['dhp_card']);
       return;
     }
@@ -46,7 +54,6 @@ final class DhpCatalogViewHooks {
     $cache->applyTo($build['dhp_card']);
   }
 
-
   /**
    * Implements hook_node_presave(): spare parts always sit in «Запчастини».
    *
@@ -57,12 +64,14 @@ final class DhpCatalogViewHooks {
     if ($node->bundle() !== 'spare_part' || !$node->hasField('field_category') || !$node->get('field_category')->isEmpty()) {
       return;
     }
-    $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'equipment_category', 'name' => 'Запчастини']);
+    $terms = $this->entityTypeManager->getStorage('taxonomy_term')->loadByProperties([
+      'vid' => 'equipment_category',
+      'name' => 'Запчастини',
+    ]);
     if ($terms) {
       $node->set('field_category', reset($terms));
     }
   }
-
 
   /**
    * Implements hook_views_pre_view(): catalog filters accept term slugs.
@@ -87,7 +96,7 @@ final class DhpCatalogViewHooks {
     $input = $view->getExposedInput();
     $changed = FALSE;
     foreach ($map as $key => $vid) {
-      if (!empty($input[$key]) && is_string($input[$key]) && !ctype_digit($input[$key])) {
+      if (!empty($input[$key]) && !ctype_digit($input[$key])) {
         $changed = TRUE;
         $tid = TermSlug::find($vid, $input[$key]);
         if ($tid) {
@@ -96,7 +105,7 @@ final class DhpCatalogViewHooks {
         else {
           // Unknown slug (old or mistyped link): show the unfiltered list.
           unset($input[$key]);
-          \Drupal::request()->query->remove($key);
+          $this->requestStack->getCurrentRequest()->query->remove($key);
         }
       }
     }
@@ -105,7 +114,6 @@ final class DhpCatalogViewHooks {
     }
     $view->setExposedInput($input);
   }
-
 
   /**
    * Implements hook_preprocess_HOOK() for bef_links.

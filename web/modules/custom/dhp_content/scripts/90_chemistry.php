@@ -1,5 +1,10 @@
 <?php
-// Rebuilds /chemistry from chemistry.php (the prototype page). Fills, where
+
+/**
+ * @file
+ * Rebuilds /chemistry from chemistry.php (the prototype page). Fills, where.
+ */
+
 // empty, the direction photos and metal descriptions its blocks show.
 use Drupal\node\Entity\Node;
 
@@ -12,12 +17,14 @@ $fill = [
     'Гальваніка' => ['galvanic-line.jpg', 'Гальванічна лінія'],
     'Перед гарячим цинкуванням' => ['zinc-plating.jpg', 'Цинкування'],
     'Зняття фарб' => ['paint-stripping.jpg', 'Зняття фарби з деталей'],
-  ]],
+  ],
+  ],
   'metal' => ['field_short_text', [
     'Сталь і залізо' => 'Знежирення, залізо- та марганцеве фосфатування, активація, пасивація',
     'Алюміній' => 'Фосфатування, цирконієва пасивація, анодування, змивки для дисків',
     'Цинк і оцинковка' => 'Фосфатування оцинковки, пасивація цинку Cr III, чорна пасивація',
-  ]],
+  ],
+  ],
 ];
 foreach ($fill as $vid => [$field, $values]) {
   foreach ($values as $name => $value) {

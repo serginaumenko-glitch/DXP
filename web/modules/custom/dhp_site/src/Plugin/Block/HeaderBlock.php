@@ -14,7 +14,7 @@ use Drupal\dhp_site\SiteData;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Site header: top bar, logo, main menu (mega-menu), search, phone, CTA, drawer.
+ * Site header: top bar, logo, mega-menu, search, phone, CTA, drawer.
  */
 #[Block(
   id: 'dhp_site_header',
@@ -26,7 +26,7 @@ final class HeaderBlock extends BlockBase implements ContainerFactoryPluginInter
   /**
    * {@inheritdoc}
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, private readonly SiteData $siteData) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected readonly SiteData $siteData) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 

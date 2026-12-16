@@ -1,11 +1,20 @@
 <?php
-// Shared helpers for the landing page scripts (40_pages.php, 50_home.php).
+
+/**
+ * @file
+ * Shared helpers for the landing page scripts (40_pages.php, 50_home.php).
+ */
+
+// Closures here are used by the scripts that include this file.
+// phpcs:disable DrupalPractice.CodeAnalysis.VariableAnalysis.UnusedVariable
+
 // Defines closures in the including scope.
 use Drupal\block_content\Entity\BlockContent;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\layout_builder\Section;
 use Drupal\layout_builder\SectionComponent;
+use Drupal\layout_builder\SectionListInterface;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 
@@ -27,7 +36,12 @@ $media = function (string $file, string $alt): ?int {
   $uri = $fs->copy($source, "$dir/$file", FileExists::Replace);
   $file_entity = \Drupal::entityTypeManager()->getStorage('file')->create(['uri' => $uri, 'status' => 1, 'uid' => 1]);
   $file_entity->save();
-  $m = $storage->create(['bundle' => 'image', 'name' => $file, 'uid' => 1, 'field_media_image' => ['target_id' => $file_entity->id(), 'alt' => $alt]]);
+  $m = $storage->create([
+    'bundle' => 'image',
+    'name' => $file,
+    'uid' => 1,
+    'field_media_image' => ['target_id' => $file_entity->id(), 'alt' => $alt],
+  ]);
   $m->save();
   return (int) $m->id();
 };
@@ -48,7 +62,11 @@ $nodes = function (string $bundle, array $titles): array {
 };
 
 $p = fn(string $type, array $v) => Paragraph::create(['type' => $type] + $v);
-$stat = fn(string $label, string $value, ?string $note = NULL) => $p('stat_item', ['field_label' => $label, 'field_value' => $value, 'field_note' => $note]);
+$stat = fn(string $label, string $value, ?string $note = NULL) => $p('stat_item', [
+  'field_label' => $label,
+  'field_value' => $value,
+  'field_note' => $note,
+]);
 $link = fn(string $title, string $path) => ['uri' => 'internal:' . $path, 'title' => $title];
 // $fit: cover (photos) or contain (product shots on white).
 $card = fn(string $title, string $text, string $tags, string $path, ?string $img = NULL, string $fit = 'cover') => $p('card_item', [
@@ -59,9 +77,16 @@ $card = fn(string $title, string $text, string $tags, string $path, ?string $img
   'field_link' => ['uri' => 'internal:' . $path],
 ] + ($img ? ['field_image' => $media($img, $title)] : []));
 $faq = fn(string $q, string $a) => $p('faq_item', ['field_question' => $q, 'field_answer' => $a]);
-$service = fn(string $icon, string $title, string $text) => $p('service_item', ['field_icon' => $icon, 'field_title' => $title, 'field_text' => $text]);
+$service = fn(string $icon, string $title, string $text) => $p('service_item', [
+  'field_icon' => $icon,
+  'field_title' => $title,
+  'field_text' => $text,
+]);
 $step = fn(string $title, string $text) => $p('step_item', ['field_title' => $title, 'field_text' => $text]);
-$cta = fn(string $h, string $t, array $extra = []) => ['cta_band', ['field_heading' => $h, 'field_text' => $t, 'field_show_phone' => 1] + $extra];
+$cta = fn(string $h, string $t, array $extra = []) => [
+  'cta_band',
+  ['field_heading' => $h, 'field_text' => $t, 'field_show_phone' => 1] + $extra,
+];
 
 // One full-width section of blocks: [[bundle, values], ...] are inline
 // blocks; ['@library', block, view mode] places a library (reusable) block.
@@ -99,12 +124,18 @@ $section = function (array $blocks) use ($uuid): Section {
   return $section;
 };
 
+// Layout Builder sections of a node (none if it has no override field).
+$layoutSections = function (NodeInterface $node): array {
+  $field = $node->hasField('layout_builder__layout') ? $node->get('layout_builder__layout') : NULL;
+  return $field instanceof SectionListInterface ? $field->getSections() : [];
+};
+
 // Inline blocks are saved with the node, before it may have an ID: record
 // the owner so Layout Builder keeps (and later cleans up) them.
-$recordUsage = function (NodeInterface $node): void {
+$recordUsage = function (NodeInterface $node) use ($layoutSections): void {
   $usage = \Drupal::service('inline_block.usage');
   $storage = \Drupal::entityTypeManager()->getStorage('block_content');
-  foreach ($node->get('layout_builder__layout')->getSections() as $s) {
+  foreach ($layoutSections($node) as $s) {
     foreach ($s->getComponents() as $c) {
       $rid = $c->get('configuration')['block_revision_id'] ?? NULL;
       if ($rid && ($block = $storage->loadRevision($rid))) {
@@ -122,7 +153,11 @@ $libraryLine = function () use ($p, $nodes, $media, $link): BlockContent {
   if ($found) {
     return reset($found);
   }
-  $step = fn(string $title, string $text, string $value, array $extra = []) => $p('line_step', ['field_title' => $title, 'field_text' => $text, 'field_value' => $value] + $extra);
+  $step = fn(string $title, string $text, string $value, array $extra = []) => $p('line_step', [
+    'field_title' => $title,
+    'field_text' => $text,
+    'field_value' => $value,
+  ] + $extra);
   $block = BlockContent::create([
     'type' => 'process_line',
     'info' => 'Лінія підготовки сталі',
@@ -134,11 +169,32 @@ $libraryLine = function () use ($p, $nodes, $media, $link): BlockContent {
     'field_anchor' => 'process',
     'field_background' => 'surface',
     'field_steps' => [
-      $step('Знежирення', 'Нейтральний знежирювач, STANDART', '45–55°C', ['field_nodes' => $nodes('chemical', ['NEUTRAL', 'STANDART', 'LOKOS 2008'])]),
+      $step('Знежирення', 'Нейтральний знежирювач, STANDART', '45–55°C', [
+        'field_nodes' => $nodes('chemical', [
+          'NEUTRAL',
+          'STANDART',
+          'LOKOS 2008',
+        ]),
+      ]),
       $step('Промивка', 'Контроль pH портативним pH-метром', 'вода', ['field_answer' => 'Між хімічними ваннами — промивка водою. Контролюйте pH та якість води портативними приладами з нашого каталогу: pH-метр AZ-86021, тестер AZ86031.']),
-      $step('Фосфатування', 'FLUTEC 2100 або FLUTEC 659', '0,4–1,0 г/м²', ['field_nodes' => $nodes('chemical', ['FLUTEC 2100', 'FLUTEC 659', 'FLUTEC 2100/3'])]),
-      $step('Пасивація', 'Безпромивна або FLUTEC-NANO', 'No-Rinse', ['field_nodes' => $nodes('chemical', ['NO-RINSE', 'FLUTEC-NANO'])]),
-      $step('Фарбування', 'OptiFlex Pro та порошкові фарби', '180–200°C', ['field_link' => $link('Обладнання Gema та порошкові фарби', '/gema-equipment'), 'field_note' => 'Полімеризація 180–200°C, 10–15 хв', 'field_image' => $media('optiflex-pro-b.jpg', 'Ручна установка OptiFlex Pro B')]),
+      $step('Фосфатування', 'FLUTEC 2100 або FLUTEC 659', '0,4–1,0 г/м²', [
+        'field_nodes' => $nodes('chemical', [
+          'FLUTEC 2100',
+          'FLUTEC 659',
+          'FLUTEC 2100/3',
+        ]),
+      ]),
+      $step('Пасивація', 'Безпромивна або FLUTEC-NANO', 'No-Rinse', [
+        'field_nodes' => $nodes('chemical', [
+          'NO-RINSE',
+          'FLUTEC-NANO',
+        ]),
+      ]),
+      $step('Фарбування', 'OptiFlex Pro та порошкові фарби', '180–200°C', [
+        'field_link' => $link('Обладнання Gema та порошкові фарби', '/gema-equipment'),
+        'field_note' => 'Полімеризація 180–200°C, 10–15 хв',
+        'field_image' => $media('optiflex-pro-b.jpg', 'Ручна установка OptiFlex Pro B'),
+      ]),
     ],
   ]);
   $block->save();

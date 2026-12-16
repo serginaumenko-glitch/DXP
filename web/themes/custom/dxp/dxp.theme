@@ -7,6 +7,10 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Extension\ThemeSettingsProvider;
+use Drupal\Core\Template\Attribute;
+use Drupal\views\ViewExecutable;
+use Drupal\node\NodeInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
 
@@ -35,13 +39,15 @@ function dxp_preprocess_html(array &$variables): void {
     $variables['#attached']['html_head'][] = [[
       '#tag' => 'link',
       '#attributes' => ['rel' => 'preconnect', 'href' => $href] + ($crossorigin ? ['crossorigin' => ''] : []),
-    ], 'dxp_preconnect_' . md5($href)];
+    ], 'dxp_preconnect_' . md5($href),
+    ];
   }
-  $palette = theme_get_setting('palette', 'dxp') ?? 'steel';
+  $settings = \Drupal::service(ThemeSettingsProvider::class);
+  $palette = $settings->getSetting('palette', 'dxp') ?? 'steel';
   if (!isset(dxp_palettes()[$palette])) {
     $palette = 'steel';
   }
-  $switcher = (bool) (theme_get_setting('palette_switcher', 'dxp') ?? TRUE);
+  $switcher = (bool) ($settings->getSetting('palette_switcher', 'dxp') ?? TRUE);
 
   $variables['html_attributes']->setAttribute('data-palette', $palette);
 
@@ -72,7 +78,10 @@ function dxp_preprocess_html(array &$variables): void {
 function dxp_preprocess_page(array &$variables): void {
   // Node pages are Layout Builder pages: sections set their own width.
   // The search page has its own header band.
-  $variables['full_width'] = in_array(\Drupal::routeMatch()->getRouteName(), ['entity.node.canonical', 'view.search.page'], TRUE);
+  $variables['full_width'] = in_array(\Drupal::routeMatch()->getRouteName(), [
+    'entity.node.canonical',
+    'view.search.page',
+  ], TRUE);
 }
 
 /**
@@ -88,8 +97,8 @@ function dxp_preprocess_page_title(array &$variables): void {
     return;
   }
   $node = \Drupal::routeMatch()->getParameter('node');
-  if (\Drupal::routeMatch()->getRouteName() === 'entity.node.canonical' && $node instanceof \Drupal\node\NodeInterface
-    && in_array($node->bundle(), ['landing_page', 'equipment', 'chemical', 'spare_part', 'powder_paint'], TRUE)) {
+  if (\Drupal::routeMatch()->getRouteName() === 'entity.node.canonical' && $node instanceof
+  NodeInterface    && in_array($node->bundle(), ['landing_page', 'equipment', 'chemical', 'spare_part', 'powder_paint'], TRUE)) {
     $variables['title'] = NULL;
   }
 }
@@ -97,7 +106,7 @@ function dxp_preprocess_page_title(array &$variables): void {
 /**
  * Catalog texts set by the DHP «Каталог» block (BlockData::catalog()).
  */
-function _dxp_catalog(?\Drupal\views\ViewExecutable $view): ?array {
+function _dxp_catalog(?ViewExecutable $view): ?array {
   return $view?->element['#dxp_catalog'] ?? NULL;
 }
 
@@ -172,7 +181,15 @@ function dxp_form_views_exposed_form_alter(array &$form, FormStateInterface $for
     $form['sort_by']['#attributes']['class'][] = 'rounded-card border border-line bg-surface px-3 py-2';
   }
   if (isset($form['actions']['reset'])) {
-    $form['actions']['reset']['#attributes']['class'] = ['cursor-pointer', 'bg-transparent', 'p-0', 'text-sm', 'font-semibold', 'text-primary', 'hover:underline'];
+    $form['actions']['reset']['#attributes']['class'] = [
+      'cursor-pointer',
+      'bg-transparent',
+      'p-0',
+      'text-sm',
+      'font-semibold',
+      'text-primary',
+      'hover:underline',
+    ];
   }
 }
 
@@ -196,7 +213,11 @@ function dxp_preprocess_views_exposed_form(array &$variables): void {
   $variables['filters'] = [];
   foreach ($catalog['filters'] as $key => $filter) {
     if (isset($variables['form'][$key])) {
-      $variables['filters'][] = ['key' => $key, 'label' => $variables['form'][$key]['#title'] ?? '', 'hint' => $filter['hint'] ?? NULL];
+      $variables['filters'][] = [
+        'key' => $key,
+        'label' => $variables['form'][$key]['#title'] ?? '',
+        'hint' => $filter['hint'] ?? NULL,
+      ];
     }
   }
 }
@@ -210,8 +231,32 @@ function dxp_preprocess_bef_links(array &$variables): void {
     return;
   }
   $chip = $style === 'stack'
-    ? ['f-chip', 'shrink-0', 'cursor-pointer', 'rounded-card', 'border', 'border-line', 'bg-surface', 'px-3', 'py-2', 'text-left', 'text-sm', 'font-medium']
-    : ['f-chip', 'shrink-0', 'cursor-pointer', 'rounded-full', 'border', 'border-line', 'bg-surface', 'px-3', 'py-1.5', 'text-sm'];
+    ? [
+      'f-chip',
+      'shrink-0',
+      'cursor-pointer',
+      'rounded-card',
+      'border',
+      'border-line',
+      'bg-surface',
+      'px-3',
+      'py-2',
+      'text-left',
+      'text-sm',
+      'font-medium',
+    ]
+    : [
+      'f-chip',
+      'shrink-0',
+      'cursor-pointer',
+      'rounded-full',
+      'border',
+      'border-line',
+      'bg-surface',
+      'px-3',
+      'py-1.5',
+      'text-sm',
+    ];
   foreach ($variables['children'] ?? [] as $child) {
     if (isset($variables['element'][$child])) {
       $variables['element'][$child]['#attributes']['class'] = array_merge($variables['element'][$child]['#attributes']['class'] ?? [], $chip);
@@ -219,7 +264,7 @@ function dxp_preprocess_bef_links(array &$variables): void {
   }
   // Full class names: Tailwind keeps only classes it finds written out.
   $class = $style === 'stack' ? 'dxp-filter dxp-filter--stack' : 'dxp-filter dxp-filter--pills';
-  if ($variables['attributes'] instanceof \Drupal\Core\Template\Attribute) {
+  if ($variables['attributes'] instanceof Attribute) {
     $variables['attributes']->addClass($class);
   }
   else {

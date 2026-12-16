@@ -58,12 +58,24 @@ final class Lead extends ContentEntityBase {
       ->setDisplayOptions('view', ['label' => 'inline', 'type' => 'string']);
     $fields['name'] = $string('Ім’я', 120)->setRequired(TRUE);
     $fields['phone'] = $string('Телефон', 40)->setRequired(TRUE);
-    $fields['email'] = BaseFieldDefinition::create('email')->setLabel('Email')->setDisplayOptions('view', ['label' => 'inline', 'type' => 'basic_string']);
-    $fields['need'] = BaseFieldDefinition::create('list_string')->setLabel('Що потрібно')->setSetting('allowed_values', self::NEEDS)->setDisplayOptions('view', ['label' => 'inline', 'type' => 'list_default']);
+    $fields['email'] = BaseFieldDefinition::create('email')->setLabel('Email')->setDisplayOptions('view', [
+      'label' => 'inline',
+      'type' => 'basic_string',
+    ]);
+    $fields['need'] = BaseFieldDefinition::create('list_string')->setLabel('Що потрібно')->setSetting('allowed_values', self::NEEDS)->setDisplayOptions('view', [
+      'label' => 'inline',
+      'type' => 'list_default',
+    ]);
     $fields['product'] = $string('Товар', 255);
-    $fields['message'] = BaseFieldDefinition::create('string_long')->setLabel('Повідомлення')->setDisplayOptions('view', ['label' => 'above', 'type' => 'basic_string']);
+    $fields['message'] = BaseFieldDefinition::create('string_long')->setLabel('Повідомлення')->setDisplayOptions('view', [
+      'label' => 'above',
+      'type' => 'basic_string',
+    ]);
     $fields['page'] = $string('Сторінка', 512);
-    $fields['created'] = BaseFieldDefinition::create('created')->setLabel('Надіслано')->setDisplayOptions('view', ['label' => 'inline', 'type' => 'timestamp']);
+    $fields['created'] = BaseFieldDefinition::create('created')->setLabel('Надіслано')->setDisplayOptions('view', [
+      'label' => 'inline',
+      'type' => 'timestamp',
+    ]);
     return $fields;
   }
 

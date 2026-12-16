@@ -1,0 +1,20 @@
+parameters:
+  level: 5
+  paths:
+    - web/modules/custom
+    - web/themes/custom
+  excludePaths:
+    - */node_modules/*
+    - */dist/*
+  fileExtensions:
+    - php
+    - module
+    - inc
+    - install
+    - theme
+  ignoreErrors:
+    # Content scripts are included by ContentImporter and share its helper
+    # variables ($link, $media, $section, ...), which PHPStan cannot see.
+    -
+      identifier: variable.undefined
+      path: web/modules/custom/dhp_content/scripts/*

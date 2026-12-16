@@ -33,10 +33,10 @@ final class LeadForm extends FormBase {
   private const FLOOD_WINDOW = 3600;
 
   public function __construct(
-    private readonly FloodInterface $flood,
-    private readonly MailManagerInterface $mailManager,
-    private readonly PrivateKey $privateKey,
-    private readonly SiteData $siteData,
+    protected readonly FloodInterface $flood,
+    protected readonly MailManagerInterface $mailManager,
+    protected readonly PrivateKey $privateKey,
+    protected readonly SiteData $siteData,
   ) {}
 
   /**
@@ -47,12 +47,21 @@ final class LeadForm extends FormBase {
   }
 
   /**
-   * {@inheritdoc}
+   * Builds the lead form.
    *
+   * @param array $form
+   *   The form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
    * @param string $anchor
    *   Section anchor, used for the redirect after submit.
    * @param string|null $need
    *   Preselected «Що потрібно».
+   * @param string|null $product_name
+   *   Product the request is about (when not in the query).
+   *
+   * @return array
+   *   The form.
    */
   public function buildForm(array $form, FormStateInterface $form_state, string $anchor = 'request', ?string $need = NULL, ?string $product_name = NULL): array {
     $product = mb_substr(trim((string) $this->getRequest()->query->get('product', '')), 0, 255) ?: (string) $product_name;
@@ -60,9 +69,22 @@ final class LeadForm extends FormBase {
     $form['#cache']['contexts'][] = 'url.query_args:product';
     $form_state->set('anchor', $anchor);
 
-    $form['name'] = ['#type' => 'textfield', '#title' => $this->t('Ім’я'), '#required' => TRUE, '#maxlength' => 120, '#attributes' => ['autocomplete' => 'name', 'placeholder' => $this->t('Як до вас звертатися')]];
-    $form['phone'] = ['#type' => 'tel', '#title' => $this->t('Телефон'), '#required' => TRUE, '#maxlength' => 40, '#attributes' => ['autocomplete' => 'tel', 'placeholder' => '+380']];
-    // As in the prototype: "price and availability" for this page or product first, no "other".
+    $form['name'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Ім’я'),
+      '#required' => TRUE,
+      '#maxlength' => 120,
+      '#attributes' => ['autocomplete' => 'name', 'placeholder' => $this->t('Як до вас звертатися')],
+    ];
+    $form['phone'] = [
+      '#type' => 'tel',
+      '#title' => $this->t('Телефон'),
+      '#required' => TRUE,
+      '#maxlength' => 40,
+      '#attributes' => ['autocomplete' => 'tel', 'placeholder' => '+380'],
+    ];
+    // As in the prototype: "price and availability" for this page or product
+    // first, no "other".
     $options = array_diff_key(Lead::NEEDS, ['other' => TRUE]);
     $node = $this->getRouteMatch()->getParameter('node');
     $subject = $product ?: ($need && $node instanceof NodeInterface ? $node->label() : '');
@@ -73,15 +95,31 @@ final class LeadForm extends FormBase {
     else {
       unset($options['price']);
     }
-    $form['need'] = ['#type' => 'select', '#title' => $this->t('Що потрібно'), '#options' => $options, '#default_value' => $product ? 'price' : ($need ?: array_key_first($options))];
+    $form['need'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Що потрібно'),
+      '#options' => $options,
+      '#default_value' => $product ? 'price' : ($need ?: array_key_first($options)),
+    ];
     if ($product) {
-      // Shown in the "need" option already; kept for the lead record, not editable.
+      // Shown in the "need" option already; kept for the lead, not editable.
       $form['product'] = ['#type' => 'value', '#value' => $product];
     }
-    $form['message'] = ['#type' => 'textarea', '#title' => Markup::create($this->t('Деталі') . ' <span class="font-normal text-muted">' . $this->t('(необов’язково)') . '</span>'), '#rows' => 3, '#maxlength' => 2000, '#attributes' => ['placeholder' => $this->t('Метал, розміри деталей, обсяг на місяць, артикул')]];
+    $form['message'] = [
+      '#type' => 'textarea',
+      '#title' => Markup::create($this->t('Деталі') . ' <span class="font-normal text-muted">' . $this->t('(необов’язково)') . '</span>'),
+      '#rows' => 3,
+      '#maxlength' => 2000,
+      '#attributes' => ['placeholder' => $this->t('Метал, розміри деталей, обсяг на місяць, артикул')],
+    ];
 
     // Trap: hidden from people, filled in by bots.
-    $form['website'] = ['#type' => 'textfield', '#title' => 'Website', '#attributes' => ['tabindex' => '-1', 'autocomplete' => 'off'], '#wrapper_attributes' => ['class' => ['dhp-trap'], 'aria-hidden' => 'true']];
+    $form['website'] = [
+      '#type' => 'textfield',
+      '#title' => 'Website',
+      '#attributes' => ['tabindex' => '-1', 'autocomplete' => 'off'],
+      '#wrapper_attributes' => ['class' => ['dhp-trap'], 'aria-hidden' => 'true'],
+    ];
     $ts = (string) time();
     $form['ts'] = ['#type' => 'hidden', '#value' => $ts . '.' . $this->sign($ts)];
 

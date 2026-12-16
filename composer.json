@@ -120,6 +120,16 @@
         }
     },
     "require-dev": {
-        "drush/drush": "^13.6"
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "drupal/coder": "^8.3",
+        "drush/drush": "^13.6",
+        "mglaman/phpstan-drupal": "^2.5",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0"
+    },
+    "scripts": {
+        "phpcs": "phpcs",
+        "phpstan": "phpstan analyse --memory-limit=1G"
     }
 }

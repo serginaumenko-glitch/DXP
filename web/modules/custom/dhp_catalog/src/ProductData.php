@@ -8,6 +8,8 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Url;
 use Drupal\dhp_site\SiteData;
+use Drupal\file\FileInterface;
+use Drupal\image\Plugin\Field\FieldType\ImageItem;
 use Drupal\media\MediaInterface;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
@@ -25,17 +27,30 @@ final class ProductData {
   public const LINE_STEPS = ['Знежирення', 'Промивка', 'Фосфатування', 'Пасивація', 'Фарбування'];
 
   /**
-   * Per step of the line: what does it, its key parameter, and where the
-   * step links when no product is picked for it.
+   * Per step of the line: what does it, its key parameter and fallback link.
+   *
+   * The link is used when no product is picked for the step.
    */
   public const LINE_STEP_NOTES = [
     ['text' => 'Нейтральний знежирювач, STANDART', 'meta' => '45–55°C', 'url' => NULL],
-    ['text' => 'Контроль pH портативним pH-метром', 'meta' => 'вода', 'url' => '/chemistry#process',
-      'note' => 'Між хімічними ваннами — промивка водою. Контролюйте pH та якість води портативними приладами з нашого каталогу: pH-метр AZ-86021, тестер AZ86031.'],
+    [
+      'text' => 'Контроль pH портативним pH-метром',
+      'meta' => 'вода',
+      'url' => '/chemistry#process',
+      'note' => 'Між хімічними ваннами — промивка водою. Контролюйте pH та якість води портативними приладами з нашого каталогу: pH-метр AZ-86021, тестер AZ86031.',
+    ],
     ['text' => 'FLUTEC 2100 або FLUTEC 659', 'meta' => '0,4–1,0 г/м²', 'url' => NULL],
     ['text' => 'Безпромивна або FLUTEC-NANO', 'meta' => 'No-Rinse', 'url' => NULL],
-    ['text' => 'OptiFlex Pro та порошкові фарби', 'meta' => '180–200°C', 'url' => '/gema-equipment',
-      'card' => ['title' => 'Обладнання Gema та порошкові фарби', 'text' => 'Полімеризація 180–200°C, 10–15 хв', 'url' => '/gema-equipment']],
+    [
+      'text' => 'OptiFlex Pro та порошкові фарби',
+      'meta' => '180–200°C',
+      'url' => '/gema-equipment',
+      'card' => [
+        'title' => 'Обладнання Gema та порошкові фарби',
+        'text' => 'Полімеризація 180–200°C, 10–15 хв',
+        'url' => '/gema-equipment',
+      ],
+    ],
   ];
 
   /**
@@ -63,44 +78,62 @@ final class ProductData {
     $cache->addCacheableDependency($node);
     $url = $node->toUrl()->toString();
     return match ($node->bundle()) {
-      'equipment' => ['component' => 'dxp:product-card', 'props' => [
-        'url' => $url,
-        'title' => $node->label(),
-        'subtitle' => $this->str($node, 'field_subtitle'),
-        'image' => $this->images($node, 'field_gallery', 'large', $cache)[0]['src'] ?? NULL,
-        'origin' => 'Gema · CH',
-        'badge' => $this->listLabel($node, 'field_badge'),
-        'specs' => array_slice($this->specRows($node, 'field_key_specs'), 0, 3),
-        'request_url' => $this->requestUrl($node),
-      ]],
-      'spare_part' => ['component' => 'dxp:part-card', 'props' => [
-        'url' => $url,
-        'title' => $node->label(),
-        'article' => $this->str($node, 'field_article'),
-        'type' => $this->termLabel($node, 'field_part_type', $cache),
-        'compatibility' => $this->str($node, 'field_compatibility_text'),
-        'image' => $this->images($node, 'field_image', 'medium', $cache)[0]['src'] ?? NULL,
-        'request_url' => $this->requestUrl($node),
-      ]],
-      'chemical' => ['component' => 'dxp:chemical-card', 'props' => [
-        'url' => $url,
-        'code' => $node->label(),
-        'process' => $this->termLabel($node, 'field_process', $cache),
-        'title' => $this->str($node, 'field_subtitle') ?: $node->label(),
-        'text' => $this->firstParagraph($node),
-        'metals' => $this->metals($node, $cache),
-        'methods' => implode(' · ', $this->termLabels($node, 'field_application', $cache)),
-      ]],
-      'powder_paint' => $node->get('field_featured')->value ? ['component' => 'dxp:paint-card', 'props' => $this->paintCard($node, $cache)] : ['component' => 'dxp:ral-chip', 'props' => [
-        'code' => 'RAL ' . $this->str($node, 'field_ral_code'),
-        'name' => $node->label(),
-        'hex' => $this->str($node, 'field_hex') ?: NULL,
-      ]],
-      default => ['component' => 'dxp:ral-chip', 'props' => [
-        'code' => 'RAL ' . $this->str($node, 'field_ral_code'),
-        'name' => $node->label(),
-        'hex' => $this->str($node, 'field_hex') ?: NULL,
-      ]],
+      'equipment' => [
+        'component' => 'dxp:product-card',
+        'props' => [
+          'url' => $url,
+          'title' => $node->label(),
+          'subtitle' => $this->str($node, 'field_subtitle'),
+          'image' => $this->images($node, 'field_gallery', 'large', $cache)[0]['src'] ?? NULL,
+          'origin' => 'Gema · CH',
+          'badge' => $this->listLabel($node, 'field_badge'),
+          'specs' => array_slice($this->specRows($node, 'field_key_specs'), 0, 3),
+          'request_url' => $this->requestUrl($node),
+        ],
+      ],
+      'spare_part' => [
+        'component' => 'dxp:part-card',
+        'props' => [
+          'url' => $url,
+          'title' => $node->label(),
+          'article' => $this->str($node, 'field_article'),
+          'type' => $this->termLabel($node, 'field_part_type', $cache),
+          'compatibility' => $this->str($node, 'field_compatibility_text'),
+          'image' => $this->images($node, 'field_image', 'medium', $cache)[0]['src'] ?? NULL,
+          'request_url' => $this->requestUrl($node),
+        ],
+      ],
+      'chemical' => [
+        'component' => 'dxp:chemical-card',
+        'props' => [
+          'url' => $url,
+          'code' => $node->label(),
+          'process' => $this->termLabel($node, 'field_process', $cache),
+          'title' => $this->str($node, 'field_subtitle') ?: $node->label(),
+          'text' => $this->firstParagraph($node),
+          'metals' => $this->metals($node, $cache),
+          'methods' => implode(' · ', $this->termLabels($node, 'field_application', $cache)),
+        ],
+      ],
+      'powder_paint' => $node->get('field_featured')->value ? [
+        'component' => 'dxp:paint-card',
+        'props' => $this->paintCard($node, $cache),
+      ] : [
+        'component' => 'dxp:ral-chip',
+        'props' => [
+          'code' => 'RAL ' . $this->str($node, 'field_ral_code'),
+          'name' => $node->label(),
+          'hex' => $this->str($node, 'field_hex') ?: NULL,
+        ],
+      ],
+      default => [
+        'component' => 'dxp:ral-chip',
+        'props' => [
+          'code' => 'RAL ' . $this->str($node, 'field_ral_code'),
+          'name' => $node->label(),
+          'hex' => $this->str($node, 'field_hex') ?: NULL,
+        ],
+      ],
     };
   }
 
@@ -138,7 +171,10 @@ final class ProductData {
     [$hub_title, $hub_url] = self::HUBS[$node->bundle()] ?? ['', ''];
     $contacts = $this->siteData->contacts($cache);
     $props = [
-      'breadcrumb' => [['title' => 'Головна', 'url' => Url::fromRoute('<front>')->toString()], ['title' => $hub_title, 'url' => $hub_url]],
+      'breadcrumb' => [
+        ['title' => 'Головна', 'url' => Url::fromRoute('<front>')->toString()],
+        ['title' => $hub_title, 'url' => $hub_url],
+      ],
       'title' => $node->label(),
       'subtitle' => $this->str($node, 'field_subtitle'),
       'summary' => $this->str($node, 'field_summary'),
@@ -158,7 +194,10 @@ final class ProductData {
         $category = $this->term($node, 'field_category', $cache);
         $props['eyebrow'] = $category?->label() ?? '';
         if ($category) {
-          $props['breadcrumb'][] = ['title' => $category->label(), 'url' => '/equipment-catalog?category=' . TermSlug::of($category)];
+          $props['breadcrumb'][] = [
+            'title' => $category->label(),
+            'url' => '/equipment-catalog?category=' . TermSlug::of($category),
+          ];
         }
         $props['images'] = $this->images($node, 'field_gallery', 'wide', $cache, 'medium');
         $props['origin'] = 'Gema · Швейцарія';
@@ -175,7 +214,10 @@ final class ProductData {
         $direction = $this->term($node, 'field_direction', $cache);
         $props['eyebrow'] = $this->termLabel($node, 'field_process', $cache) ?: ($direction?->label() ?? '');
         if ($direction) {
-          $props['breadcrumb'][] = ['title' => $direction->label(), 'url' => '/chemistry-catalog?direction=' . TermSlug::of($direction)];
+          $props['breadcrumb'][] = [
+            'title' => $direction->label(),
+            'url' => '/chemistry-catalog?direction=' . TermSlug::of($direction),
+          ];
         }
         $props['images'] = $this->images($node, 'field_image', 'wide', $cache);
         $props['specs'] = array_values(array_filter([
@@ -218,7 +260,11 @@ final class ProductData {
         // Compact layout: one square photo, the spec table beside it.
         $props['variant'] = 'part';
         $props['spec_rows'] = $this->specs($node, $cache);
-        $props['breadcrumb'] = [['title' => 'Головна', 'url' => Url::fromRoute('<front>')->toString()], ['title' => 'Обладнання Gema', 'url' => '/gema-equipment'], ['title' => 'Запчастини', 'url' => '/equipment-catalog?category=zapchastini']];
+        $props['breadcrumb'] = [
+          ['title' => 'Головна', 'url' => Url::fromRoute('<front>')->toString()],
+          ['title' => 'Обладнання Gema', 'url' => '/gema-equipment'],
+          ['title' => 'Запчастини', 'url' => '/equipment-catalog?category=zapchastini'],
+        ];
         break;
     }
     return $props;
@@ -235,20 +281,29 @@ final class ProductData {
     $lists = [];
     foreach (['field_applications' => 'Сфери застосування', 'field_recommendations' => 'Рекомендації щодо використання'] as $field => $heading) {
       if ($node->hasField($field) && !$node->get($field)->isEmpty()) {
-        // "Lead. Text": a short first sentence is shown bold, as in the prototype.
+        // "Lead. Text": a short first sentence is shown bold (prototype).
         $items = array_map(function (string $item): array {
           $parts = explode('. ', $item, 2);
-          return count($parts) === 2 && mb_strlen($parts[0]) <= 40 ? ['lead' => $parts[0] . '.', 'text' => $parts[1]] : ['lead' => '', 'text' => $item];
+          return count($parts) === 2 && mb_strlen($parts[0]) <= 40 ? ['lead' => $parts[0] . '.', 'text' => $parts[1]] : [
+            'lead' => '',
+            'text' => $item,
+          ];
         }, array_column($node->get($field)->getValue(), 'value'));
         $lists[] = ['heading' => $heading, 'items' => $items];
       }
     }
     foreach ($this->paragraphs($node, 'field_extra_sections', $cache) as $p) {
-      $lists[] = ['heading' => (string) $p->get('field_heading')->value, 'items' => array_column($p->get('field_bullets')->getValue(), 'value')];
+      $lists[] = [
+        'heading' => (string) $p->get('field_heading')->value,
+        'items' => array_column($p->get('field_bullets')->getValue(), 'value'),
+      ];
     }
     $benefits = [];
     foreach ($this->paragraphs($node, 'field_benefits', $cache) as $p) {
-      $benefits[] = ['lead' => (string) $p->get('field_feature_lead')->value, 'text' => (string) $p->get('field_text')->value];
+      $benefits[] = [
+        'lead' => (string) $p->get('field_feature_lead')->value,
+        'text' => (string) $p->get('field_text')->value,
+      ];
     }
     $props = [
       'paragraphs' => $this->splitParagraphs($this->str($node, 'field_lead')),
@@ -256,7 +311,8 @@ final class ProductData {
       'lists' => $lists,
       'tip' => $this->str($node, 'field_tip'),
       'tip_accent' => $node->bundle() === 'chemical',
-      'tip_label' => match ($node->bundle()) { 'chemical' => 'Технологічна порада', 'equipment' => 'Порада для професіоналів', default => 'Порада технолога' },
+      'tip_label' => match ($node->bundle()) {'chemical' => 'Технологічна порада', 'equipment' => 'Порада для професіоналів', default => 'Порада технолога'
+      },
     ];
     return ($props['paragraphs'] || $benefits || $lists || $props['tip']) ? $props : NULL;
   }
@@ -284,7 +340,9 @@ final class ProductData {
         ['label' => 'Процес', 'value' => $this->termLabel($node, 'field_process', $cache)],
         ['label' => 'Метали', 'value' => implode(', ', $this->termLabels($node, 'field_metals', $cache))],
         ['label' => 'Нанесення', 'value' => implode(' · ', $this->termLabels($node, 'field_application', $cache))],
-      ], fn($r) => $r['value'] !== '')), $this->specRows($node, 'field_params'), [['label' => 'Виробник', 'value' => 'Дніпрохімпром, Україна']]),
+      ], fn($r) => $r['value'] !== '')), $this->specRows($node, 'field_params'), [
+        ['label' => 'Виробник', 'value' => 'Дніпрохімпром, Україна'],
+      ]),
       'spare_part' => array_values(array_filter([
         ['label' => 'Виробник', 'value' => 'Gema Switzerland GmbH'],
         ['label' => 'Артикул', 'value' => $this->str($node, 'field_article')],
@@ -339,7 +397,10 @@ final class ProductData {
    */
   public static function relatedFields(string $bundle): array {
     return match ($bundle) {
-      'equipment' => ['field_compatible_parts' => ['compatible-parts', 'Сумісні запчастини'], 'field_related' => ['similar', 'Схожі моделі']],
+      'equipment' => [
+        'field_compatible_parts' => ['compatible-parts', 'Сумісні запчастини'],
+        'field_related' => ['similar', 'Схожі моделі'],
+      ],
       'chemical' => ['field_works_with' => ['works-with', 'Працює разом з']],
       'spare_part' => ['field_compatible_equipment' => ['compatible-equipment', 'Для якого обладнання']],
       default => [],
@@ -371,14 +432,21 @@ final class ProductData {
 
       case 'spare_part':
         $props += ['kind' => 'Запчастини'];
-        $props['text'] = implode(' · ', array_filter(['арт. ' . $this->str($node, 'field_article'), $this->str($node, 'field_compatibility_text')], fn($v) => trim($v) !== 'арт.' && $v !== ''));
+        $props['text'] = implode(' · ', array_filter([
+          'арт. ' . $this->str($node, 'field_article'),
+          $this->str($node, 'field_compatibility_text'),
+        ], fn($v) => trim($v) !== 'арт.' && $v !== ''));
         $props['image'] = $this->images($node, 'field_image', 'thumbnail', $cache)[0]['src'] ?? NULL;
         break;
 
       default:
         $props += ['kind' => 'Фарби'];
         $paint = $this->paintCard($node, $cache);
-        $props['text'] = implode(' · ', array_filter([$paint['ral'], $paint['finish'], $paint['price'] ? $paint['price'] . ' ' . $paint['unit'] : '']));
+        $props['text'] = implode(' · ', array_filter([
+          $paint['ral'],
+          $paint['finish'],
+          $paint['price'] ? $paint['price'] . ' ' . $paint['unit'] : '',
+        ]));
         $props['image'] = $paint['image'];
     }
     return $props;
@@ -395,12 +463,15 @@ final class ProductData {
     $ids = $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(TRUE)
       ->condition('type', 'powder_paint')->condition('status', 1)->condition('nid', $node->id(), '<>')
       ->sort('title')->range(0, $limit)->execute();
-    return array_map(fn(NodeInterface $n) => ['component' => 'dxp:ral-chip', 'props' => [
-      'code' => 'RAL ' . $this->str($n, 'field_ral_code'),
-      'name' => $n->label(),
-      'hex' => $this->str($n, 'field_hex') ?: NULL,
-      'url' => $n->toUrl()->toString(),
-    ]], array_values($this->entityTypeManager->getStorage('node')->loadMultiple($ids)));
+    return array_map(fn(NodeInterface $n) => [
+      'component' => 'dxp:ral-chip',
+      'props' => [
+        'code' => 'RAL ' . $this->str($n, 'field_ral_code'),
+        'name' => $n->label(),
+        'hex' => $this->str($n, 'field_hex') ?: NULL,
+        'url' => $n->toUrl()->toString(),
+      ],
+    ], array_values($this->entityTypeManager->getStorage('node')->loadMultiple($ids)));
   }
 
   /**
@@ -418,12 +489,15 @@ final class ProductData {
   }
 
   /**
-   * "See all" link for a related section: {title, url}, or NULL.
+   * The "See all" link for a related section: {title, url}, or NULL.
    */
   public function relatedLink(NodeInterface $node, string $field, CacheableMetadata $cache): ?array {
     return match ($field) {
       'field_compatible_parts' => ['title' => 'Усі запчастини', 'url' => '/equipment-catalog?category=zapchastini'],
-      'field_related' => ($category = $this->term($node, 'field_category', $cache)) ? ['title' => 'Усі в розділі', 'url' => '/equipment-catalog?category=' . TermSlug::of($category)] : NULL,
+      'field_related' => ($category = $this->term($node, 'field_category', $cache)) ? [
+        'title' => 'Усі в розділі',
+        'url' => '/equipment-catalog?category=' . TermSlug::of($category),
+      ] : NULL,
       default => NULL,
     };
   }
@@ -483,8 +557,8 @@ final class ProductData {
       }
       $cache->addCacheableDependency($media);
       $item = $media->get('field_media_image')->first();
-      $file = $item?->entity;
-      if (!$file) {
+      $file = $item instanceof ImageItem ? $item->entity : NULL;
+      if (!$file instanceof FileInterface) {
         continue;
       }
       $uri = $file->getFileUri();

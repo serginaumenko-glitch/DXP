@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\dhp_site\Hook;
 
+use Drupal\Core\Entity\EntityFormInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Form\FormStateInterface;
@@ -120,7 +121,8 @@ final class DhpSiteHooks {
    */
   #[Hook('form_menu_link_content_form_alter')]
   public function menuLinkContentFormAlter(array &$form, FormStateInterface $form_state): void {
-    $entity = $form_state->getFormObject()->getEntity();
+    $form_object = $form_state->getFormObject();
+    $entity = $form_object instanceof EntityFormInterface ? $form_object->getEntity() : NULL;
     if (!$entity instanceof MenuLinkContentInterface) {
       return;
     }

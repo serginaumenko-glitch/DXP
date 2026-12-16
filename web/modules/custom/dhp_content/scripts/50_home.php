@@ -1,5 +1,10 @@
 <?php
-// Rebuilds the homepage layout from home.php (the prototype homepage).
+
+/**
+ * @file
+ * Rebuilds the homepage layout from home.php (the prototype homepage).
+ */
+
 // Keeps the node (ID, alias, front page); replaces its Layout Builder blocks.
 use Drupal\node\Entity\Node;
 
@@ -19,7 +24,10 @@ $node->save();
 $recordUsage($node);
 
 // Short description for the homepage paint card (only when empty).
-foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'powder_paint', 'field_ral_code' => '9005']) as $paint) {
+foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties([
+  'type' => 'powder_paint',
+  'field_ral_code' => '9005',
+]) as $paint) {
   if ($paint->get('field_subtitle')->isEmpty()) {
     $paint->set('field_subtitle', 'Матова муарова фактура з ефектом «наждачки». Для зовнішніх і внутрішніх робіт.')->save();
     echo "RAL 9005: short description set\n";
@@ -30,7 +38,7 @@ foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['ty
 // page's process line (same revision, the layout keeps its reference).
 $chem = \Drupal::service('path_alias.manager')->getPathByAlias('/chemistry');
 if (preg_match('#^/node/(\d+)$#', $chem, $m) && ($chem_node = Node::load($m[1]))) {
-  foreach ($chem_node->get('layout_builder__layout')->getSections() as $s) {
+  foreach ($layoutSections($chem_node) as $s) {
     foreach ($s->getComponents() as $c) {
       $rid = $c->get('configuration')['block_revision_id'] ?? NULL;
       if ($c->getPluginId() === 'inline_block:process_line' && $rid && ($block = \Drupal::entityTypeManager()->getStorage('block_content')->loadRevision($rid)) && $block->get('field_anchor')->isEmpty()) {

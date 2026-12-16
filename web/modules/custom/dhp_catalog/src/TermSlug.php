@@ -28,20 +28,26 @@ final class TermSlug {
   }
 
   /**
+   * Per-request cache of map(), keyed by vocabulary.
+   *
+   * @var array<string, array<int, string>>
+   */
+  private static array $map = [];
+
+  /**
    * Slugs of a vocabulary, keyed by term ID.
    *
    * @return array<int, string>
    *   Slugs.
    */
   public static function map(string $vid): array {
-    $map = &drupal_static(__METHOD__, []);
-    if (!isset($map[$vid])) {
-      $map[$vid] = [];
+    if (!isset(self::$map[$vid])) {
+      self::$map[$vid] = [];
       foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => $vid]) as $term) {
-        $map[$vid][(int) $term->id()] = self::of($term);
+        self::$map[$vid][(int) $term->id()] = self::of($term);
       }
     }
-    return $map[$vid];
+    return self::$map[$vid];
   }
 
   /**

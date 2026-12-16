@@ -4,7 +4,9 @@
  * @file
  * Fails if any editor entity has a formatted (HTML) text field.
  *
- * Usage (CI or locally): ddev exec dr php:script /var/www/html/web/modules/custom/dhp_catalog/scripts/check_no_rich_text.php
+ * Usage (CI or locally), from the project root:
+ * ddev drush php:script
+ * web/modules/custom/dhp_catalog/scripts/check_no_rich_text.php.
  */
 
 use Drupal\dhp_catalog\Hook\DhpCatalogHooks;

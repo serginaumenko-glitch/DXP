@@ -42,7 +42,7 @@ final class DhpCatalogHooks {
    */
   #[Hook('entity_bundle_field_info_alter')]
   public function entityBundleFieldInfoAlter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
-    foreach ($fields as $name => $field) {
+    foreach ($fields as $field) {
       if ($field instanceof FieldConfigInterface && ($max = $field->getThirdPartySetting('dhp_catalog', 'max_length'))) {
         $field->addPropertyConstraints('value', ['Length' => ['max' => (int) $max]]);
       }

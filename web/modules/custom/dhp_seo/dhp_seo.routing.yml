@@ -3,4 +3,5 @@ dhp_seo.sitemap:
   defaults:
     _controller: '\Drupal\dhp_seo\Controller\SitemapController'
   requirements:
+    # Public: the sitemap is meant for search engines.
     _access: 'TRUE'
