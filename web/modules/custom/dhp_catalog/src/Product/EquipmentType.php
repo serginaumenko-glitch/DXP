@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Drupal\dhp_catalog\Product;
 
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\dhp_catalog\CatalogUrl;
 use Drupal\dhp_catalog\TermSlug;
-use Drupal\dhp_leads\LeadForms;
 use Drupal\dhp_site\FieldReader;
+use Drupal\dhp_site\LeadForms;
 use Drupal\dhp_site\SiteData;
-use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\node\NodeInterface;
 
 /**

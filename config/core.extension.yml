@@ -17,7 +17,6 @@ module:
   dhp_blocks: 0
   dhp_catalog: 0
   dhp_content: 0
-  dhp_leads: 0
   dhp_seo: 0
   dhp_site: 0
   dynamic_page_cache: 0

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Drupal\dhp_leads;
+namespace Drupal\dhp_site;
 
 use Drupal\Core\DependencyInjection\ClassResolverInterface;
 use Drupal\Core\Form\FormBuilderInterface;
-use Drupal\dhp_leads\Form\LeadForm;
+use Drupal\dhp_site\Form\LeadForm;
 
 /**
  * Builds lead forms with a form ID of their own per anchor.
@@ -35,9 +35,9 @@ final class LeadForms {
    * @return array<string|int, mixed>
    *   The form.
    */
-  public function build(string $anchor = 'request', ?string $need = NULL, ?string $product_name = NULL): array {
+  public function build(string $anchor = SiteData::REQUEST_ANCHOR, ?string $need = NULL, ?string $product_name = NULL): array {
     $form = $this->classResolver->getInstanceFromDefinition(LeadForm::class);
-    return $this->formBuilder->getForm($form->forAnchor($anchor), $anchor, $need, $product_name);
+    return $this->formBuilder->getForm($form->forAnchor($anchor), $need, $product_name);
   }
 
 }

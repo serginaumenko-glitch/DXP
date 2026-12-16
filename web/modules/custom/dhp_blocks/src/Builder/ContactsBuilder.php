@@ -7,7 +7,7 @@ namespace Drupal\dhp_blocks\Builder;
 use Drupal\block_content\BlockContentInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\dhp_blocks\BlockFields;
-use Drupal\dhp_leads\LeadForms;
+use Drupal\dhp_site\LeadForms;
 use Drupal\dhp_site\SiteData;
 
 /**

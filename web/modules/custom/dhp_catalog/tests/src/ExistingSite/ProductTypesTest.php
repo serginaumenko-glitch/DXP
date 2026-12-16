@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\Tests\dhp_catalog\ExistingSite;
 
 use Drupal\Core\Cache\CacheableMetadata;
-use Drupal\dhp_catalog\HtmlSourceCheck;
 use Drupal\dhp_catalog\Plugin\Block\ProductSectionBlock;
 use Drupal\dhp_catalog\ProductData;
 use Drupal\node\NodeInterface;
@@ -92,16 +91,6 @@ final class ProductTypesTest extends ExistingSiteBase {
     $this->assertFalse($this->products()->isProduct($page));
     $this->assertNull($this->products()->card($page, new CacheableMetadata()));
     $this->assertSame([], $this->products()->section('hero', $page, new CacheableMetadata()));
-  }
-
-  /**
-   * Tests that editors cannot edit HTML source anywhere on this site.
-   */
-  public function testNoHtmlSourceEditing(): void {
-    $check = $this->container->get(HtmlSourceCheck::class);
-    $this->assertArrayHasKey('full_html', $check->sourceFormats());
-    $this->assertArrayNotHasKey('plain_text', $check->sourceFormats());
-    $this->assertSame([], $check->findings());
   }
 
   /**

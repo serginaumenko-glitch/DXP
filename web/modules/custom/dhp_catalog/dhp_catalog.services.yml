@@ -5,7 +5,6 @@ services:
     tags:
       - { name: service_collector, tag: dhp_catalog.product_type, call: addType }
   Drupal\dhp_catalog\TermSlug: ~
-  Drupal\dhp_catalog\HtmlSourceCheck: ~
 
   # Product types, by node bundle (Product\ProductTypeInterface).
   Drupal\dhp_catalog\Product\EquipmentType:

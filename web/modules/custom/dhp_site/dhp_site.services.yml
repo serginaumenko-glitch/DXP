@@ -3,3 +3,4 @@ services:
     autowire: true
   Drupal\dhp_site\SiteData: ~
   Drupal\dhp_site\FieldReader: ~
+  Drupal\dhp_site\LeadForms: ~

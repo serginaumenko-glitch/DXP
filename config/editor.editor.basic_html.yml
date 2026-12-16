@@ -26,8 +26,6 @@ settings:
       - '|'
       - heading
       - code
-      - '|'
-      - sourceEditing
   plugins:
     ckeditor5_heading:
       enabled_headings:
@@ -44,19 +42,6 @@ settings:
         startIndex: true
         styles: true
       multiBlock: true
-    ckeditor5_sourceEditing:
-      allowed_tags:
-        - '<a hreflang>'
-        - '<blockquote cite>'
-        - '<cite>'
-        - '<dd>'
-        - '<dl>'
-        - '<dt>'
-        - '<h2 id>'
-        - '<h3 id>'
-        - '<h4 id>'
-        - '<h5 id>'
-        - '<h6 id>'
 image_upload:
   status: true
   scheme: public

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\dhp_leads\Unit;
+namespace Drupal\Tests\dhp_site\Unit;
 
-use Drupal\dhp_leads\Form\LeadForm;
+use Drupal\dhp_site\Form\LeadForm;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\Group;
  * Tests that lead forms get one form ID per anchor.
  */
 #[CoversClass(LeadForm::class)]
-#[Group('dhp_leads')]
+#[Group('dhp_site')]
 final class LeadFormIdTest extends UnitTestCase {
 
   /**

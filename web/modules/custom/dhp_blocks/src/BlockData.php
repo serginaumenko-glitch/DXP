@@ -77,7 +77,9 @@ final class BlockData {
         '#slots' => ['content' => $content],
       ];
     }
-    $cache->applyTo($content);
+    // Add to the cacheability the builder's output carries (e.g. a view's
+    // cache contexts), never replace it.
+    CacheableMetadata::createFromRenderArray($content)->merge($cache)->applyTo($content);
     return $content;
   }
 

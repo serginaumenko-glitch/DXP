@@ -2,17 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Drupal\dhp_leads;
+namespace Drupal\dhp_site;
 
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\EntityListBuilder;
+use Drupal\dhp_site\Entity\Lead;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Admin list of leads, newest first.
+ * Admin list of leads (/admin/content/leads), newest first.
  */
 final class LeadListBuilder extends EntityListBuilder {
 
@@ -56,13 +57,15 @@ final class LeadListBuilder extends EntityListBuilder {
    * {@inheritdoc}
    */
   public function buildRow(EntityInterface $entity): array {
-    /** @var \Drupal\dhp_leads\Entity\Lead $entity */
+    if (!$entity instanceof Lead) {
+      return parent::buildRow($entity);
+    }
     return [
-      'created' => $this->dateFormatter->format((int) $entity->get('created')->value, 'short'),
+      'created' => $this->dateFormatter->format((int) $entity->value('created'), 'short'),
       'name' => $entity->toLink(),
-      'phone' => $entity->get('phone')->value,
-      'need' => $entity->get('need')->value ? ($entity::NEEDS[$entity->get('need')->value] ?? '') : '',
-      'product' => $entity->get('product')->value,
+      'phone' => $entity->value('phone'),
+      'need' => $entity->needLabel(),
+      'product' => $entity->value('product'),
     ] + parent::buildRow($entity);
   }
 

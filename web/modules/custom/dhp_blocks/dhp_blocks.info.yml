@@ -14,5 +14,4 @@ dependencies:
   - drupal:taxonomy
   - drupal:views
   - dhp_catalog:dhp_catalog
-  - dhp_leads:dhp_leads
   - dhp_site:dhp_site

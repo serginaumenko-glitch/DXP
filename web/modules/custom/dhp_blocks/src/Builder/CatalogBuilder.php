@@ -65,7 +65,14 @@ final class CatalogBuilder extends BlockBuilderBase {
     // The block ID travels as an (unused) argument: Views sends it back with
     // AJAX requests, and settings() rebuilds the texts from it.
     $this->settings($view, $block, $cache);
-    return $view->executeDisplay(self::DISPLAY, [(string) $block->id()]) ?? [];
+    $build = $view->executeDisplay(self::DISPLAY, [(string) $block->id()]) ?? [];
+    // When the exposed form fails validation (e.g. ?sort_by=unknown), Views
+    // aborts and returns output without the display's cache contexts
+    // (url.query_args): that output would be cached for every URL.
+    CacheableMetadata::createFromRenderArray($build)
+      ->merge($view->display_handler->getCacheMetadata())
+      ->applyTo($build);
+    return $build;
   }
 
   /**

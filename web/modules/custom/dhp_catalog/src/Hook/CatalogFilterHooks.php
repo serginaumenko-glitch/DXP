@@ -17,9 +17,12 @@ use Symfony\Component\HttpFoundation\RequestStack;
 final class CatalogFilterHooks {
 
   /**
-   * Filter chips that link with slugs: query key => vocabulary.
+   * Exposed taxonomy filters of the views built in this request.
+   *
+   * @var array<string, string>
+   *   Filter identifier => vocabulary.
    */
-  private const SLUG_FILTERS = ['category' => 'equipment_category', 'direction' => 'chem_direction'];
+  private array $filters = [];
 
   public function __construct(
     private readonly TermSlug $termSlug,
@@ -27,42 +30,48 @@ final class CatalogFilterHooks {
   ) {}
 
   /**
-   * Implements hook_views_pre_view(): catalog filters accept term slugs.
+   * Implements hook_views_pre_view(): readable, forgiving catalog filters.
    *
-   * Menu links use readable URLs (?category=ruchni-ustanovki,
-   * ?direction=galvanika); the exposed filters need term IDs. Applies to
-   * every exposed taxonomy filter.
+   * Links use readable URLs (?category=ruchni-ustanovki, ?metal=alyuminiy);
+   * the exposed filters need term IDs. Applies to every exposed taxonomy
+   * filter; term IDs still work.
+   *
+   * A value no filter or sort option matches (?metal=, ?sort_by=x, an old
+   * or mistyped link) is dropped: the list shows unfiltered, in the default
+   * order. Left in, it fails the exposed form's validation and Views aborts
+   * with an empty list and an error.
    */
   #[Hook('views_pre_view')]
   public function viewsPreView(ViewExecutable $view, string $display_id, array &$args): void {
-    // Exposed taxonomy filters of the display: identifier => vocabulary.
-    $map = [];
-    foreach ($view->getHandlers('filter', $display_id) as $filter) {
-      if (!empty($filter['exposed']) && !empty($filter['vid']) && !empty($filter['expose']['identifier'])) {
-        $map[$filter['expose']['identifier']] = $filter['vid'];
-      }
-    }
-    if (!$map) {
-      return;
-    }
     $input = $view->getExposedInput();
-    $changed = FALSE;
-    foreach ($map as $key => $vid) {
-      if (empty($input[$key]) || ctype_digit($input[$key])) {
+    $drop = [];
+    foreach ($view->getHandlers('filter', $display_id) as $filter) {
+      $key = $filter['expose']['identifier'] ?? '';
+      if (empty($filter['exposed']) || empty($filter['vid']) || $key === '') {
         continue;
       }
-      $changed = TRUE;
-      $tid = $this->termSlug->find($vid, $input[$key]);
-      if ($tid) {
+      // The filter chips of this view link with slugs too.
+      $this->filters[$key] = $filter['vid'];
+      // «All» is the filter's «any» value.
+      if (!array_key_exists($key, $input) || $input[$key] === 'All') {
+        continue;
+      }
+      $tid = $this->termId($filter['vid'], $input[$key]);
+      if ($tid === NULL) {
+        $drop[] = $key;
+      }
+      elseif ($input[$key] !== (string) $tid) {
         $input[$key] = (string) $tid;
       }
-      else {
-        // Unknown slug (old or mistyped link): show the unfiltered list.
-        unset($input[$key]);
-        $this->requestStack->getCurrentRequest()?->query->remove($key);
-      }
     }
-    if ($changed) {
+    if (isset($input['sort_by']) && !in_array($input['sort_by'], $this->sortKeys($view, $display_id), TRUE)) {
+      $drop[] = 'sort_by';
+    }
+    foreach ($drop as $key) {
+      unset($input[$key]);
+      $this->requestStack->getCurrentRequest()?->query->remove($key);
+    }
+    if ($input !== $view->getExposedInput()) {
       $view->setExposedInput($input);
     }
   }
@@ -70,12 +79,16 @@ final class CatalogFilterHooks {
   /**
    * Implements hook_preprocess_HOOK() for bef_links.
    *
-   * Filter chips link to readable URLs: ?category=ruchni-ustanovki instead
-   * of ?category=1 (slugs are turned back into IDs in viewsPreView()).
+   * Filter chips link to readable URLs: ?metal=alyuminiy instead of
+   * ?metal=37, for every exposed taxonomy filter of the view (collected in
+   * viewsPreView(), which turns the slugs back into IDs).
    */
   #[Hook('preprocess_bef_links', order: Order::Last)]
   public function preprocessBefLinks(array &$variables): void {
-    $slugs = array_map($this->termSlug->map(...), self::SLUG_FILTERS);
+    if (!$this->filters) {
+      return;
+    }
+    $slugs = array_map($this->termSlug->map(...), $this->filters);
     foreach ($variables['links'] ?? [] as $value => $link) {
       $url = $link['#attributes']['data-url'] ?? NULL;
       if (!is_string($url) || !str_contains($url, '?')) {
@@ -95,6 +108,43 @@ final class CatalogFilterHooks {
         $variables['element'][$value]['#attributes']['data-url'] = $new;
       }
     }
+  }
+
+  /**
+   * The ?sort_by= values of the display's exposed sorts.
+   *
+   * @return list<string>
+   *   Sort keys.
+   */
+  private function sortKeys(ViewExecutable $view, string $display_id): array {
+    $keys = [];
+    foreach ($view->getHandlers('sort', $display_id) as $id => $sort) {
+      if (!empty($sort['exposed'])) {
+        $keys[] = (string) ($sort['expose']['field_identifier'] ?? $id);
+      }
+    }
+    return $keys;
+  }
+
+  /**
+   * The term of a vocabulary a filter value names: its ID or its slug.
+   *
+   * @param string $vid
+   *   The vocabulary.
+   * @param mixed $value
+   *   The filter value from the request.
+   *
+   * @return int|null
+   *   The term ID, NULL when the value names no term of the vocabulary.
+   */
+  private function termId(string $vid, mixed $value): ?int {
+    if (!is_string($value) || $value === '') {
+      return NULL;
+    }
+    if (ctype_digit($value)) {
+      return isset($this->termSlug->map($vid)[(int) $value]) ? (int) $value : NULL;
+    }
+    return $this->termSlug->find($vid, $value);
   }
 
   /**

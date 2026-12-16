@@ -1,6 +1,6 @@
 name: 'DHP Site'
 type: module
-description: 'Site-wide settings for the DHP site: contacts, header and footer blocks, main menu extras.'
+description: 'Site-wide parts of the DHP site: contacts, header and footer, layouts, the lead form and its submissions (Заявки).'
 package: DHP
 core_version_requirement: ^11.5 || ^12
 dependencies:
@@ -11,5 +11,6 @@ dependencies:
   - drupal:media
   - drupal:menu_link_content
   - drupal:node
+  - drupal:options
   - drupal:taxonomy
 configure: dhp_site.contacts
