@@ -50,6 +50,7 @@ $page('Обладнання Gema', '/gema-equipment', [
       'field_heading' => 'Яку OptiFlex Pro обрати',
       'field_intro' => 'Головна різниця між моделями — звідки установка забирає порошок. Від цього залежить швидкість зміни кольору і те, скільки порошку йде в роботу за зміну.',
       'field_tip' => 'Якщо змінюєте колір більше 3–4 разів на день, обирайте забір з коробки — B або Q.',
+      'field_nodes' => $nodes('equipment', $comparisonModels()),
       'field_background' => 'surface',
     ],
   ],

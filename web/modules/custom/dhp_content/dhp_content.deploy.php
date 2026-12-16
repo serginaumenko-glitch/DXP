@@ -6,6 +6,11 @@
  *
  * Run with `drush deploy` after config import. Every step skips what
  * already exists, so it is safe on sites that have content.
+ *
+ * Drush runs deploy hooks in alphabetical order, but the steps depend on
+ * each other in the order of this file. On a fresh site initial_content
+ * therefore runs every later step itself, in order (_dhp_content_steps()); the
+ * hooks then skip. Sites that ran the hooks one by one are not affected.
  */
 
 declare(strict_types=1);
@@ -25,13 +30,23 @@ function dhp_content_deploy_initial_content(): string {
   require $dir . '/20_menus_blocks.php';
   echo implode("\n", \Drupal::service(ContentImporter::class)->import()), "\n";
   require $dir . '/40_pages.php';
-  return trim((string) ob_get_clean());
+  $log = [trim((string) ob_get_clean())];
+  // A fresh site: the later steps, in order (see the file docblock).
+  $state = \Drupal::state();
+  foreach (_dhp_content_steps() as $step) {
+    $log[] = "$step:\n" . $step();
+    $state->set('dhp_content.steps_done', [...$state->get('dhp_content.steps_done', []), $step]);
+  }
+  return implode("\n", $log);
 }
 
 /**
  * Homepage: rebuild its layout to match the prototype homepage.
  */
 function dhp_content_deploy_home_prototype(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   ob_start();
   require __DIR__ . '/scripts/50_home.php';
   return trim((string) ob_get_clean());
@@ -41,6 +56,9 @@ function dhp_content_deploy_home_prototype(): string {
  * Catalogs as landing pages: the «Каталог» block replaces the view pages.
  */
 function dhp_content_deploy_catalog_pages(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   ob_start();
   require __DIR__ . '/scripts/60_catalogs.php';
   return trim((string) ob_get_clean());
@@ -50,6 +68,9 @@ function dhp_content_deploy_catalog_pages(): string {
  * Mega menu thumbnails for the Обладнання Gema categories.
  */
 function dhp_content_deploy_menu_images(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   ob_start();
   require __DIR__ . '/scripts/70_menu_images.php';
   return trim((string) ob_get_clean());
@@ -59,6 +80,9 @@ function dhp_content_deploy_menu_images(): string {
  * «Порошкові фарби» as in the prototype; catalog CTA in the main section.
  */
 function dhp_content_deploy_powder_paints_prototype(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   ob_start();
   require __DIR__ . '/scripts/80_paints.php';
   return trim(ob_get_clean());
@@ -68,6 +92,9 @@ function dhp_content_deploy_powder_paints_prototype(): string {
  * «Хімія» as in the prototype: detailed process line, large metal tiles.
  */
 function dhp_content_deploy_chemistry_prototype(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   ob_start();
   require __DIR__ . '/scripts/90_chemistry.php';
   return trim(ob_get_clean());
@@ -77,6 +104,9 @@ function dhp_content_deploy_chemistry_prototype(): string {
  * The preparation line as one library block, shared by /chemistry and /home.
  */
 function dhp_content_deploy_library_line(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   ob_start();
   require __DIR__ . '/scripts/95_library_line.php';
   return trim(ob_get_clean());
@@ -89,6 +119,9 @@ function dhp_content_deploy_library_line(): string {
  * OptiSpray AP01 Прикладний насос…» becomes «Прикладний насос…».
  */
 function dhp_content_deploy_placeholder_text(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   $log = [];
   $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => ['equipment', 'spare_part']]);
   foreach ($nodes as $node) {
@@ -117,6 +150,9 @@ function dhp_content_deploy_placeholder_text(): string {
  * config import, so the new pathauto patterns and view paths are in place.
  */
 function dhp_content_deploy_english_urls(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   $etm = \Drupal::entityTypeManager();
   $log = [];
 
@@ -242,6 +278,9 @@ function dhp_content_deploy_english_urls(): string {
  * or English) to TermSlug. Runs after english_urls.
  */
 function dhp_content_deploy_term_slugs(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
   $old = [
     'category' => [
       'Ручні установки' => ['ruchni-ustanovky', 'manual'],
@@ -305,4 +344,68 @@ function dhp_content_deploy_term_slugs(): string {
     $log[] = "$et: $count updated";
   }
   return implode("\n", $log);
+}
+
+/**
+ * «Яку OptiFlex Pro обрати»: the comparison table lists the OptiFlex models.
+ *
+ * The block was created without them, so it rendered nothing.
+ */
+function dhp_content_deploy_comparison_models(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
+  $etm = \Drupal::entityTypeManager();
+  $data = json_decode((string) file_get_contents(__DIR__ . '/content/products.json'), TRUE, flags: JSON_THROW_ON_ERROR);
+  $models = [];
+  foreach (array_column(array_slice($data['comparison'] ?? [], 1), 0) as $title) {
+    $found = $etm->getStorage('node')->loadByProperties(['type' => 'equipment', 'title' => $title]);
+    if ($found) {
+      $models[] = ['target_id' => (int) reset($found)->id()];
+    }
+  }
+  $log = [];
+  foreach ($etm->getStorage('block_content')->loadByProperties(['type' => 'comparison']) as $block) {
+    if ($block->get('field_nodes')->isEmpty()) {
+      $block->set('field_nodes', $models);
+      $block->save();
+      $log[] = "«{$block->label()}»: " . count($models) . ' models';
+    }
+  }
+  return $log ? implode("\n", $log) : 'Nothing to fill';
+}
+
+/**
+ * Why a step must not run now, NULL when it may.
+ *
+ * On a fresh site Drush calls some steps before initial_content (alphabetical
+ * order): they wait for it, it runs them. Afterwards their own hooks skip.
+ */
+function _dhp_content_skip(string $step): ?string {
+  if (in_array($step, \Drupal::state()->get('dhp_content.steps_done', []), TRUE)) {
+    return 'Already run by initial_content.';
+  }
+  $has_pages = \Drupal::entityQuery('node')->accessCheck(FALSE)->condition('type', 'landing_page')->range(0, 1)->execute();
+  return $has_pages ? NULL : 'No content yet: initial_content runs this step.';
+}
+
+/**
+ * The steps after initial_content, in the order they must run.
+ *
+ * @return list<callable-string>
+ *   Deploy hook function names.
+ */
+function _dhp_content_steps(): array {
+  return [
+    'dhp_content_deploy_home_prototype',
+    'dhp_content_deploy_catalog_pages',
+    'dhp_content_deploy_menu_images',
+    'dhp_content_deploy_powder_paints_prototype',
+    'dhp_content_deploy_chemistry_prototype',
+    'dhp_content_deploy_library_line',
+    'dhp_content_deploy_placeholder_text',
+    'dhp_content_deploy_english_urls',
+    'dhp_content_deploy_term_slugs',
+    'dhp_content_deploy_comparison_models',
+  ];
 }

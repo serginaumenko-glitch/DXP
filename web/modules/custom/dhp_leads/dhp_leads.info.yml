@@ -1,7 +1,0 @@
-name: 'DHP Leads (obsolete)'
-type: module
-description: 'Obsolete: the lead form and Заявки are now part of DHP Site. dhp_site_post_update_merge_dhp_leads() uninstalls this module; delete this folder once every environment has run it.'
-package: DHP
-core_version_requirement: ^11.5 || ^12
-dependencies:
-  - dhp_site:dhp_site

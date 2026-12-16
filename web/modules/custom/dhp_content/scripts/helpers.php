@@ -47,6 +47,12 @@ $media = function (string $file, string $alt): ?int {
 };
 
 // Node IDs by bundle and title, in the given order (missing titles skipped).
+// The models of the comparison table («Яку OptiFlex Pro обрати»).
+$comparisonModels = function (): array {
+  $data = json_decode((string) file_get_contents(dirname(__DIR__) . '/content/products.json'), TRUE, flags: JSON_THROW_ON_ERROR);
+  return array_column(array_slice($data['comparison'] ?? [], 1), 0);
+};
+
 $nodes = function (string $bundle, array $titles): array {
   $storage = \Drupal::entityTypeManager()->getStorage('node');
   $ids = [];

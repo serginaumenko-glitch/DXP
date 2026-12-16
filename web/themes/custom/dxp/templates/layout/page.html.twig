@@ -9,22 +9,36 @@
  *
  * Variables added in dxp_preprocess_page():
  * - full_width: TRUE on node pages.
+ * - auth_page: TRUE on the log in, password reset and registration pages.
+ * - error_page: the dxp:error-page component on 403/404 pages, else NULL.
  */
 #}
 <div class="flex min-h-screen flex-col">
   {# The header and footer components render their own <header>/<footer>. #}
   {{ page.header }}
 
-  {% if page.breadcrumb or page.highlighted %}
+  {# User form pages show messages (highlighted) in the card, by the form. #}
+  {% set top_highlighted = auth_page ? null : page.highlighted %}
+  {% if page.breadcrumb or top_highlighted %}
     <div class="wrap w-full">
       {{ page.breadcrumb }}
-      {{ page.highlighted }}
+      {{ top_highlighted }}
     </div>
   {% endif %}
 
   <main id="main-content" class="flex-1" tabindex="-1">
-    {% if full_width %}
+    {% if error_page %}
+      {# Replaces the core «Запитувану сторінку не знайдено» text and title. #}
+      {{ error_page }}
+    {% elseif full_width %}
       {{ page.content }}
+    {% elseif auth_page %}
+      <div class="wrap py-12 sm:py-20">
+        <div class="dxp-auth">
+          {{ page.highlighted }}
+          {{ page.content }}
+        </div>
+      </div>
     {% else %}
       <div class="wrap py-10">
         {{ page.content }}

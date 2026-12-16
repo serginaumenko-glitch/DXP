@@ -20,8 +20,12 @@ use Drupal\menu_link_content\Entity\MenuLinkContent;
   ->save();
 echo "Site name and slogan set\n";
 
-// The core "Головна" link is not part of the design.
-\Drupal::service('plugin.manager.menu.link')->updateDefinition('standard.front_page', ['enabled' => FALSE]);
+// The Standard profile's "Головна" link is not part of the design (sites
+// installed with Minimal do not have it).
+$menu_links = \Drupal::service('plugin.manager.menu.link');
+if ($menu_links->hasDefinition('standard.front_page')) {
+  $menu_links->updateDefinition('standard.front_page', ['enabled' => FALSE]);
+}
 
 $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
 if ($storage->loadByProperties(['menu_name' => 'main']) || $storage->loadByProperties(['menu_name' => 'footer'])) {

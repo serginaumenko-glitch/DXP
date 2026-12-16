@@ -13,6 +13,10 @@ use Drupal\views\ViewExecutable;
 use Drupal\node\NodeInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Menu\MenuTreeParameters;
+use Drupal\Core\Url;
+use Drupal\dhp_site\SiteData;
 
 /**
  * Palettes defined in src/css/tokens.css, keyed by data-palette value.
@@ -76,12 +80,93 @@ function dxp_preprocess_html(array &$variables): void {
  * Implements hook_preprocess_HOOK() for page.html.twig.
  */
 function dxp_preprocess_page(array &$variables): void {
+  $route = \Drupal::routeMatch()->getRouteName();
   // Node pages are Layout Builder pages: sections set their own width.
   // The search page has its own header band.
-  $variables['full_width'] = in_array(\Drupal::routeMatch()->getRouteName(), [
+  $variables['full_width'] = in_array($route, [
     'entity.node.canonical',
     'view.search.page',
   ], TRUE);
+  // Log in, password reset and registration: a narrow centred card.
+  $variables['auth_page'] = in_array($route, [
+    'user.login',
+    'user.pass',
+    'user.register',
+    'user.reset',
+    'user.reset.form',
+  ], TRUE);
+  // 403/404 (core error routes): the dxp:error-page component.
+  $code = ['system.403' => 403, 'system.404' => 404][$route] ?? NULL;
+  $variables['error_page'] = $code ? _dxp_error_page($code) : NULL;
+}
+
+/**
+ * The 403/404 page: message, actions and the main menu sections.
+ */
+function _dxp_error_page(int $code): array {
+  $cache = (new CacheableMetadata())->addCacheTags(['config:system.menu.main']);
+  $home = ['title' => t('На головну'), 'url' => Url::fromRoute('<front>')->toString()];
+  $consult = ['title' => t('Консультація'), 'url' => SiteData::requestUrl()];
+  $props = ['code' => $code, 'search_url' => NULL];
+  if ($code === 404) {
+    $props += [
+      'title' => t('Сторінку не знайдено'),
+      'lead' => t('Можливо, посилання застаріло або сторінку перенесли. Знайдіть потрібне в каталозі або оберіть розділ нижче.'),
+      'actions' => [['primary' => TRUE] + $home, $consult],
+    ];
+    if (\Drupal::service('router.route_provider')->getRoutesByNames(['view.search.page'])) {
+      $props['search_url'] = Url::fromRoute('view.search.page')->toString();
+    }
+  }
+  else {
+    $cache->addCacheContexts(['user.roles:authenticated']);
+    // The 403 subrequest carries the requested page as ?destination.
+    $login = Url::fromRoute('user.login', [], ['query' => \Drupal::destination()->getAsArray()]);
+    $props += \Drupal::currentUser()->isAnonymous() ? [
+      'title' => t('Потрібно увійти'),
+      'lead' => t('Ця сторінка доступна лише після входу на сайт.'),
+      'actions' => [['title' => t('Увійти'), 'url' => $login->toString(), 'primary' => TRUE], $home],
+    ] : [
+      'title' => t('Немає доступу'),
+      'lead' => t('Ваш обліковий запис не має прав на перегляд цієї сторінки.'),
+      'actions' => [['primary' => TRUE] + $home, $consult],
+    ];
+  }
+  $props['links'] = _dxp_menu_sections($cache);
+  $build = ['#type' => 'component', '#component' => 'dxp:error-page', '#props' => $props];
+  $cache->applyTo($build);
+  return $build;
+}
+
+/**
+ * Top-level main menu links, each with its first submenu titles as a hint.
+ *
+ * @return list<array{title: string, url: string, text: string}>
+ *   Links the current user may open.
+ */
+function _dxp_menu_sections(CacheableMetadata $cache): array {
+  $tree = \Drupal::menuTree();
+  $parameters = (new MenuTreeParameters())->setMaxDepth(2)->onlyEnabledLinks();
+  $elements = $tree->transform($tree->load('main', $parameters), [
+    ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+    ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+  ]);
+  $links = [];
+  foreach ($elements as $element) {
+    if ($element->access) {
+      $cache->addCacheableDependency($element->access);
+    }
+    if (!$element->access?->isAllowed()) {
+      continue;
+    }
+    $children = array_filter($element->subtree, fn($child) => $child->access?->isAllowed());
+    $links[] = [
+      'title' => (string) $element->link->getTitle(),
+      'url' => $element->link->getUrlObject()->toString(),
+      'text' => implode(' · ', array_map(fn($child) => (string) $child->link->getTitle(), array_slice($children, 0, 3))),
+    ];
+  }
+  return $links;
 }
 
 /**

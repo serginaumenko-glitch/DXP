@@ -1,0 +1,27 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Error page'
+status: stable
+description: '403/404 page: big status code, H1, lead, catalog search, actions and links to the site sections.'
+props:
+  type: object
+  properties:
+    code:
+      type: integer
+      description: 'HTTP status code (403, 404).'
+    title:
+      type: string
+    lead:
+      type: [string, "null"]
+    search_url:
+      type: [string, "null"]
+      description: 'Search page URL; NULL hides the search box.'
+    actions:
+      type: array
+      description: 'Buttons: {title, url, primary}.'
+      items:
+        type: object
+    links:
+      type: array
+      description: 'Site sections: {title, url, text}.'
+      items:
+        type: object
