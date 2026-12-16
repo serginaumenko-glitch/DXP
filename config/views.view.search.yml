@@ -39,15 +39,7 @@ display:
       cache:
         type: search_api_tag
         options: {  }
-      empty:
-        empty:
-          id: empty
-          table: views
-          field: area_text_custom
-          plugin_id: text_custom
-          empty: true
-          content: '<div class="rounded-card border border-line bg-surface p-10 text-center"><p class="font-display text-xl font-semibold">Нічого не знайдено</p><p class="mt-2 text-muted">Спробуйте код препарату, модель або артикул: FLUTEC, OptiFlex, 1010752, пасивація, RAL 9005.</p></div>'
-          tokenize: false
+      empty: {  }
       sorts:
         search_api_relevance:
           id: search_api_relevance
@@ -70,7 +62,7 @@ display:
             identifier: keys
             required: false
             remember: false
-            placeholder: 'FLUTEC, OptiFlex, 1010752, пасивація, RAL 9005'
+            placeholder: 'Назва, код препарату або артикул'
           parse_mode: terms
           min_length: 2
           fields: {  }
@@ -88,27 +80,21 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--3'
+          class: 'grid list-none gap-3 p-0'
       row:
         type: search_api
         options:
           view_modes:
             'entity:node':
-              chemical: card
-              equipment: card
-              powder_paint: card
-              spare_part: card
+              chemical: search_result
+              equipment: search_result
+              powder_paint: search_result
+              spare_part: search_result
       query:
         type: search_api_query
         options: {  }
       css_class: 'dxp-catalog dxp-search'
-      header:
-        result:
-          id: result
-          table: views
-          field: result
-          plugin_id: result
-          content: '<h2 class="sr-only">Результати</h2><p class="text-sm text-muted">Знайдено: @total</p>'
+      header: {  }
       display_extenders: {  }
     cache_metadata:
       max-age: -1

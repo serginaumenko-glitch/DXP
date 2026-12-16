@@ -1,0 +1,17 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Search result'
+status: stable
+description: 'Compact search result row: thumbnail (or kind tile), kind, title, one line of text.'
+props:
+  type: object
+  properties:
+    url:
+      type: string
+    kind:
+      type: string
+    title:
+      type: string
+    text:
+      type: [string, "null"]
+    image:
+      type: [string, "null"]

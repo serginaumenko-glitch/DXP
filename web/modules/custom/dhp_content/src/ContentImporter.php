@@ -135,6 +135,7 @@ final class ContentImporter {
       $series = current(array_filter(self::SERIES, fn($s) => str_contains($e['title'], $s))) ?: NULL;
       $images = array_unique(array_filter(array_merge([$e['img']], $d['detail_imgs'] ?? $e['detail_imgs'] ?? [])));
       $node->set('field_subtitle', $e['subtitle']);
+      $node->set('field_summary', self::equipmentSummary($e));
       $node->set('field_category', $this->term('equipment_category', self::CATEGORY[$e['cat']] ?? 'Компоненти'));
       $node->set('field_powder_intake', $intake ? $this->term('powder_intake', self::INTAKE[$intake]) : NULL);
       $node->set('field_series', $series ? $this->term('equipment_series', $series) : NULL);
@@ -170,6 +171,7 @@ final class ContentImporter {
       $node = $this->node('chemical', ['title' => $c['code']], $c['code']);
       $lists = $this->splitLists($d['lists'] ?? [], 'Рекомендації щодо використання');
       $node->set('field_subtitle', $c['title']);
+      $node->set('field_summary', $c['text'] ?? '');
       $node->set('field_direction', $this->term('chem_direction', self::DIRECTION[$c['group']] ?? 'Підготовка під фарбування'));
       $node->set('field_process', $c['process'] ? $this->term('chem_process', $c['process']) : NULL);
       $node->set('field_metals', array_map(fn($m) => $this->term('metal', NULL, self::METAL[$m] ?? $m), $c['metals']));
@@ -304,6 +306,20 @@ final class ContentImporter {
    */
   private function path(string $relative): string {
     return DRUPAL_ROOT . '/' . $this->moduleList->getPath('dhp_content') . '/' . $relative;
+  }
+
+
+  /**
+   * The hero summary of an equipment item: the prototype's hero paragraph
+   * that is neither the subtitle nor the price note.
+   */
+  public static function equipmentSummary(array $e): string {
+    foreach ($e['detail']['hero_ps'] ?? [] as $p) {
+      if ($p !== $e['subtitle'] && !str_starts_with($p, 'Ціна залежить')) {
+        return $p;
+      }
+    }
+    return '';
   }
 
 }

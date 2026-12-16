@@ -5,6 +5,8 @@ description: 'Product description: paragraphs, key benefits (bold lead + text), 
 props:
   type: object
   properties:
+    tip_accent:
+      type: [boolean, "null"]
     paragraphs:
       type: array
       items:

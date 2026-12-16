@@ -5,6 +5,8 @@ description: 'Colour swatch with RAL code and name.'
 props:
   type: object
   properties:
+    url:
+      type: [string, "null"]
     code:
       type: [string, "null"]
     name:

@@ -7,10 +7,13 @@
     {% endif %}
     {% for list in lists %}
       <h3>{{ list.heading }}</h3>
-      <ul>{% for item in list.items %}<li>{{ item }}</li>{% endfor %}</ul>
+      <ul>{% for item in list.items %}<li>{% if item.text is defined %}{% if item.lead %}<strong>{{ item.lead }}</strong> {% endif %}{{ item.text }}{% else %}{{ item }}{% endif %}</li>{% endfor %}</ul>
     {% endfor %}
   </div>
   {% if tip %}
-    <div class="max-w-[68ch]">{{ include('dxp:callout', { label: tip_label, text: tip }, with_context = false) }}</div>
+    <blockquote class="max-w-[68ch] rounded-card bg-surface p-6 {{ tip_accent ? 'border-l-4 border-accent' : 'border border-line' }}">
+      <p class="eyebrow text-primary">{{ tip_label }}</p>
+      <p class="mt-3 text-lg leading-relaxed">{{ tip }}</p>
+    </blockquote>
   {% endif %}
 </div>

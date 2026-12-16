@@ -1,0 +1,44 @@
+uuid: 21405a8b-09f4-4765-a880-417ac4eaedf3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_result
+    - field.field.node.chemical.field_application
+    - field.field.node.chemical.field_benefits
+    - field.field.node.chemical.field_direction
+    - field.field.node.chemical.field_extra_sections
+    - field.field.node.chemical.field_image
+    - field.field.node.chemical.field_lead
+    - field.field.node.chemical.field_metals
+    - field.field.node.chemical.field_params
+    - field.field.node.chemical.field_process
+    - field.field.node.chemical.field_recommendations
+    - field.field.node.chemical.field_subtitle
+    - field.field.node.chemical.field_summary
+    - field.field.node.chemical.field_tip
+    - field.field.node.chemical.field_works_with
+    - node.type.chemical
+id: node.chemical.search_result
+targetEntityType: node
+bundle: chemical
+mode: search_result
+content: {  }
+hidden:
+  field_application: true
+  field_benefits: true
+  field_direction: true
+  field_extra_sections: true
+  field_image: true
+  field_lead: true
+  field_metals: true
+  field_params: true
+  field_process: true
+  field_recommendations: true
+  field_subtitle: true
+  field_summary: true
+  field_tip: true
+  field_works_with: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

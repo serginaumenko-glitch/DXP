@@ -1,4 +1,41 @@
-<section{% if id %} id="{{ id }}"{% endif %} class="wrap scroll-mt-40 py-8 lg:py-10">
-  {% if title %}<h2 class="mb-6 font-display text-2xl font-semibold">{{ title }}</h2>{% endif %}
-  {% block content %}{% endblock %}
-</section>
+{#
+  inline: inside the main column (no wrap, spacing between sections).
+  band: surface (full-width tinted band) | plain (same, white) | form (lead form card) | top (no bottom padding) | none.
+#}
+{% set head %}
+  {% if title %}
+    <div class="flex flex-wrap items-end justify-between gap-3 {{ band == 'surface' ? 'gap-4' }}">
+      {% if band in ['surface', 'plain'] %}
+        <div class="max-w-2xl">
+          {% if eyebrow %}<p class="eyebrow text-muted">{{ eyebrow }}</p>{% endif %}
+          <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight">{{ title }}</h2>
+        </div>
+      {% else %}
+        <h2 class="font-display text-2xl font-semibold">{{ title }}</h2>
+      {% endif %}
+      {% if link.url %}<a href="{{ link.url }}" class="text-sm font-semibold text-primary hover:underline">{{ link.title }} →</a>{% endif %}
+    </div>
+  {% endif %}
+{% endset %}
+{% if inline %}
+  <section{% if id %} id="{{ id }}"{% endif %} class="scroll-mt-40 mt-14 first:mt-0">
+    {{ head }}
+    <div class="mt-4">{% block content %}{% endblock %}</div>
+  </section>
+{% elseif band in ['surface', 'plain'] %}
+  <section{% if id %} id="{{ id }}"{% endif %} class="scroll-mt-40{{ band == 'surface' ? ' border-t border-line bg-surface' }}">
+    <div class="wrap py-14">
+      {{ head }}
+      <div class="mt-8">{{ block('content') }}</div>
+    </div>
+  </section>
+{% elseif band == 'top' %}
+  <section{% if id %} id="{{ id }}"{% endif %} class="scroll-mt-40 wrap w-full pt-12">{{ block('content') }}</section>
+{% elseif band == 'form' %}
+  <section{% if id %} id="{{ id }}"{% endif %} class="scroll-mt-40 wrap w-full py-16">{{ block('content') }}</section>
+{% else %}
+  <section{% if id %} id="{{ id }}"{% endif %} class="wrap w-full scroll-mt-40 py-8 lg:py-10">
+    {% if title %}<h2 class="mb-6 font-display text-2xl font-semibold">{{ title }}</h2>{% endif %}
+    {{ block('content') }}
+  </section>
+{% endif %}

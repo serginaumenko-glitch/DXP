@@ -15,6 +15,7 @@ dependencies:
     - field.field.node.chemical.field_process
     - field.field.node.chemical.field_recommendations
     - field.field.node.chemical.field_subtitle
+    - field.field.node.chemical.field_summary
     - field.field.node.chemical.field_tip
     - field.field.node.chemical.field_works_with
     - node.type.chemical
@@ -42,6 +43,7 @@ hidden:
   field_process: true
   field_recommendations: true
   field_subtitle: true
+  field_summary: true
   field_tip: true
   field_works_with: true
   langcode: true

@@ -54,8 +54,8 @@ final class LeadForm extends FormBase {
    * @param string|null $need
    *   Preselected «Що потрібно».
    */
-  public function buildForm(array $form, FormStateInterface $form_state, string $anchor = 'request', ?string $need = NULL): array {
-    $product = mb_substr(trim((string) $this->getRequest()->query->get('product', '')), 0, 255);
+  public function buildForm(array $form, FormStateInterface $form_state, string $anchor = 'request', ?string $need = NULL, ?string $product_name = NULL): array {
+    $product = mb_substr(trim((string) $this->getRequest()->query->get('product', '')), 0, 255) ?: (string) $product_name;
     $form['#attributes']['class'][] = 'dhp-lead-form';
     $form['#cache']['contexts'][] = 'url.query_args:product';
     $form_state->set('anchor', $anchor);
@@ -75,7 +75,8 @@ final class LeadForm extends FormBase {
     }
     $form['need'] = ['#type' => 'select', '#title' => $this->t('Що потрібно'), '#options' => $options, '#default_value' => $product ? 'price' : ($need ?: array_key_first($options))];
     if ($product) {
-      $form['product'] = ['#type' => 'textfield', '#title' => $this->t('Товар'), '#default_value' => $product, '#maxlength' => 255];
+      // Shown in the "need" option already; kept for the lead record, not editable.
+      $form['product'] = ['#type' => 'value', '#value' => $product];
     }
     $form['message'] = ['#type' => 'textarea', '#title' => Markup::create($this->t('Деталі') . ' <span class="font-normal text-muted">' . $this->t('(необов’язково)') . '</span>'), '#rows' => 3, '#maxlength' => 2000, '#attributes' => ['placeholder' => $this->t('Метал, розміри деталей, обсяг на місяць, артикул')]];
 

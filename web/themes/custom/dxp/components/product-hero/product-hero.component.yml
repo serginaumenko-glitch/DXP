@@ -5,6 +5,28 @@ description: 'Top of a product page: breadcrumb, gallery, eyebrow, H1, subtitle,
 props:
   type: object
   properties:
+    code:
+      type: [string, "null"]
+    hex:
+      type: [string, "null"]
+    bullets:
+      type: [array, "null"]
+    price:
+      type: [string, "null"]
+    summary:
+      type: [string, "null"]
+    direction:
+      type: [string, "null"]
+    metals:
+      type: [array, "null"]
+    application:
+      type: [string, "null"]
+    variant:
+      type: [string, "null"]
+    spec_rows:
+      type: [array, "null"]
+    services:
+      type: [array, "null"]
     breadcrumb:
       type: array
       items:

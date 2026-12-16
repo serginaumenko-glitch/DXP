@@ -1,0 +1,19 @@
+uuid: c5e87bfa-abd2-4d1b-bd9e-88ef0f436b66
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_summary
+    - node.type.chemical
+id: node.chemical.field_summary
+field_name: field_summary
+entity_type: node
+bundle: chemical
+label: 'Короткий опис'
+description: 'Одне речення під підзаголовком у верхній частині сторінки.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

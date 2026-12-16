@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * Search page (view "search"), as in the prototype: header band with the
+ * search box and example queries, then a list of compact result rows.
+ *
+ * keys: the search text; total: number of results (dxp_preprocess_views_view).
+ */
+#}
+{% set examples = ['FLUTEC', 'OptiFlex', '1010752', 'пасивація', 'RAL 9005'] %}
+<div{{ attributes.addClass(dom_id ? 'js-view-dom-id-' ~ dom_id) }}>
+  <section class="border-b border-line bg-surface">
+    <div class="wrap py-10">
+      <nav aria-label="{{ 'Навігаційний ланцюжок'|t }}" class="text-sm text-muted">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li><a href="{{ path('<front>') }}" class="hover:text-ink">{{ 'Головна'|t }}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><span class="text-ink" aria-current="page">{{ 'Пошук'|t }}</span></li>
+        </ol>
+      </nav>
+      <h1 class="mt-6 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{{ 'Пошук по каталогу'|t }}</h1>
+      <div class="mt-6 max-w-2xl">
+        {{ exposed }}
+        <div class="mt-3 flex flex-wrap gap-2 text-sm">
+          <span class="text-muted">{{ 'Наприклад:'|t }}</span>
+          {% for example in examples %}
+            <a href="{{ path('view.search.page', {}, {query: {keys: example}}) }}" class="rounded-full border border-line px-3 py-1 hover:border-ink">{{ example }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap py-10">
+    <p class="text-sm text-muted" aria-live="polite">
+      {% if not keys %}
+        {{ 'Введіть запит або оберіть приклад.'|t }}
+      {% elseif total %}
+        {{ 'Знайдено:'|t }} {{ total }}
+      {% else %}
+        {{ 'Нічого не знайдено за запитом «@keys». Спробуйте інше слово або зверніться до нас.'|t({'@keys': keys}) }}
+      {% endif %}
+    </p>
+    {% if keys and total %}
+      <div class="mt-4">{{ rows }}</div>
+      {{ pager }}
+    {% endif %}
+  </section>
+</div>

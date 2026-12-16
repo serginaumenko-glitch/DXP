@@ -8,5 +8,6 @@ dependencies:
   - drupal:node
   - drupal:taxonomy
   - dhp_site:dhp_site
+  - dhp_leads:dhp_leads
   - drupal:layout_builder
   - pathauto:pathauto

@@ -71,7 +71,8 @@ function dxp_preprocess_html(array &$variables): void {
  */
 function dxp_preprocess_page(array &$variables): void {
   // Node pages are Layout Builder pages: sections set their own width.
-  $variables['full_width'] = \Drupal::routeMatch()->getRouteName() === 'entity.node.canonical';
+  // The search page has its own header band.
+  $variables['full_width'] = in_array(\Drupal::routeMatch()->getRouteName(), ['entity.node.canonical', 'view.search.page'], TRUE);
 }
 
 /**
@@ -82,9 +83,13 @@ function dxp_preprocess_page(array &$variables): void {
  */
 function dxp_preprocess_page_title(array &$variables): void {
   $variables['#cache']['contexts'][] = 'route';
+  if (\Drupal::routeMatch()->getRouteName() === 'view.search.page') {
+    $variables['title'] = NULL;
+    return;
+  }
   $node = \Drupal::routeMatch()->getParameter('node');
   if (\Drupal::routeMatch()->getRouteName() === 'entity.node.canonical' && $node instanceof \Drupal\node\NodeInterface
-    && in_array($node->bundle(), ['landing_page', 'equipment', 'chemical', 'spare_part'], TRUE)) {
+    && in_array($node->bundle(), ['landing_page', 'equipment', 'chemical', 'spare_part', 'powder_paint'], TRUE)) {
     $variables['title'] = NULL;
   }
 }
@@ -109,6 +114,10 @@ function dxp_theme_suggestions_views_view_alter(array &$suggestions, array $vari
  * Implements hook_preprocess_HOOK() for views_view: catalog header data.
  */
 function dxp_preprocess_views_view(array &$variables): void {
+  if ($variables['view']->id() === 'search') {
+    $variables['keys'] = trim((string) ($variables['view']->getExposedInput()['keys'] ?? ''));
+    $variables['total'] = (int) ($variables['view']->total_rows ?? count($variables['view']->result));
+  }
   if ($catalog = _dxp_catalog($variables['view'])) {
     $variables['catalog'] = $catalog + ['total' => (int) ($variables['view']->total_rows ?? count($variables['view']->result))];
   }
@@ -121,6 +130,17 @@ function dxp_preprocess_views_view(array &$variables): void {
  * readable names, metals show their symbol, chips get their style.
  */
 function dxp_form_views_exposed_form_alter(array &$form, FormStateInterface $form_state): void {
+  // Search page: one large field with a magnifier, Enter submits.
+  if ($form_state->get('view')?->id() === 'search' && isset($form['keys'])) {
+    $form['#attributes']['class'][] = 'dxp-search-form';
+    $form['#attributes']['role'] = 'search';
+    $form['keys']['#title_display'] = 'invisible';
+    $form['keys']['#type'] = 'search';
+    $form['keys']['#attributes']['autocomplete'] = 'off';
+    $form['keys']['#attributes']['class'][] = 'w-full rounded-card border border-line bg-bg py-4 pl-12 pr-4 text-lg focus:border-primary focus:outline-none';
+    $form['actions']['#attributes']['class'][] = 'sr-only';
+    return;
+  }
   if (!($catalog = _dxp_catalog($form_state->get('view')))) {
     return;
   }

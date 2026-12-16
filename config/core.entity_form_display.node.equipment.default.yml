@@ -20,6 +20,7 @@ dependencies:
     - field.field.node.equipment.field_series
     - field.field.node.equipment.field_specs
     - field.field.node.equipment.field_subtitle
+    - field.field.node.equipment.field_summary
     - field.field.node.equipment.field_tip
     - node.type.equipment
   module:
@@ -177,6 +178,14 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_subtitle:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_summary:
     type: string_textfield
     weight: 7
     region: content

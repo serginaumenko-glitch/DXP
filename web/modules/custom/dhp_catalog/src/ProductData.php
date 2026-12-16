@@ -141,6 +141,7 @@ final class ProductData {
       'breadcrumb' => [['title' => 'Головна', 'url' => Url::fromRoute('<front>')->toString()], ['title' => $hub_title, 'url' => $hub_url]],
       'title' => $node->label(),
       'subtitle' => $this->str($node, 'field_subtitle'),
+      'summary' => $this->str($node, 'field_summary'),
       'eyebrow' => '',
       'images' => [],
       'origin' => '',
@@ -163,6 +164,11 @@ final class ProductData {
         $props['origin'] = 'Gema · Швейцарія';
         $props['specs'] = array_slice($this->specRows($node, 'field_key_specs'), 0, 3);
         $props['note'] = $this->str($node, 'field_price_note') ?: 'Ціна залежить від комплектації. Надішлемо пропозицію після уточнення задачі.';
+        $props['services'] = [
+          ['title' => 'Підбір режимів під ваші деталі й порошки', 'url' => NULL],
+          ['title' => 'Запчастини Gema за артикулом', 'url' => '/equipment-catalog?category=zapchastini'],
+          ['title' => 'Сервіс і ремонт обладнання Gema', 'url' => '/service'],
+        ];
         break;
 
       case 'chemical':
@@ -177,7 +183,28 @@ final class ProductData {
           ['label' => 'Нанесення', 'value' => implode(' · ', $this->termLabels($node, 'field_application', $cache))],
         ], fn($r) => $r['value'] !== ''));
         $props['cta_title'] = 'Ціна та технічні дані';
-        $props['note'] = 'Виробник: Дніпрохімпром, Україна. Повний технічний опис і режими надішлемо на запит.';
+        $props['note'] = '';
+        // Text first, photo on the right; the code name is the headline.
+        $props['variant'] = 'chemical';
+        $props['direction'] = $direction?->label() ?? '';
+        $props['metals'] = $this->metals($node, $cache);
+        $props['application'] = implode(' · ', $this->termLabels($node, 'field_application', $cache));
+        break;
+
+      case 'powder_paint':
+        // Paint page: text first, photo on the right, RAL code as the headline.
+        $paint = $this->paintCard($node, $cache);
+        $props['variant'] = 'paint';
+        $props['eyebrow'] = 'Порошкова фарба';
+        $props['direction'] = $paint['finish'];
+        $props['code'] = $paint['ral'];
+        $props['hex'] = $paint['hex'];
+        $props['summary'] = $paint['summary'] ?? '';
+        $props['bullets'] = array_column($paint['bullets'], 'text');
+        $props['price'] = $paint['price'] ? $paint['price'] . ' ' . $paint['unit'] : '';
+        $props['images'] = $this->images($node, 'field_image', 'wide', $cache);
+        $props['cta_title'] = 'Замовити фарбу';
+        $props['note'] = 'Виробник: Дніпрохімпром, Україна. Ціна за 1 кг; для великих партій підготуємо окрему пропозицію.';
         break;
 
       case 'spare_part':
@@ -186,7 +213,12 @@ final class ProductData {
         $props['images'] = $this->images($node, 'field_image', 'wide', $cache);
         $props['origin'] = 'Gema';
         $props['cta_title'] = 'Перевірити наявність і ціну';
-        $props['note'] = 'Надішліть фото або артикул старої деталі — підберемо відповідник.';
+        $props['cta_url'] = $this->requestUrl($node);
+        $props['note'] = 'Не впевнені, яка деталь потрібна? Надішліть фото або артикул старої — підберемо відповідну.';
+        // Compact layout: one square photo, the spec table beside it.
+        $props['variant'] = 'part';
+        $props['spec_rows'] = $this->specs($node, $cache);
+        $props['breadcrumb'] = [['title' => 'Головна', 'url' => Url::fromRoute('<front>')->toString()], ['title' => 'Обладнання Gema', 'url' => '/gema-equipment'], ['title' => 'Запчастини', 'url' => '/equipment-catalog?category=zapchastini']];
         break;
     }
     return $props;
@@ -203,7 +235,12 @@ final class ProductData {
     $lists = [];
     foreach (['field_applications' => 'Сфери застосування', 'field_recommendations' => 'Рекомендації щодо використання'] as $field => $heading) {
       if ($node->hasField($field) && !$node->get($field)->isEmpty()) {
-        $lists[] = ['heading' => $heading, 'items' => array_column($node->get($field)->getValue(), 'value')];
+        // "Lead. Text": a short first sentence is shown bold, as in the prototype.
+        $items = array_map(function (string $item): array {
+          $parts = explode('. ', $item, 2);
+          return count($parts) === 2 && mb_strlen($parts[0]) <= 40 ? ['lead' => $parts[0] . '.', 'text' => $parts[1]] : ['lead' => '', 'text' => $item];
+        }, array_column($node->get($field)->getValue(), 'value'));
+        $lists[] = ['heading' => $heading, 'items' => $items];
       }
     }
     foreach ($this->paragraphs($node, 'field_extra_sections', $cache) as $p) {
@@ -218,7 +255,8 @@ final class ProductData {
       'benefits' => $benefits,
       'lists' => $lists,
       'tip' => $this->str($node, 'field_tip'),
-      'tip_label' => $node->bundle() === 'chemical' ? 'Технологічна порада' : 'Порада технолога',
+      'tip_accent' => $node->bundle() === 'chemical',
+      'tip_label' => match ($node->bundle()) { 'chemical' => 'Технологічна порада', 'equipment' => 'Порада для професіоналів', default => 'Порада технолога' },
     ];
     return ($props['paragraphs'] || $benefits || $lists || $props['tip']) ? $props : NULL;
   }
@@ -229,8 +267,17 @@ final class ProductData {
    * @return list<array{label: string, value: string}>
    *   Rows.
    */
-  public function specs(NodeInterface $node, CacheableMetadata $cache): array {
+  public function specs(NodeInterface $node, CacheableMetadata $cache, bool $params_only = FALSE): array {
     $cache->addCacheableDependency($node);
+    if ($node->bundle() === 'chemical') {
+      // Parameters, then the manufacturer (once, even when a row names it).
+      $rows = $this->specRows($node, 'field_params');
+      if ($params_only) {
+        $rows = array_values(array_filter($rows, fn($r) => $r['label'] !== 'Виробник'));
+        $rows[] = ['label' => 'Виробник', 'value' => 'Дніпрохімпром, Україна'];
+        return $rows;
+      }
+    }
     return match ($node->bundle()) {
       'equipment' => $this->specRows($node, 'field_specs'),
       'chemical' => array_merge(array_values(array_filter([
@@ -300,6 +347,95 @@ final class ProductData {
   }
 
   /**
+   * Props for a compact search result row (dxp:search-result).
+   *
+   * @return array<string, mixed>
+   *   Props.
+   */
+  public function searchResult(NodeInterface $node, CacheableMetadata $cache): array {
+    $cache->addCacheableDependency($node);
+    $props = ['url' => $node->toUrl()->toString(), 'title' => $node->label(), 'text' => '', 'image' => NULL];
+    switch ($node->bundle()) {
+      case 'equipment':
+        $props += ['kind' => 'Обладнання'];
+        $props['text'] = $this->str($node, 'field_subtitle');
+        $props['image'] = $this->images($node, 'field_gallery', 'thumbnail', $cache)[0]['src'] ?? NULL;
+        break;
+
+      case 'chemical':
+        $props += ['kind' => 'Хімія'];
+        $subtitle = $this->str($node, 'field_subtitle');
+        $props['title'] = $node->label() . ($subtitle !== '' ? ' — ' . $subtitle : '');
+        $props['text'] = $this->str($node, 'field_summary');
+        break;
+
+      case 'spare_part':
+        $props += ['kind' => 'Запчастини'];
+        $props['text'] = implode(' · ', array_filter(['арт. ' . $this->str($node, 'field_article'), $this->str($node, 'field_compatibility_text')], fn($v) => trim($v) !== 'арт.' && $v !== ''));
+        $props['image'] = $this->images($node, 'field_image', 'thumbnail', $cache)[0]['src'] ?? NULL;
+        break;
+
+      default:
+        $props += ['kind' => 'Фарби'];
+        $paint = $this->paintCard($node, $cache);
+        $props['text'] = implode(' · ', array_filter([$paint['ral'], $paint['finish'], $paint['price'] ? $paint['price'] . ' ' . $paint['unit'] : '']));
+        $props['image'] = $paint['image'];
+    }
+    return $props;
+  }
+
+  /**
+   * Cards of other powder paints (not this one), by title.
+   *
+   * @return list<array{component: string, props: array<string, mixed>}>
+   *   Cards.
+   */
+  public function otherPaints(NodeInterface $node, CacheableMetadata $cache, int $limit = 8): array {
+    $cache->addCacheTags(['node_list:powder_paint']);
+    $ids = $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(TRUE)
+      ->condition('type', 'powder_paint')->condition('status', 1)->condition('nid', $node->id(), '<>')
+      ->sort('title')->range(0, $limit)->execute();
+    return array_map(fn(NodeInterface $n) => ['component' => 'dxp:ral-chip', 'props' => [
+      'code' => 'RAL ' . $this->str($n, 'field_ral_code'),
+      'name' => $n->label(),
+      'hex' => $this->str($n, 'field_hex') ?: NULL,
+      'url' => $n->toUrl()->toString(),
+    ]], array_values($this->entityTypeManager->getStorage('node')->loadMultiple($ids)));
+  }
+
+  /**
+   * Cards of other spare parts (not this one), by title.
+   *
+   * @return list<array{component: string, props: array<string, mixed>}>
+   *   Cards.
+   */
+  public function otherParts(NodeInterface $node, CacheableMetadata $cache, int $limit = 6): array {
+    $cache->addCacheTags(['node_list:spare_part']);
+    $ids = $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(TRUE)
+      ->condition('type', 'spare_part')->condition('status', 1)->condition('nid', $node->id(), '<>')
+      ->sort('title')->range(0, $limit)->execute();
+    return array_map(fn($n) => $this->card($n, $cache), array_values($this->entityTypeManager->getStorage('node')->loadMultiple($ids)));
+  }
+
+  /**
+   * "See all" link for a related section: {title, url}, or NULL.
+   */
+  public function relatedLink(NodeInterface $node, string $field, CacheableMetadata $cache): ?array {
+    return match ($field) {
+      'field_compatible_parts' => ['title' => 'Усі запчастини', 'url' => '/equipment-catalog?category=zapchastini'],
+      'field_related' => ($category = $this->term($node, 'field_category', $cache)) ? ['title' => 'Усі в розділі', 'url' => '/equipment-catalog?category=' . TermSlug::of($category)] : NULL,
+      default => NULL,
+    };
+  }
+
+  /**
+   * The product's category label (equipment).
+   */
+  public function categoryLabel(NodeInterface $node, CacheableMetadata $cache): ?string {
+    return $node->hasField('field_category') ? ($this->term($node, 'field_category', $cache)?->label() ?: NULL) : NULL;
+  }
+
+  /**
    * Anchor tabs for the sections present on the page.
    *
    * @return list<array{title: string, anchor: string}>
@@ -315,7 +451,7 @@ final class ProductData {
     }
     foreach (self::relatedFields($node->bundle()) as $field => [$anchor, $title]) {
       if (!$node->get($field)->isEmpty()) {
-        $tabs[] = ['title' => $title, 'anchor' => $anchor];
+        $tabs[] = ['title' => $anchor === 'compatible-parts' ? 'Запчастини' : $title, 'anchor' => $anchor];
       }
     }
     $tabs[] = ['title' => 'Запит ціни', 'anchor' => 'quote'];

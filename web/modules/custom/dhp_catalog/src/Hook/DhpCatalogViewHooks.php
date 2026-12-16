@@ -11,6 +11,7 @@ use Drupal\Core\Hook\Order\Order;
 use Drupal\dhp_catalog\ProductData;
 use Drupal\dhp_catalog\TermSlug;
 use Drupal\node\NodeInterface;
+use Drupal\search_api\Query\QueryInterface;
 use Drupal\views\ViewExecutable;
 
 /**
@@ -27,10 +28,15 @@ final class DhpCatalogViewHooks {
    */
   #[Hook('node_view')]
   public function nodeView(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, string $view_mode): void {
-    if (!in_array($view_mode, ['card', 'catalog'], TRUE) || !isset(ProductData::HUBS[$node->bundle()])) {
+    if (!in_array($view_mode, ['card', 'catalog', 'search_result'], TRUE) || !isset(ProductData::HUBS[$node->bundle()])) {
       return;
     }
     $cache = new CacheableMetadata();
+    if ($view_mode === 'search_result') {
+      $build['dhp_card'] = ['#type' => 'component', '#component' => 'dxp:search-result', '#props' => $this->products->searchResult($node, $cache)];
+      $cache->applyTo($build['dhp_card']);
+      return;
+    }
     $card = $this->products->card($node, $cache);
     // In the catalog grid spare parts are tiles like the equipment cards.
     if ($view_mode === 'catalog' && $node->bundle() === 'spare_part') {
@@ -128,6 +134,20 @@ final class DhpCatalogViewHooks {
       if (isset($variables['element'][$value]['#attributes'])) {
         $variables['element'][$value]['#attributes']['data-url'] = $new;
       }
+    }
+  }
+
+  /**
+   * Implements hook_search_api_query_alter().
+   *
+   * Paints store the RAL code as digits only: «RAL 9005» or «RAL9005» in a
+   * query searches for «9005».
+   */
+  #[Hook('search_api_query_alter')]
+  public function searchApiQueryAlter(QueryInterface $query): void {
+    $keys = $query->getOriginalKeys();
+    if (is_string($keys) && preg_match('/\bral\s*\d{4}\b/iu', $keys)) {
+      $query->keys(preg_replace('/\bral\s*(\d{4})\b/iu', '$1', $keys));
     }
   }
 

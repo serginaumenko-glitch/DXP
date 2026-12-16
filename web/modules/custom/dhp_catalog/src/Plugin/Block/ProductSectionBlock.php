@@ -12,6 +12,7 @@ use Drupal\Core\Plugin\Context\EntityContextDefinition;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\dhp_catalog\ProductData;
+use Drupal\dhp_leads\Form\LeadForm;
 use Drupal\dhp_site\SiteData;
 use Drupal\node\NodeInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -110,38 +111,111 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
         return $c('dxp:product-hero', $this->products->hero($node, $cache));
 
       case 'tabs':
+        // Spare part and chemical pages, as in the prototype: no section tabs.
+        if ($this->compact($node) || $this->chemical($node) || $this->paint($node)) {
+          return [];
+        }
         return $c('dxp:anchor-tabs', ['items' => $this->products->tabs($node, $cache)]);
 
       case 'line':
         $line = $this->products->linePosition($node, $cache);
-        return $line ? $c('dxp:product-section', ['id' => 'liniya'], ['content' => $c('dxp:process-stepper', $line)]) : [];
+        return $line ? $c('dxp:product-section', ['id' => 'liniya', 'band' => $this->chemical($node) ? 'top' : NULL], ['content' => $c('dxp:process-stepper', $line)]) : [];
 
       case 'body':
         $body = $this->products->body($node, $cache);
-        return $body ? $c('dxp:product-section', ['id' => 'description', 'title' => 'Опис'], ['content' => $c('dxp:product-body', $body)]) : [];
+        $body_section = $body ? $c('dxp:product-section', ['id' => 'description', 'title' => 'Опис', 'inline' => $this->twoCol($node) || $this->chemical($node)], ['content' => $c('dxp:product-body', $body)]) : [];
+        if ($this->chemical($node)) {
+          // Chemical: description beside the process parameters.
+          $rows = $this->products->specs($node, $cache, TRUE);
+          if (!$body_section && !$rows) {
+            return [];
+          }
+          return $c('dxp:product-main', [
+            'aside_title' => 'Параметри процесу',
+            'aside_note' => 'Точні концентрації залежать від обладнання й води. Технолог підбере режим під вашу лінію.',
+            'wide_aside' => TRUE,
+          ], array_filter([
+            'content' => $body_section ?: NULL,
+            'aside' => $rows ? $c('dxp:spec-table', ['rows' => $rows, 'caption' => 'Параметри процесу']) : NULL,
+          ]));
+        }
+        if (!$this->twoCol($node)) {
+          return $body_section;
+        }
+        // Equipment: description, specs and compatible parts beside a sticky consultation card.
+        $contacts = $this->siteData->contacts($cache);
+        $main = ['body' => $body_section, 'specs' => $this->specsSection($node, $cache, TRUE)];
+        $related = ProductData::relatedFields($node->bundle());
+        $first = array_key_first($related);
+        $main['parts'] = $first ? $this->relatedSection($node, $first, $related[$first], $cache, TRUE) : [];
+        // Empty sections are not render arrays: SDC rejects them in a slot.
+        $main = array_filter($main);
+        if (!$main) {
+          return [];
+        }
+        return $c('dxp:product-main', [
+          'aside_title' => (string) $this->t('Підберемо комплектацію @name під вашу дільницю', ['@name' => $node->label()]),
+          'phone' => $contacts['main_phone'],
+          'messengers' => implode(' · ', array_filter([$contacts['viber'] ? 'Viber' : '', $contacts['telegram'] ? 'Telegram' : ''])),
+        ], ['content' => $main]);
 
       case 'specs':
-        $rows = $this->products->specs($node, $cache);
-        $title = $node->bundle() === 'chemical' ? 'Параметри процесу' : 'Технічні характеристики';
-        return $rows ? $c('dxp:product-section', ['id' => 'specs', 'title' => $title], ['content' => $c('dxp:spec-table', ['rows' => $rows, 'caption' => $title])]) : [];
+        // Equipment: in the main column; spare part: in the hero.
+        return $this->twoCol($node) || $this->compact($node) || $this->chemical($node) ? [] : $this->specsSection($node, $cache, FALSE);
 
       case 'related':
         $build = [];
-        foreach (ProductData::relatedFields($node->bundle()) as $field => [$anchor, $title]) {
-          $cards = $this->products->related($node, $field, $cache);
-          if (!$cards) {
-            continue;
-          }
-          $grid = ['#type' => 'container', '#attributes' => ['class' => ['grid', 'gap-4', 'sm:grid-cols-2', 'lg:grid-cols-4']]];
-          foreach ($cards as $i => $card) {
-            $grid[$i] = $c($card['component'], $card['props']);
-          }
-          $build[$field] = $c('dxp:product-section', ['id' => $anchor, 'title' => $title], ['content' => $grid]);
+        $fields = ProductData::relatedFields($node->bundle());
+        if ($this->twoCol($node)) {
+          // The first one is in the main column.
+          array_shift($fields);
         }
-        return $build;
+        foreach ($fields as $field => $info) {
+          $build[$field] = $this->relatedSection($node, $field, $info, $cache, FALSE);
+        }
+        if ($this->paint($node)) {
+          $chips = $this->products->otherPaints($node, $cache);
+          if ($chips) {
+            $grid = ['#type' => 'container', '#attributes' => ['class' => ['grid', 'grid-cols-2', 'gap-3', 'sm:grid-cols-4', 'lg:grid-cols-8']]];
+            foreach ($chips as $i => $chip) {
+              $grid[$i] = $c($chip['component'], $chip['props']);
+            }
+            $build['others'] = $c('dxp:product-section', ['id' => 'other-colours', 'title' => 'Інші кольори', 'band' => 'surface', 'eyebrow' => 'Порошкові фарби', 'link' => ['title' => 'Усі фарби', 'url' => '/powder-paints']], ['content' => $grid]);
+          }
+        }
+        if ($this->compact($node)) {
+          $cards = $this->products->otherParts($node, $cache);
+          if ($cards) {
+            $grid = ['#type' => 'container', '#attributes' => ['class' => ['grid', 'gap-3', 'sm:grid-cols-2', 'lg:grid-cols-3']]];
+            foreach ($cards as $i => $card) {
+              $grid[$i] = $c($card['component'], $card['props']);
+            }
+            $build['others'] = $c('dxp:product-section', ['id' => 'other-parts', 'title' => 'Інші запчастини Gema', 'band' => 'surface', 'eyebrow' => 'Запчастини', 'link' => ['title' => 'Усі запчастини', 'url' => '/equipment-catalog?category=zapchastini']], ['content' => $grid]);
+          }
+        }
+        return array_filter($build);
 
       case 'cta':
+        // Spare part: the hero button goes to the contacts form.
+        if ($this->compact($node)) {
+          return [];
+        }
         $contacts = $this->siteData->contacts($cache);
+        if ($this->paint($node)) {
+          return $c('dxp:product-section', ['id' => 'quote', 'band' => 'form'], ['content' => $c('dxp:lead-section', [
+            'eyebrow' => 'Замовлення фарби',
+            'heading' => $node->label() . ' ' . 'RAL ' . $node->get('field_ral_code')->value,
+            'text' => 'Вкажіть потрібний обсяг у кг — підтвердимо наявність, ціну та строки відвантаження.',
+          ], ['form' => \Drupal::formBuilder()->getForm(LeadForm::class, 'quote', 'paint', 'RAL ' . $node->get('field_ral_code')->value . ' ' . $node->label())])]);
+        }
+        if ($this->twoCol($node) || $this->chemical($node)) {
+          $chem = $this->chemical($node);
+          return $c('dxp:product-section', ['id' => 'quote', 'band' => 'form'], ['content' => $c('dxp:lead-section', [
+            'eyebrow' => $chem ? 'Ціна та технічні дані' : 'Запит ціни',
+            'heading' => $node->label(),
+            'text' => $chem ? 'Надішлемо ціну, технічну документацію та рекомендації щодо режиму для вашого металу.' : 'Надішлемо комерційну пропозицію з комплектацією та строками поставки.',
+          ], ['form' => \Drupal::formBuilder()->getForm(LeadForm::class, 'quote', 'price', $node->label())])]);
+        }
         return $c('dxp:product-section', ['id' => 'quote'], ['content' => $c('dxp:cta-band', [
           'title' => $this->t('Запит ціни: @name', ['@name' => $node->label()])->__toString(),
           'text' => (string) $this->t('Опишіть задачу: метал, деталі, обсяги. Надішлемо пропозицію та технічні дані.'),
@@ -151,6 +225,70 @@ final class ProductSectionBlock extends BlockBase implements ContainerFactoryPlu
         ])]);
     }
     return [];
+  }
+
+  /**
+   * Equipment pages: main column with a sticky aside, as in the prototype.
+   */
+  private function twoCol(NodeInterface $node): bool {
+    return $node->bundle() === 'equipment';
+  }
+
+  /**
+   * Spare part pages: compact layout, as in the prototype.
+   */
+  private function compact(NodeInterface $node): bool {
+    return $node->bundle() === 'spare_part';
+  }
+
+  /**
+   * Chemical pages: description beside the parameters, as in the prototype.
+   */
+  private function chemical(NodeInterface $node): bool {
+    return $node->bundle() === 'chemical';
+  }
+
+  /**
+   * Powder paint pages.
+   */
+  private function paint(NodeInterface $node): bool {
+    return $node->bundle() === 'powder_paint';
+  }
+
+  private function specsSection(NodeInterface $node, CacheableMetadata $cache, bool $inline): array {
+    $rows = $this->products->specs($node, $cache);
+    $title = $node->bundle() === 'chemical' ? 'Параметри процесу' : 'Технічні характеристики';
+    return $rows ? ['#type' => 'component', '#component' => 'dxp:product-section', '#props' => ['id' => 'specs', 'title' => $title, 'inline' => $inline], '#slots' => ['content' => ['#type' => 'component', '#component' => 'dxp:spec-table', '#props' => ['rows' => $rows, 'caption' => $title]]]] : [];
+  }
+
+  /**
+   * A related-products section: inline (in the main column, two per row) or a full-width band.
+   */
+  private function relatedSection(NodeInterface $node, string $field, array $info, CacheableMetadata $cache, bool $inline): array {
+    [$anchor, $title] = $info;
+    $cards = $this->products->related($node, $field, $cache);
+    if (!$cards) {
+      return [];
+    }
+    $classes = $inline ? ['grid', 'gap-3', 'sm:grid-cols-2'] : ($this->chemical($node) ? ['grid', 'gap-4', 'sm:grid-cols-2', 'lg:grid-cols-3'] : ['grid', 'gap-5', 'sm:grid-cols-2', 'lg:grid-cols-4']);
+    $grid = ['#type' => 'container', '#attributes' => ['class' => $classes]];
+    foreach ($cards as $i => $card) {
+      $grid[$i] = ['#type' => 'component', '#component' => $card['component'], '#props' => $card['props']];
+    }
+    $link = $this->products->relatedLink($node, $field, $cache);
+    return ['#type' => 'component', '#component' => 'dxp:product-section', '#props' => [
+      'id' => $anchor,
+      'title' => $title,
+      'inline' => $inline,
+      'band' => ($this->twoCol($node) && !$inline) || $this->chemical($node) ? 'surface' : ($this->compact($node) ? 'plain' : NULL),
+      'eyebrow' => match (TRUE) {
+        $this->twoCol($node) && !$inline => $this->products->categoryLabel($node, $cache),
+        $this->compact($node) => 'Сумісне обладнання',
+        $this->chemical($node) => 'Система',
+        default => NULL,
+      },
+      'link' => $this->twoCol($node) ? $link : NULL,
+    ], '#slots' => ['content' => $grid]];
   }
 
 }

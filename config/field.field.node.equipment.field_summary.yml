@@ -1,0 +1,19 @@
+uuid: 62242f90-6e15-4f53-b246-3704fcade635
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_summary
+    - node.type.equipment
+id: node.equipment.field_summary
+field_name: field_summary
+entity_type: node
+bundle: equipment
+label: 'Короткий опис'
+description: 'Одне речення під підзаголовком у верхній частині сторінки.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
