@@ -33,6 +33,11 @@ abstract class ProductTypeBase implements ProductTypeInterface {
   protected const TIP_ACCENT = FALSE;
 
   /**
+   * The brand (schema.org).
+   */
+  protected const BRAND = 'Gema';
+
+  /**
    * The registry, for cards of related products of any type.
    */
   protected ProductData $products;
@@ -73,6 +78,21 @@ abstract class ProductTypeBase implements ProductTypeInterface {
       'cta_url' => '#quote',
       'phone' => $this->siteData->contacts($cache)['main_phone'],
       'note' => '',
+    ];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function schema(NodeInterface $node, array $hero): ?array {
+    return [
+      '@type' => 'Product',
+      'name' => (string) $node->label(),
+      'description' => $hero['subtitle'] ?: NULL,
+      'image' => $hero['images'][0]['src'] ?? NULL,
+      'sku' => $hero['article'] ?: NULL,
+      'category' => $hero['eyebrow'] ?: NULL,
+      'brand' => ['@type' => 'Brand', 'name' => static::BRAND],
     ];
   }
 

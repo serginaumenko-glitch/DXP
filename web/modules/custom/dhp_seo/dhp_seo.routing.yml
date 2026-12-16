@@ -1,7 +1,0 @@
-dhp_seo.sitemap:
-  path: '/sitemap.xml'
-  defaults:
-    _controller: '\Drupal\dhp_seo\Controller\SitemapController'
-  requirements:
-    # Public: the sitemap is meant for search engines.
-    _access: 'TRUE'

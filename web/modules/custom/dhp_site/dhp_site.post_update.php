@@ -36,3 +36,18 @@ function dhp_site_post_update_merge_dhp_leads(): string {
   }
   return 'Leads moved to dhp_site.';
 }
+
+/**
+ * Retires dhp_seo.
+ *
+ * The Organization data moved to dhp_site, product structured data to
+ * dhp_catalog; /sitemap.xml now comes from Simple XML Sitemap (config).
+ * dhp_seo stored nothing, so it is only uninstalled.
+ */
+function dhp_site_post_update_merge_dhp_seo(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('dhp_seo')) {
+    return 'dhp_seo is not installed.';
+  }
+  \Drupal::service('module_installer')->uninstall(['dhp_seo'], FALSE);
+  return 'dhp_seo uninstalled.';
+}

@@ -54,6 +54,19 @@ interface ProductTypeInterface {
   public function hero(NodeInterface $node, CacheableMetadata $cache): array;
 
   /**
+   * The product as schema.org Product (JSON-LD), NULL when not indexed.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   The product.
+   * @param array<string, mixed> $hero
+   *   The product's hero props (hero()).
+   *
+   * @return array<string, mixed>|null
+   *   The item, without @context and url.
+   */
+  public function schema(NodeInterface $node, array $hero): ?array;
+
+  /**
    * Props of dxp:search-result.
    *
    * @return array<string, mixed>

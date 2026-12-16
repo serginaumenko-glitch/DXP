@@ -77,6 +77,15 @@ final class PowderPaintType extends ProductTypeBase {
 
   /**
    * {@inheritdoc}
+   *
+   * Paint pages are not indexed: noindex, the paints page is canonical.
+   */
+  public function schema(NodeInterface $node, array $hero): ?array {
+    return NULL;
+  }
+
+  /**
+   * {@inheritdoc}
    */
   public function searchResult(NodeInterface $node, CacheableMetadata $cache): array {
     $paint = $this->paintCard($node, $cache);

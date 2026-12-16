@@ -17,7 +17,6 @@ module:
   dhp_blocks: 0
   dhp_catalog: 0
   dhp_content: 0
-  dhp_seo: 0
   dhp_site: 0
   dynamic_page_cache: 0
   editor: 0
@@ -52,6 +51,7 @@ module:
   redirect: 0
   search_api: 0
   search_api_db: 0
+  simple_sitemap: 0
   system: 0
   taxonomy: 0
   text: 0

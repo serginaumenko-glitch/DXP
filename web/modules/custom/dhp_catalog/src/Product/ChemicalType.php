@@ -30,6 +30,11 @@ final class ChemicalType extends ProductTypeBase {
   protected const TIP_ACCENT = TRUE;
 
   /**
+   * {@inheritdoc}
+   */
+  protected const BRAND = 'Дніпрохімпром';
+
+  /**
    * The manufacturer row of the parameter table.
    */
   private const MANUFACTURER = ['label' => 'Виробник', 'value' => 'Дніпрохімпром, Україна'];

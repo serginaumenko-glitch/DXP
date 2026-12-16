@@ -1,8 +1,7 @@
-name: 'DHP SEO'
+name: 'DHP SEO (obsolete)'
 type: module
-description: 'XML sitemap, JSON-LD (Organization, Product, BreadcrumbList) for DHP.'
+description: 'Obsolete: the sitemap and Organization data are now in DHP Site, product structured data in DHP Catalog. dhp_site_post_update_merge_dhp_seo() uninstalls this module; delete this folder once every environment has run it.'
 package: DHP
 core_version_requirement: ^11.5 || ^12
 dependencies:
-  - dhp_catalog:dhp_catalog
-  - metatag:metatag
+  - dhp_site:dhp_site
