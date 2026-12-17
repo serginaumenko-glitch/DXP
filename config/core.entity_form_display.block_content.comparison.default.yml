@@ -4,7 +4,9 @@ status: true
 dependencies:
   config:
     - block_content.type.comparison
+    - field.field.block_content.comparison.field_anchor
     - field.field.block_content.comparison.field_background
+    - field.field.block_content.comparison.field_eyebrow
     - field.field.block_content.comparison.field_heading
     - field.field.block_content.comparison.field_intro
     - field.field.block_content.comparison.field_nodes
@@ -14,11 +16,27 @@ targetEntityType: block_content
 bundle: comparison
 mode: default
 content:
+  field_anchor:
+    type: string_textfield
+    weight: 40
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_background:
     type: options_select
     weight: 50
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_eyebrow:
+    type: string_textfield
+    weight: -11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_heading:
     type: string_textfield

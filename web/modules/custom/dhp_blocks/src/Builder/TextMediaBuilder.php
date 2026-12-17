@@ -38,6 +38,7 @@ final class TextMediaBuilder extends BlockBuilderBase {
       'images' => $f->images($block, 'field_images', 'large', $cache),
       'side' => $f->str($block, 'field_image_side') === 'left' ? 'left' : 'right',
       'button' => $f->link($block, 'field_button', $cache),
+      'links' => $f->links($block, 'field_links', $cache),
       'card' => $f->captionCard($block, $cache),
     ]);
   }

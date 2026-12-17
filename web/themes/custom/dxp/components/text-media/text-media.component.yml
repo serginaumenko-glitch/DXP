@@ -29,3 +29,6 @@ props:
       type: [string, "null"]
     button:
       type: [object, "null"]
+    links:
+      type: array
+      description: 'Link buttons under the text, two in a row: {title, url}.'

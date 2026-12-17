@@ -3,6 +3,8 @@
   tone: light (default) or dark (on a dark section: features as bordered
   cards, button as an accent link). Two images sit side by side.
   card: {title, text, link_title, url}: dark card in place of the images.
+  links: [{title, url}]: link buttons under the text, two in a row.
+  images[].fit: contain shows a product shot on white whole.
 #}
 {% set dark = tone == 'dark' %}
 <div class="grid gap-10{{ images or card ? ' lg:grid-cols-2 lg:items-center' : ' items-start' }}">
@@ -21,6 +23,13 @@
           {% endfor %}
         </ul>
       {% endif %}
+      {% if links %}
+        <ul class="m-0 mt-6 grid list-none gap-2 p-0 sm:grid-cols-2">
+          {% for l in links %}
+            <li><a href="{{ l.url }}" class="flex items-center justify-between gap-3 rounded-card border px-4 py-3 hover:bg-hero-ink/5" style="border-color:rgb(var(--hero-ink)/.15)"><span class="font-semibold">{{ l.title }}</span><span class="text-accent-on-hero" aria-hidden="true">→</span></a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
       {% if button.url %}<a href="{{ button.url }}" class="mt-8 inline-block font-semibold text-accent-on-hero hover:underline">{{ button.title }} <span aria-hidden="true">→</span></a>{% endif %}
     {% else %}
       <div class="prose-dhp{{ heading ? ' mt-4' }}{{ card ? ' text-muted' }}">
@@ -29,6 +38,13 @@
         {% if features %}<ul>{% for f in features %}<li><strong>{{ f.lead }}</strong> {{ f.text }}</li>{% endfor %}</ul>{% endif %}
         {% if button.url %}<p><a href="{{ button.url }}" class="not-prose inline-block rounded-card bg-primary px-5 py-3 font-semibold text-primary-ink no-underline hover:opacity-90">{{ button.title }}</a></p>{% endif %}
       </div>
+      {% if links %}
+        <ul class="m-0 mt-6 grid list-none gap-2 p-0 sm:grid-cols-2">
+          {% for l in links %}
+            <li><a href="{{ l.url }}" class="flex items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 hover:border-primary"><span class="font-semibold">{{ l.title }}</span><span class="text-primary" aria-hidden="true">→</span></a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
     {% endif %}
   </div>
   {% if card %}
@@ -47,7 +63,8 @@
     {% else %}
       <div class="grid gap-3{{ images|length > 1 ? ' grid-cols-2' }}">
         {% for img in images %}
-          <img src="{{ img.src }}" alt="{{ img.alt }}"{% if img.width and img.height %} width="{{ img.width }}" height="{{ img.height }}"{% endif %} loading="lazy" class="w-full rounded-card object-cover{{ loop.first and images|length > 1 ? ' col-span-2 aspect-[16/9]' : ' aspect-[4/3]' }}">
+          {% set whole = img.fit == 'contain' %}
+          <img src="{{ img.src }}" alt="{{ img.alt }}"{% if img.width and img.height %} width="{{ img.width }}" height="{{ img.height }}"{% endif %} loading="lazy" class="w-full rounded-card {{ whole ? 'bg-plate object-contain p-4' : 'object-cover' }}{{ loop.first and images|length > 1 ? ' col-span-2 aspect-[16/9]' : (whole ? '' : ' aspect-[4/3]') }}">
         {% endfor %}
       </div>
     {% endif %}

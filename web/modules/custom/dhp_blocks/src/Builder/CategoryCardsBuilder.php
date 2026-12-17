@@ -58,19 +58,23 @@ final class CategoryCardsBuilder extends BlockBuilderBase {
     $terms = $picked ?: $f->topTerms($vid, $cache);
     $counts = $f->countByTerm($vocabulary['field'], $cache);
 
+    // Five cards fit one row as narrow (compact) cards.
+    $columns = count($terms) === 5 ? 5 : (count($terms) >= 4 ? 4 : 3);
     $cards = [];
     foreach ($terms as $term) {
       $count = $counts[(int) $term->id()] ?? 0;
+      $image = $f->images($term, 'field_image', 'large', $cache)[0] ?? NULL;
       $cards[] = $this->component('dxp:direction-card', [
         'url' => ($vocabulary['url'])([$vocabulary['filter'] => $this->termSlug->of($term)]),
         'title' => (string) $term->label(),
         'text' => $f->str($term, 'field_short_text'),
-        'image' => $f->images($term, 'field_image', 'large', $cache)[0]['src'] ?? NULL,
+        'image' => $image['src'] ?? NULL,
         'count' => $count ? Plural::count($count, $vocabulary['forms']) : NULL,
-        'image_fit' => 'cover',
+        'image_fit' => $image['fit'] ?? 'cover',
+        'compact' => $columns === 5,
       ]);
     }
-    return $this->grid($cards, count($cards) >= 4 ? 4 : 3);
+    return $this->grid($cards, $columns);
   }
 
 }

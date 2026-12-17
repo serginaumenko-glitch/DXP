@@ -83,7 +83,8 @@
   .prose-dhp ul li { position: relative; padding-left: 1.4em; }
   .prose-dhp ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: .55em; height: .55em; border-radius: 2px; background: rgb(var(--accent)); }
   .prose-dhp strong { font-weight: 600; }
-  .prose-dhp a { color: rgb(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+  /* Text links; buttons (.not-prose) keep their own colours. */
+  .prose-dhp a:not(.not-prose) { color: rgb(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Spec table */
   .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }

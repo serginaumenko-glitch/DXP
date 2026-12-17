@@ -1,4 +1,7 @@
-{# image_fit: contain (product shots on white) or cover (photos). count: «8 препаратів», at the bottom. #}
+{#
+  image_fit: contain (product shots on white) or cover (photos).
+  count: «8 препаратів», at the bottom. compact: narrow card (5 in a row).
+#}
 {% if variant == 'text' %}
 <a href="{{ url }}" class="group bg-surface p-8 hover:bg-surface2">
   <h3 class="font-display text-xl font-semibold">{{ title }}</h3>
@@ -7,17 +10,17 @@
 </a>
 {% else %}
 <a href="{{ url }}" class="group flex flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-primary">
-  <div class="aspect-[16/10] max-w-full overflow-hidden {{ image_fit == 'cover' ? 'bg-surface2' : 'bg-plate' }}">
+  <div class="{{ compact ? 'aspect-[4/3]' : 'aspect-[16/10]' }} max-w-full overflow-hidden {{ image_fit == 'cover' ? 'bg-surface2' : 'bg-plate' }}">
     {% if image %}
-      <img src="{{ image }}" alt="" loading="lazy" class="h-full w-full transition-transform duration-500 group-hover:scale-[1.04] {{ image_fit == 'cover' ? 'object-cover' : 'object-contain p-3' }}">
+      <img src="{{ image }}" alt="" loading="lazy" class="h-full w-full transition-transform duration-500 group-hover:scale-[1.04] {{ image_fit == 'cover' ? 'object-cover' : (compact ? 'object-contain p-4' : 'object-contain p-3') }}">
     {% else %}
       {{ include('dxp:image-placeholder', {}, with_context = false) }}
     {% endif %}
   </div>
-  <div class="flex flex-1 flex-col p-5">
-    <h3 class="font-display text-lg font-semibold">{{ title }}</h3>
+  <div class="flex flex-1 flex-col {{ compact ? 'p-4' : 'p-5' }}">
+    <h3 class="font-display {{ compact ? '' : 'text-lg ' }}font-semibold">{{ title }}</h3>
     {% if text %}<p class="mt-1 text-sm text-muted">{{ text }}</p>{% endif %}
-    {% if count %}<p class="num mt-auto pt-4 font-mono text-xs text-muted">{{ count }}</p>{% endif %}
+    {% if count %}<p class="num mt-auto {{ compact ? 'pt-3' : 'pt-4' }} font-mono text-xs text-muted">{{ count }}</p>{% endif %}
     {% if footnote and not count %}<p class="mt-auto pt-4 font-mono text-[11px] uppercase tracking-wide text-muted">{{ footnote }}</p>{% endif %}
   </div>
 </a>

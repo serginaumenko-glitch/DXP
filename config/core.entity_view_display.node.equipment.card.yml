@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.equipment.field_badge
     - field.field.node.equipment.field_benefits
     - field.field.node.equipment.field_category
+    - field.field.node.equipment.field_choose_intake
     - field.field.node.equipment.field_choose_when
     - field.field.node.equipment.field_compatible_parts
     - field.field.node.equipment.field_extra_sections
@@ -41,6 +42,7 @@ hidden:
   field_badge: true
   field_benefits: true
   field_category: true
+  field_choose_intake: true
   field_choose_when: true
   field_compatible_parts: true
   field_extra_sections: true

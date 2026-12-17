@@ -1,0 +1,19 @@
+uuid: fa799861-ff5e-415b-a376-7c50c0c26132
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_choose_intake
+    - node.type.equipment
+id: node.equipment.field_choose_intake
+field_name: field_choose_intake
+entity_type: node
+bundle: equipment
+label: 'Забір порошку (для порівняння)'
+description: 'Коротко для таблиці «Яку обрати», наприклад «Бак 50 л». Порожнє — назва зі «Забір порошку».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

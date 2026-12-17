@@ -15,6 +15,7 @@ dependencies:
     - field.field.block_content.text_media.field_heading
     - field.field.block_content.text_media.field_image_side
     - field.field.block_content.text_media.field_images
+    - field.field.block_content.text_media.field_links
     - field.field.block_content.text_media.field_text
   module:
     - link
@@ -117,6 +118,14 @@ content:
     region: content
     settings:
       media_types: {  }
+    third_party_settings: {  }
+  field_links:
+    type: link_default
+    weight: 8
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
     third_party_settings: {  }
   field_text:
     type: string_textarea

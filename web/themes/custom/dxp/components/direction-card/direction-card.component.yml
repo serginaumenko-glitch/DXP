@@ -22,3 +22,6 @@ props:
       type: [string, "null"]
     count:
       type: [string, "null"]
+    compact:
+      type: [boolean, "null"]
+      description: 'Narrow card (5 in a row): 4:3 image, less padding.'

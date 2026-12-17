@@ -34,54 +34,7 @@ $page = function (string $title, string $alias, array $blocks) use ($section, $r
 
 $home = $page('Головна', '/home', require __DIR__ . '/home.php');
 
-$page('Обладнання Gema', '/gema-equipment', [
-  ['hero', [
-    'field_eyebrow' => 'Gema Switzerland GmbH',
-    'field_heading' => 'Обладнання Gema для порошкового фарбування',
-    'field_text' => 'Ручні установки OptiFlex Pro, пістолети й блоки керування, автоматичні системи, кабіни та оригінальні запчастини. Допоможемо обрати модель під ваші деталі, обсяги й частоту зміни кольору.',
-    'field_link' => $link('Каталог обладнання', '/equipment-catalog'),
-    'field_link_secondary' => $link('Запит ціни', '/contacts#request'),
-  ],
-  ],
-  ['category_cards', ['field_heading' => 'Що шукаєте?', 'field_vocabulary' => 'equipment_category']],
-  [
-    'comparison',
-    [
-      'field_heading' => 'Яку OptiFlex Pro обрати',
-      'field_intro' => 'Головна різниця між моделями — звідки установка забирає порошок. Від цього залежить швидкість зміни кольору і те, скільки порошку йде в роботу за зміну.',
-      'field_tip' => 'Якщо змінюєте колір більше 3–4 разів на день, обирайте забір з коробки — B або Q.',
-      'field_nodes' => $nodes('equipment', $comparisonModels()),
-      'field_background' => 'surface',
-    ],
-  ],
-  [
-    'product_rail',
-    [
-      'field_heading' => 'OptiFlex Pro',
-      'field_source' => 'popular_equipment',
-      'field_link' => $link('Усі ручні установки', '/equipment-catalog?category=ruchni-ustanovki'),
-    ],
-  ],
-  [
-    'text_media',
-    [
-      'field_heading' => 'Автоматичні лінії Gema',
-      'field_text' => 'Кабіни MagicCylinder з EquiFlow, порошкові центри OptiCenter, вертикальні маніпулятори серії ZA та системи керування. Допоможемо підібрати компоненти для вашої лінії.',
-      'field_button' => $link('Автоматика в каталозі', '/equipment-catalog?category=avtomatika'),
-      'field_background' => 'surface',
-    ],
-  ],
-  [
-    'product_rail',
-    [
-      'field_heading' => 'Оригінальні запчастини за артикулом',
-      'field_intro' => 'Форсунки, втулки інжекторів, електроди й шланги для пістолетів OptiSelect і установок OptiFlex. Назвіть артикул — перевіримо наявність.',
-      'field_source' => 'spare_parts',
-      'field_link' => $link('Усі запчастини', '/equipment-catalog?category=zapchastini'),
-    ],
-  ],
-  $cta('Потрібна консультація з вибору?', 'Опишіть деталі, обсяги й кабіну — порівняємо моделі та надішлемо пропозицію.'),
-]);
+$page('Обладнання Gema', '/gema-equipment', require __DIR__ . '/gema.php');
 
 $page('Хімія', '/chemistry', require __DIR__ . '/chemistry.php');
 

@@ -89,6 +89,26 @@ class FieldReader {
   }
 
   /**
+   * All links of a multi-value link field the current user may open.
+   *
+   * @return list<array{title: string, url: string}>
+   *   Links: title (or «Детальніше») and URL.
+   */
+  public function links(ContentEntityInterface $e, string $field, CacheableMetadata $cache): array {
+    if (!$e->hasField($field)) {
+      return [];
+    }
+    $links = [];
+    foreach ($e->get($field) as $item) {
+      $url = $item instanceof LinkItemInterface ? $this->url($item->getUrl(), $cache) : NULL;
+      if ($url !== NULL) {
+        $links[] = ['title' => (string) ($item->get('title')->getValue() ?: self::LINK_TITLE), 'url' => $url];
+      }
+    }
+    return $links;
+  }
+
+  /**
    * URL string, or NULL when the current user may not open it.
    */
   public function url(Url $url, CacheableMetadata $cache): ?string {
@@ -227,8 +247,9 @@ class FieldReader {
    * @param string $alt
    *   Alternative text for images without one.
    *
-   * @return list<array{src: string, alt: string, width: int|null, height: int|null, thumb?: string}>
+   * @return list<array{src: string, alt: string, width: int|null, height: int|null, fit: 'contain'|'cover', thumb?: string}>
    *   Images the current user may view; width and height after the style.
+   *   fit: «contain» for product shots on white (media field_cutout).
    */
   public function images(ContentEntityInterface $e, string $field, string $style, CacheableMetadata $cache, ?string $thumb_style = NULL, string $alt = ''): array {
     if (!$e->hasField($field)) {
@@ -255,6 +276,8 @@ class FieldReader {
         'alt' => (string) $item->alt ?: $alt,
         'width' => $dimensions['width'] ? (int) $dimensions['width'] : NULL,
         'height' => $dimensions['height'] ? (int) $dimensions['height'] : NULL,
+        // A product shot on white is shown whole; a photo fills its frame.
+        'fit' => $media->hasField('field_cutout') && $media->get('field_cutout')->value ? 'contain' : 'cover',
       ];
       if ($thumb_style !== NULL) {
         $image['thumb'] = $thumb_image_style?->buildUrl($uri) ?? $file->createFileUrl();

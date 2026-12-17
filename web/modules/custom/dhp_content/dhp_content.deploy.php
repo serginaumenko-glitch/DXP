@@ -376,6 +376,21 @@ function dhp_content_deploy_comparison_models(): string {
 }
 
 /**
+ * «Обладнання Gema» as in the prototype.
+ *
+ * Light hero, section images, model thumbnails in the comparison table, the
+ * dark automation band; product shots on white are shown whole.
+ */
+function dhp_content_deploy_gema_prototype(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
+  ob_start();
+  require __DIR__ . '/scripts/97_gema.php';
+  return trim((string) ob_get_clean());
+}
+
+/**
  * Why a step must not run now, NULL when it may.
  *
  * On a fresh site Drush calls some steps before initial_content (alphabetical
@@ -407,5 +422,6 @@ function _dhp_content_steps(): array {
     'dhp_content_deploy_english_urls',
     'dhp_content_deploy_term_slugs',
     'dhp_content_deploy_comparison_models',
+    'dhp_content_deploy_gema_prototype',
   ];
 }

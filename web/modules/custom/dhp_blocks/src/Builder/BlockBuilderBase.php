@@ -84,7 +84,7 @@ abstract class BlockBuilderBase implements BlockBuilderInterface {
    * @param list<array<string, mixed>> $items
    *   Card render arrays.
    * @param int $columns
-   *   Columns on large screens: 2, 3 or 4.
+   *   Columns on large screens: 2, 3, 4 or 5.
    *
    * @return array<string|int, mixed>
    *   Render array.
@@ -96,6 +96,7 @@ abstract class BlockBuilderBase implements BlockBuilderInterface {
     $classes = match ($columns) {
       2 => ['md:grid-cols-2'],
       4 => ['sm:grid-cols-2', 'lg:grid-cols-4'],
+      5 => ['sm:grid-cols-2', 'lg:grid-cols-5'],
       default => ['sm:grid-cols-2', 'lg:grid-cols-3'],
     };
     return $this->container(array_merge(['grid', 'gap-4'], $classes), $items);

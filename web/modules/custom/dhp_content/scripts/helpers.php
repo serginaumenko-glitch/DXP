@@ -12,6 +12,7 @@
 use Drupal\block_content\Entity\BlockContent;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
+use Drupal\dhp_content\ContentImporter;
 use Drupal\layout_builder\Section;
 use Drupal\layout_builder\SectionComponent;
 use Drupal\layout_builder\SectionListInterface;
@@ -41,6 +42,7 @@ $media = function (string $file, string $alt): ?int {
     'name' => $file,
     'uid' => 1,
     'field_media_image' => ['target_id' => $file_entity->id(), 'alt' => $alt],
+    'field_cutout' => ContentImporter::isCutout($source),
   ]);
   $m->save();
   return (int) $m->id();

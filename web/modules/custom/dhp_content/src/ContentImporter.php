@@ -149,7 +149,9 @@ final class ContentImporter {
    */
   private function equipment(array $items, array $comparison): array {
     $choose = [];
+    $choose_intake = [];
     foreach (array_slice($comparison, 1) as $row) {
+      $choose_intake[$row[0]] = $row[1];
       $choose[$row[0]] = $row[2];
     }
     $nodes = [];
@@ -175,6 +177,7 @@ final class ContentImporter {
       $node->set('field_extra_sections', $lists['extra']);
       $node->set('field_tip', $d['tip'] ?? '');
       $node->set('field_choose_when', $choose[$e['title']] ?? '');
+      $node->set('field_choose_intake', $choose_intake[$e['title']] ?? '');
       $node->set('field_gallery', array_values(array_filter(array_map(fn($i) => $this->mediaFor($i, $e['title']), array_slice($images, 0, 6)))));
       $node->setSticky((bool) $e['badge']);
       $node->save();
@@ -297,9 +300,37 @@ final class ContentImporter {
       'name' => $file,
       'uid' => 1,
       'field_media_image' => ['target_id' => $file_entity->id(), 'alt' => $alt],
+      'field_cutout' => self::isCutout($source),
     ]);
     $media->save();
     return $this->media[$file] = (int) $media->id();
+  }
+
+  /**
+   * Whether an image is a product shot on white (media field_cutout).
+   *
+   * Samples 44 points along the border, 2% inside: at least 3/4 near white.
+   * Such shots are shown whole on the site; photos fill their frame.
+   */
+  public static function isCutout(string $path): bool {
+    $image = @imagecreatefromstring((string) file_get_contents($path));
+    if ($image === FALSE) {
+      return FALSE;
+    }
+    $w = imagesx($image) - 1;
+    $h = imagesy($image) - 1;
+    $white = 0;
+    $points = 0;
+    for ($i = 0; $i <= 10; $i++) {
+      foreach ([[$i / 10, .02], [$i / 10, .98], [.02, $i / 10], [.98, $i / 10]] as [$x, $y]) {
+        $rgb = imagecolorat($image, (int) ($x * $w), (int) ($y * $h));
+        $points++;
+        if (min(($rgb >> 16) & 255, ($rgb >> 8) & 255, $rgb & 255) >= 235) {
+          $white++;
+        }
+      }
+    }
+    return $white >= .75 * $points;
   }
 
   /**
