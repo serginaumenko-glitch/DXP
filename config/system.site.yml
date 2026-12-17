@@ -8,7 +8,7 @@ slogan: 'Підготовка поверхні · Gema'
 page:
   403: ''
   404: ''
-  front: /node/54
+  front: /node/1
 weight_select_max: 100
 default_langcode: uk
 mail_notification: null

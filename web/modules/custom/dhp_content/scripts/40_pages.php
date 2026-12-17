@@ -5,27 +5,29 @@
  * Skipped when the pages already exist (content is never overwritten).
  */
 
-if (preg_match('#^/node/\d+$#', \Drupal::service('path_alias.manager')->getPathByAlias('/home'))) {
+// Phase 6b: landing pages from the prototype, built from DHP inline blocks.
+// The homepage exists before (node/1, initial_content): it counts as built
+// once it has blocks.
+use Drupal\node\Entity\Node;
+
+if (preg_match('#^/node/(\d+)$#', \Drupal::service('path_alias.manager')->getPathByAlias('/home'), $m) && !Node::load($m[1])?->get('layout_builder__layout')->isEmpty()) {
   echo "Landing pages exist, skipping\n";
   return;
 }
-// Phase 6b: landing pages from the prototype, built from DHP inline blocks.
-use Drupal\node\Entity\Node;
 
 require __DIR__ . '/helpers.php';
 
+// A page at the alias keeps its node (the homepage is node/1); else a new one.
 $page = function (string $title, string $alias, array $blocks) use ($section, $recordUsage) {
   $existing = \Drupal::service('path_alias.manager')->getPathByAlias($alias);
-  if (preg_match('#^/node/(\d+)$#', $existing, $m)) {
-    Node::load($m[1])?->delete();
-  }
-  $node = Node::create([
+  $node = preg_match('#^/node/(\d+)$#', $existing, $m) ? Node::load($m[1]) : NULL;
+  $node ??= Node::create([
     'type' => 'landing_page',
-    'title' => $title,
     'status' => 1,
     'path' => ['alias' => $alias, 'pathauto' => 0],
-    'layout_builder__layout' => [['section' => $section($blocks)]],
   ]);
+  $node->setTitle($title);
+  $node->set('layout_builder__layout', [['section' => $section($blocks)]]);
   $node->save();
   $recordUsage($node);
   echo "$alias -> node/{$node->id()} (" . count($blocks) . " blocks)\n";

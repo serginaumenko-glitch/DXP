@@ -26,6 +26,7 @@ use Drupal\dhp_content\ContentImporter;
 function dhp_content_deploy_initial_content(): string {
   $dir = __DIR__ . '/scripts';
   ob_start();
+  _dhp_content_home_node();
   require $dir . '/10_model_terms.php';
   require $dir . '/20_menus_blocks.php';
   echo implode("\n", \Drupal::service(ContentImporter::class)->import()), "\n";
@@ -388,6 +389,27 @@ function dhp_content_deploy_gema_prototype(): string {
   ob_start();
   require __DIR__ . '/scripts/97_gema.php';
   return trim((string) ob_get_clean());
+}
+
+/**
+ * The homepage as node/1: created first, before any product.
+ *
+ * Config sets the front page to /node/1 (system.site). 40_pages.php fills
+ * the page with its blocks.
+ */
+function _dhp_content_home_node(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  if (\Drupal::service('path_alias.manager')->getPathByAlias('/home') !== '/home' || $storage->getQuery()->accessCheck(FALSE)->range(0, 1)->execute()) {
+    return;
+  }
+  $home = $storage->create([
+    'type' => 'landing_page',
+    'title' => 'Головна',
+    'status' => 1,
+    'path' => ['alias' => '/home', 'pathauto' => 0],
+  ]);
+  $home->save();
+  echo "Homepage: node/{$home->id()}\n";
 }
 
 /**
