@@ -36,3 +36,7 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# Ignore database dumps
+*.sql
+*.sql.gz
