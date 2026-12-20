@@ -5,9 +5,9 @@ dependencies:
   config:
     - core.entity_view_mode.node.card
     - field.field.node.powder_paint.field_bullets
+    - field.field.node.powder_paint.field_color
     - field.field.node.powder_paint.field_featured
     - field.field.node.powder_paint.field_finish
-    - field.field.node.powder_paint.field_hex
     - field.field.node.powder_paint.field_image
     - field.field.node.powder_paint.field_price_per_kg
     - field.field.node.powder_paint.field_ral_code
@@ -27,9 +27,9 @@ content:
     region: content
 hidden:
   field_bullets: true
+  field_color: true
   field_featured: true
   field_finish: true
-  field_hex: true
   field_image: true
   field_price_per_kg: true
   field_ral_code: true

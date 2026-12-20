@@ -68,6 +68,7 @@ $field = function (string $et, string $bundle, string $name, string $type, strin
     'decimal' => 'number',
     'integer' => 'number',
     'spec_row' => 'spec_row_default',
+    'color_field_type' => 'color_field_widget_html5',
   ];
   $widget = $o['widget'] ?? $widgets[$type];
   $form->setComponent($name, [
@@ -431,9 +432,10 @@ $field('node', $p, 'field_ral_code', 'string', 'Код RAL', [
   'required' => TRUE,
   'desc' => 'Лише число, наприклад 9005.',
 ]);
-$field('node', $p, 'field_hex', 'string', 'Колір для зразка', [
-  'storage' => ['max_length' => 7],
-  'desc' => 'HEX, наприклад #0A0A0A.',
+$field('node', $p, 'field_color', 'color_field_type', 'Колір для зразка', [
+  'storage' => ['format' => '#HEXHEX'],
+  'settings' => ['opacity' => FALSE],
+  'desc' => 'Колір зразка на сайті (відтінок на екрані наближений).',
 ]);
 $field('node', $p, 'field_finish', 'list_string', 'Фактура', [
   'storage' => [

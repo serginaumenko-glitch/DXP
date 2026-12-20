@@ -521,6 +521,30 @@ function dhp_content_deploy_prototype_parity(): string {
 }
 
 /**
+ * Paint sample colours in the colour field (field_color, Color Field).
+ *
+ * The colour field replaced the HEX text field; a fresh site gets the
+ * colours from the importer, an existing one from the same list here.
+ */
+function dhp_content_deploy_paint_colors(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
+  $log = [];
+  $paints = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'powder_paint']);
+  foreach ($paints as $paint) {
+    $code = (string) $paint->get('field_ral_code')->value;
+    $color = ContentImporter::PAINT_COLORS[$code] ?? NULL;
+    if ($color && $paint->get('field_color')->color !== $color) {
+      $paint->set('field_color', ['color' => $color]);
+      $paint->save();
+      $log[] = "RAL $code: $color";
+    }
+  }
+  return $log ? implode("\n", $log) : 'Nothing to change';
+}
+
+/**
  * The homepage as node/1: created first, before any product.
  *
  * Config sets the front page to /node/1 (system.site). 40_pages.php fills
@@ -575,5 +599,6 @@ function _dhp_content_steps(): array {
     'dhp_content_deploy_comparison_models',
     'dhp_content_deploy_gema_prototype',
     'dhp_content_deploy_prototype_parity',
+    'dhp_content_deploy_paint_colors',
   ];
 }

@@ -1,18 +1,17 @@
-uuid: a50ed4c7-7fa7-4baa-af06-156ba072cdb8
+uuid: 8a2191fd-95a2-4363-8ced-7e79705a41d0
 langcode: uk
 status: true
 dependencies:
   module:
+    - color_field
     - node
-id: node.field_hex
-field_name: field_hex
+id: node.field_color
+field_name: field_color
 entity_type: node
-type: string
+type: color_field_type
 settings:
-  max_length: 7
-  case_sensitive: false
-  is_ascii: false
-module: core
+  format: '#HEXHEX'
+module: color_field
 locked: false
 cardinality: 1
 translatable: true

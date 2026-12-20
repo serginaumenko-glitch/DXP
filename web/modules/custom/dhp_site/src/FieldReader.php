@@ -45,9 +45,16 @@ class FieldReader {
 
   /**
    * Plain string, trimmed; '' when the field is missing or empty.
+   *
+   * @param \Drupal\Core\Entity\ContentEntityInterface $e
+   *   The entity.
+   * @param string $field
+   *   The field name.
+   * @param string $property
+   *   The property to read: «color» of a colour field, for example.
    */
-  public function str(ContentEntityInterface $e, string $field): string {
-    return $e->hasField($field) ? trim((string) $e->get($field)->value) : '';
+  public function str(ContentEntityInterface $e, string $field, string $property = 'value'): string {
+    return $e->hasField($field) ? trim((string) $e->get($field)->{$property}) : '';
   }
 
   /**

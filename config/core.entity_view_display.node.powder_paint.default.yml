@@ -4,9 +4,9 @@ status: true
 dependencies:
   config:
     - field.field.node.powder_paint.field_bullets
+    - field.field.node.powder_paint.field_color
     - field.field.node.powder_paint.field_featured
     - field.field.node.powder_paint.field_finish
-    - field.field.node.powder_paint.field_hex
     - field.field.node.powder_paint.field_image
     - field.field.node.powder_paint.field_price_per_kg
     - field.field.node.powder_paint.field_ral_code
@@ -16,6 +16,7 @@ dependencies:
     - dhp_catalog
     - dhp_site
     - layout_builder
+    - user
 third_party_settings:
   layout_builder:
     enabled: true
@@ -77,9 +78,9 @@ mode: default
 content: {  }
 hidden:
   field_bullets: true
+  field_color: true
   field_featured: true
   field_finish: true
-  field_hex: true
   field_image: true
   field_price_per_kg: true
   field_ral_code: true

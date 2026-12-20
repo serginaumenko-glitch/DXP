@@ -60,7 +60,7 @@ final class PaintShowcaseBuilder extends BlockBuilderBase {
       if ($this->fields->bool($node, 'field_featured') || $ral === $paint_ral) {
         continue;
       }
-      $chips[] = ['code' => 'RAL ' . $ral, 'hex' => $this->fields->str($node, 'field_hex') ?: '#cccccc'];
+      $chips[] = ['code' => 'RAL ' . $ral, 'hex' => $this->fields->str($node, 'field_color', 'color') ?: '#cccccc'];
     }
     $slots = $paint ? ['featured' => $this->component('dxp:paint-card', ['variant' => 'teaser'] + $this->products->paintCard($paint, $cache))] : [];
     return $this->component('dxp:paint-showcase', $this->fields->heading($block, $cache) + ['chips' => $chips], $slots);

@@ -4,15 +4,16 @@ status: true
 dependencies:
   config:
     - field.field.node.powder_paint.field_bullets
+    - field.field.node.powder_paint.field_color
     - field.field.node.powder_paint.field_featured
     - field.field.node.powder_paint.field_finish
-    - field.field.node.powder_paint.field_hex
     - field.field.node.powder_paint.field_image
     - field.field.node.powder_paint.field_price_per_kg
     - field.field.node.powder_paint.field_ral_code
     - field.field.node.powder_paint.field_subtitle
     - node.type.powder_paint
   module:
+    - color_field
     - media_library
     - path
 id: node.powder_paint.default
@@ -34,6 +35,13 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_color:
+    type: color_field_widget_html5
+    weight: 8
+    region: content
+    settings:
+      show_extra: false
+    third_party_settings: {  }
   field_featured:
     type: boolean_checkbox
     weight: 12
@@ -46,14 +54,6 @@ content:
     weight: 9
     region: content
     settings: {  }
-    third_party_settings: {  }
-  field_hex:
-    type: string_textfield
-    weight: 8
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
     third_party_settings: {  }
   field_image:
     type: media_library_widget
@@ -95,6 +95,11 @@ content:
   path:
     type: path
     weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }

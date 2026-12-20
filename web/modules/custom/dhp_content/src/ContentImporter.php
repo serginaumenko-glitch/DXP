@@ -35,6 +35,24 @@ final class ContentImporter {
     'lab' => 'Лабораторна',
   ];
   /**
+   * Sample colour of each paint (field_color), by RAL code.
+   *
+   * The colours the site shows; a paint not listed takes the HEX from
+   * products.json.
+   */
+  public const PAINT_COLORS = [
+    '9005' => '#0A0A0A',
+    '9016' => '#F1F0EA',
+    '7016' => '#383E42',
+    '8017' => '#45322E',
+    '9006' => '#A1A1A0',
+    '3005' => '#5E2129',
+    '5005' => '#1E2460',
+    '6005' => '#0F4336',
+    '1015' => '#E6D2B5',
+  ];
+
+  /**
    * «Для якого обладнання» of every nozzle, as on the prototype NF27 page.
    */
   public const NOZZLE_EQUIPMENT = ['OptiSelect Pro', 'OptiFlex Pro B', 'OptiFlex Pro F', 'OptiFlex Pro Q'];
@@ -231,7 +249,7 @@ final class ContentImporter {
     $node->set('title', 'Чорна порошкова фарба');
     $node->set('field_ral_code', '9005');
     $node->set('field_finish', 'muar');
-    $node->set('field_hex', '#0A0A0A');
+    $node->set('field_color', ['color' => self::PAINT_COLORS['9005']]);
     $node->set('field_price_per_kg', '220');
     $node->set('field_featured', TRUE);
     $node->set('field_bullets', [
@@ -245,7 +263,7 @@ final class ContentImporter {
       $node = $this->node('powder_paint', ['field_ral_code' => $code], $name);
       $node->set('title', $name);
       $node->set('field_ral_code', $code);
-      $node->set('field_hex', $hex);
+      $node->set('field_color', ['color' => self::PAINT_COLORS[$code] ?? $hex]);
       $node->save();
     }
     $this->log[] = (count($ral) + 1) . ' powder paints';

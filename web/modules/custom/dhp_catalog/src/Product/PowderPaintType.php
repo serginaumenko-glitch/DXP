@@ -42,7 +42,7 @@ final class PowderPaintType extends ProductTypeBase {
       'title' => (string) $node->label(),
       'ral' => $this->ral($node),
       'finish' => $this->fields->listLabel($node, 'field_finish'),
-      'hex' => $this->fields->str($node, 'field_hex') ?: NULL,
+      'hex' => $this->fields->str($node, 'field_color', 'color') ?: NULL,
       'image' => $this->image($node, 'field_image', 'card', $cache),
       'image_alt' => (string) $node->label(),
       'summary' => $this->fields->str($node, 'field_subtitle') ?: NULL,
@@ -144,7 +144,7 @@ final class PowderPaintType extends ProductTypeBase {
     return [
       'code' => $this->ral($node),
       'name' => (string) $node->label(),
-      'hex' => $this->fields->str($node, 'field_hex') ?: NULL,
+      'hex' => $this->fields->str($node, 'field_color', 'color') ?: NULL,
     ];
   }
 

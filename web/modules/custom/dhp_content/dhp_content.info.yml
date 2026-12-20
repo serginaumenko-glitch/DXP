@@ -4,4 +4,5 @@ description: 'Initial DHP content (products, paints) shipped with the code and i
 package: DHP
 core_version_requirement: ^11.5 || ^12
 dependencies:
+  - color_field:color_field
   - dhp_catalog:dhp_catalog
