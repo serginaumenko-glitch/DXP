@@ -1,0 +1,26 @@
+uuid: 86ece133-9ff2-40af-9456-a396c138e35a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.lead_form
+    - field.field.block_content.lead_form.field_anchor
+    - field.field.block_content.lead_form.field_background
+    - field.field.block_content.lead_form.field_eyebrow
+    - field.field.block_content.lead_form.field_heading
+    - field.field.block_content.lead_form.field_need
+    - field.field.block_content.lead_form.field_text
+id: block_content.lead_form.default
+targetEntityType: block_content
+bundle: lead_form
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_background: true
+  field_eyebrow: true
+  field_heading: true
+  field_need: true
+  field_text: true
+  langcode: true
+  search_api_excerpt: true

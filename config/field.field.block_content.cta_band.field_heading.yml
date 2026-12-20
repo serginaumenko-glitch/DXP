@@ -1,0 +1,19 @@
+uuid: 48dfa811-998e-47fd-a7b6-d938cf1b7612
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_band
+    - field.storage.block_content.field_heading
+id: block_content.cta_band.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: cta_band
+label: Заголовок
+description: 'Наприклад «Потрібна консультація?»'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

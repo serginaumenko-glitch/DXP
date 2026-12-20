@@ -1,0 +1,11 @@
+uuid: 075ae800-983b-4a62-9e2b-ef5eefcebe26
+langcode: uk
+status: true
+dependencies: {  }
+id: stat_strip
+block_id: 'inline_block:stat_strip'
+category: dhp_intro
+label: 'Смуга показників'
+image_path: /themes/custom/dhp/images/blocks/stat_strip.png
+image_alt: 'Смуга показників'
+weight: 2

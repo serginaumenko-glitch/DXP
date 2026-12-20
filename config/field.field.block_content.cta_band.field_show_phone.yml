@@ -1,0 +1,23 @@
+uuid: 9627d35e-3bd3-4f89-a446-9e404743a272
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_band
+    - field.storage.block_content.field_show_phone
+id: block_content.cta_band.field_show_phone
+field_name: field_show_phone
+entity_type: block_content
+bundle: cta_band
+label: 'Показувати телефон'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: Увімкнено
+  off_label: Вимкнено
+field_type: boolean

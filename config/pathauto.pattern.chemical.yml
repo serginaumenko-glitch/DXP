@@ -1,0 +1,23 @@
+uuid: 694828d3-9a26-4c5f-80cd-eac2d0856df0
+langcode: uk
+status: true
+dependencies:
+  config:
+    - node.type.chemical
+  module:
+    - node
+id: chemical
+label: Хімія
+type: 'canonical_entities:node'
+pattern: '/chemistry/[node:title]'
+selection_criteria:
+  f5e7fce9-799d-4d73-833e-7853e8218a68:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      chemical: chemical
+selection_logic: and
+weight: 0
+relationships: {  }

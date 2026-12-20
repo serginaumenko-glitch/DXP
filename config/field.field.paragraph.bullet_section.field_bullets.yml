@@ -1,0 +1,19 @@
+uuid: 05b80979-1971-40df-afdf-10c9ff948471
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_bullets
+    - paragraphs.paragraphs_type.bullet_section
+id: paragraph.bullet_section.field_bullets
+field_name: field_bullets
+entity_type: paragraph
+bundle: bullet_section
+label: Пункти
+description: 'Один пункт на рядок. Жирний початок пункту: **Меблі та фурнітура**: … або коротке перше речення «Мобільність. …».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,27 @@
+uuid: 12b1abd9-57bf-49ae-a483-1666f20c9b8c
+langcode: uk
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_image_fit
+field_name: field_image_fit
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: cover
+      label: 'Заповнити: фото на всю ширину картки'
+    -
+      value: contain
+      label: 'Вписати: товар на білому тлі з полями'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

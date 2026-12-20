@@ -1,0 +1,23 @@
+uuid: 863544a2-0267-451e-a68d-5e04657b22b3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_cutout
+    - media.type.image
+id: media.image.field_cutout
+field_name: field_cutout
+entity_type: media
+bundle: image
+label: 'Предмет на білому тлі'
+description: 'Фото товару на білому тлі: на сайті показується повністю, без обрізання. Без позначки фото заповнює рамку.'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Так
+  off_label: Ні
+field_type: boolean

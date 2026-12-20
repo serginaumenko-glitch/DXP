@@ -1,0 +1,8 @@
+uuid: 925ffe01-9528-4496-8a0f-707b127100ff
+langcode: uk
+status: true
+dependencies: {  }
+id: stat_strip
+label: 'Смуга показників'
+revision: true
+description: 'DHP: Смуга показників'

@@ -1,0 +1,33 @@
+uuid: c7152698-feb3-4c65-af81-3bcd150cb8bd
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_finish
+field_name: field_finish
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: mat
+      label: мат
+    -
+      value: muar
+      label: муар
+    -
+      value: glianets
+      label: глянець
+    -
+      value: tekstura
+      label: текстура
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

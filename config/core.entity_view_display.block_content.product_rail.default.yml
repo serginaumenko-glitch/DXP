@@ -1,0 +1,30 @@
+uuid: 75eb9314-6ce6-4484-afb9-eca37af69ba4
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.product_rail
+    - field.field.block_content.product_rail.field_background
+    - field.field.block_content.product_rail.field_eyebrow
+    - field.field.block_content.product_rail.field_heading
+    - field.field.block_content.product_rail.field_intro
+    - field.field.block_content.product_rail.field_link
+    - field.field.block_content.product_rail.field_nodes
+    - field.field.block_content.product_rail.field_source
+    - field.field.block_content.product_rail.field_subsection
+id: block_content.product_rail.default
+targetEntityType: block_content
+bundle: product_rail
+mode: default
+content: {  }
+hidden:
+  field_background: true
+  field_eyebrow: true
+  field_heading: true
+  field_intro: true
+  field_link: true
+  field_nodes: true
+  field_source: true
+  field_subsection: true
+  langcode: true
+  search_api_excerpt: true

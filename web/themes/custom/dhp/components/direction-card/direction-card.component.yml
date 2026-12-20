@@ -1,0 +1,27 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Direction card'
+status: stable
+description: 'Image card linking to a section: title, text, footnote (tags), optional count.'
+props:
+  type: object
+  properties:
+    variant:
+      type: [string, "null"]
+      description: 'text: no image, for a joined panel.'
+    url:
+      type: [string, "null"]
+    title:
+      type: [string, "null"]
+    text:
+      type: [string, "null"]
+    footnote:
+      type: [string, "null"]
+    image:
+      type: [string, "null"]
+    image_fit:
+      type: [string, "null"]
+    count:
+      type: [string, "null"]
+    compact:
+      type: [boolean, "null"]
+      description: 'Narrow card (5 in a row): 4:3 image, less padding.'

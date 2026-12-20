@@ -1,0 +1,6 @@
+administer dhp contacts:
+  title: 'Керувати контактами компанії'
+  description: 'Телефони, email, месенджери, адреси та тексти підвалу.'
+administer dhp leads:
+  title: 'Переглядати та видаляти заявки'
+  restrict access: true

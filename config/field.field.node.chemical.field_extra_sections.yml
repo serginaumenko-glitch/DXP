@@ -1,0 +1,27 @@
+uuid: f644c988-873a-45b2-9eb8-c11392befee4
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_extra_sections
+    - node.type.chemical
+    - paragraphs.paragraphs_type.bullet_section
+  module:
+    - entity_reference_revisions
+id: node.chemical.field_extra_sections
+field_name: field_extra_sections
+entity_type: node
+bundle: chemical
+label: 'Додаткові розділи'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      bullet_section: bullet_section
+    negate: 0
+field_type: entity_reference_revisions

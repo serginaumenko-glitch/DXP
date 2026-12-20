@@ -1,0 +1,19 @@
+uuid: 0eaa1ebe-ce0a-49d0-bf04-11135c1b64e0
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_caption
+id: block_content.hero.field_caption
+field_name: field_caption
+entity_type: block_content
+bundle: hero
+label: 'Підпис до фото: заголовок'
+description: 'Плашка поверх фото. До 120 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

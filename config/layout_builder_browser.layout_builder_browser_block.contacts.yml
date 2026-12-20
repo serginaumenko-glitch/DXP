@@ -1,0 +1,11 @@
+uuid: ca738819-7d4c-4389-a774-dd50cef9fe94
+langcode: uk
+status: true
+dependencies: {  }
+id: contacts
+block_id: 'inline_block:contacts'
+category: dhp_contact
+label: Контакти
+image_path: /themes/custom/dhp/images/blocks/contacts.png
+image_alt: Контакти
+weight: 2

@@ -1,0 +1,28 @@
+uuid: 8e1fdc01-3d85-44f2-aa57-aea4f190f134
+langcode: uk
+status: true
+dependencies:
+  module:
+    - system
+    - user
+  theme:
+    - default_admin
+_core:
+  default_config_hash: xFixX0wiR3VpkcoqJjQQUyPROllV9BdRJ8AEUHcpY7Q
+id: default_admin_login
+theme: default_admin
+region: content
+weight: 10
+provider: null
+plugin: user_login_block
+settings:
+  id: user_login_block
+  label: Вхід
+  label_display: '0'
+  provider: user
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "/user\r\n/user/*"

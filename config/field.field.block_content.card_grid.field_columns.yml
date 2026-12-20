@@ -1,0 +1,23 @@
+uuid: dbb6a2cf-3309-4614-b5a2-14839357d808
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.card_grid
+    - field.storage.block_content.field_columns
+  module:
+    - options
+id: block_content.card_grid.field_columns
+field_name: field_columns
+entity_type: block_content
+bundle: card_grid
+label: Колонок
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: '3'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

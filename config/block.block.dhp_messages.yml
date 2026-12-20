@@ -1,0 +1,20 @@
+uuid: f9d9c2a8-32df-4f53-9298-58bcd977638a
+langcode: uk
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - dhp
+id: dhp_messages
+theme: dhp
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: Повідомлення
+  label_display: '0'
+  provider: system
+visibility: {  }

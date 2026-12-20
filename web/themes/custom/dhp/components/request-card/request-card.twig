@@ -1,0 +1,8 @@
+<article class="flex h-full flex-col justify-between rounded-card border border-dashed border-line p-6">
+  <div>
+    {% if eyebrow %}<p class="eyebrow text-muted">{{ eyebrow }}</p>{% endif %}
+    <h3 class="mt-2 font-display text-2xl font-semibold">{{ title }}</h3>
+    {% if text %}<p class="mt-2 text-muted">{{ text }}</p>{% endif %}
+  </div>
+  {% if url %}<a href="{{ url }}" class="mt-6 self-start rounded-card border border-line px-5 py-3 font-semibold hover:border-ink">{{ link_title }}</a>{% endif %}
+</article>

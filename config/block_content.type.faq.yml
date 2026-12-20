@@ -1,0 +1,8 @@
+uuid: 0781ac5b-f6fc-4b59-b107-b8231ad6e7df
+langcode: uk
+status: true
+dependencies: {  }
+id: faq
+label: 'Питання і відповіді'
+revision: true
+description: 'DHP: Питання і відповіді'

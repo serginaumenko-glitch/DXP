@@ -1,0 +1,17 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'comparison-table'
+status: stable
+description: 'Model comparison: model with thumbnail (link), powder intake, when to choose, details link; a tip as a quote below.'
+props:
+  type: object
+  properties:
+    rows:
+      type: array
+      description: '{model, url, image, intake, when}'
+      items:
+        type: object
+    tip:
+      type: [string, "null"]
+    tip_source:
+      type: [string, "null"]
+      description: 'Who gives the tip, under the quote.'

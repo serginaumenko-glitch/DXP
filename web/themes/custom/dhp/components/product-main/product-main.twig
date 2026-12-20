@@ -1,0 +1,18 @@
+<div class="wrap grid w-full gap-12 py-12 {{ wide_aside ? 'lg:grid-cols-[1fr_380px]' : 'lg:grid-cols-[1fr_340px]' }}">
+  <div class="min-w-0">{% block content %}{% endblock %}</div>
+  <aside class="min-w-0 lg:sticky lg:top-40 lg:self-start">
+    {% if aside %}
+      {% if aside_title %}<h2 class="font-display text-xl font-semibold">{{ aside_title }}</h2>{% endif %}
+      <div class="mt-4">{% block aside %}{% endblock %}</div>
+      {% if aside_note %}<p class="mt-3 text-xs text-muted">{{ aside_note }}</p>{% endif %}
+    {% else %}
+    <div class="rounded-card bg-hero p-6 text-hero-ink">
+      <p class="eyebrow text-hero-ink/60">{{ 'Консультація'|t }}</p>
+      {% if aside_title %}<p class="mt-2 font-display text-xl font-semibold leading-snug">{{ aside_title }}</p>{% endif %}
+      {% if phone.tel %}<a href="{{ phone.tel }}" class="num mt-5 block font-display text-2xl font-semibold">{{ phone.label }}</a>{% endif %}
+      {% if messengers %}<p class="mt-1 text-sm text-hero-ink/60">{{ messengers }}</p>{% endif %}
+      <a href="#quote" class="mt-5 block rounded-card bg-accent px-4 py-3 text-center font-semibold text-accent-ink hover:opacity-90">{{ 'Залишити заявку'|t }}</a>
+    </div>
+    {% endif %}
+  </aside>
+</div>

@@ -1,0 +1,19 @@
+uuid: ad03fa88-3c42-4a8c-bbca-b7ebfa778d54
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.category_cards
+    - field.storage.block_content.field_eyebrow
+id: block_content.category_cards.field_eyebrow
+field_name: field_eyebrow
+entity_type: block_content
+bundle: category_cards
+label: Надзаголовок
+description: 'Дрібний текст над заголовком, наприклад «Напрямки».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

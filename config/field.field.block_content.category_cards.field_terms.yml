@@ -1,0 +1,26 @@
+uuid: cc817cb4-11a6-4afa-9b16-0360e84e4cf3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.category_cards
+    - field.storage.block_content.field_terms
+    - taxonomy.vocabulary.chem_direction
+    - taxonomy.vocabulary.equipment_category
+id: block_content.category_cards.field_terms
+field_name: field_terms
+entity_type: block_content
+bundle: category_cards
+label: 'Розділи (порядок)'
+description: 'Порожньо: усі розділи вибраного джерела.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      equipment_category: equipment_category
+      chem_direction: chem_direction
+field_type: entity_reference

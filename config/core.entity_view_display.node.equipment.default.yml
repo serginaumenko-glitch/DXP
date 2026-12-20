@@ -1,0 +1,190 @@
+uuid: bbdb03d4-305c-4712-9c18-d72d40869135
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.node.equipment.field_applications
+    - field.field.node.equipment.field_badge
+    - field.field.node.equipment.field_benefits
+    - field.field.node.equipment.field_category
+    - field.field.node.equipment.field_choose_intake
+    - field.field.node.equipment.field_choose_when
+    - field.field.node.equipment.field_closing
+    - field.field.node.equipment.field_compatible_parts
+    - field.field.node.equipment.field_extra_sections
+    - field.field.node.equipment.field_gallery
+    - field.field.node.equipment.field_key_specs
+    - field.field.node.equipment.field_lead
+    - field.field.node.equipment.field_popular
+    - field.field.node.equipment.field_powder_intake
+    - field.field.node.equipment.field_price_note
+    - field.field.node.equipment.field_related
+    - field.field.node.equipment.field_series
+    - field.field.node.equipment.field_specs
+    - field.field.node.equipment.field_subtitle
+    - field.field.node.equipment.field_summary
+    - field.field.node.equipment.field_tip
+    - node.type.equipment
+  module:
+    - dhp_catalog
+    - dhp_site
+    - layout_builder
+    - layout_builder_restrictions
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: dhp_one_col
+        layout_settings:
+          label: ''
+          background: none
+          width: full
+          split: '60_40'
+          spacing: none
+        components:
+          9d1437bd-fe34-47c3-b0c2-833e7434791f:
+            uuid: 9d1437bd-fe34-47c3-b0c2-833e7434791f
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: hero'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: hero
+            weight: 0
+            additional: {  }
+          c9682d9c-1dca-4af1-b8b0-06af72ba615a:
+            uuid: c9682d9c-1dca-4af1-b8b0-06af72ba615a
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: tabs'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: tabs
+            weight: 1
+            additional: {  }
+          ef84869c-2559-4e8e-acdd-38c7a2c504d6:
+            uuid: ef84869c-2559-4e8e-acdd-38c7a2c504d6
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: body'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: body
+            weight: 2
+            additional: {  }
+          0cfcf1c3-6434-466b-8077-8ebf1dbbb0cb:
+            uuid: 0cfcf1c3-6434-466b-8077-8ebf1dbbb0cb
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: specs'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: specs
+            weight: 3
+            additional: {  }
+          e6d85688-309d-4f43-b707-f2f376685f04:
+            uuid: e6d85688-309d-4f43-b707-f2f376685f04
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: related'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: related
+            weight: 4
+            additional: {  }
+          a691693e-b410-4ade-a701-3ff11d184293:
+            uuid: a691693e-b410-4ade-a701-3ff11d184293
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: cta'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: cta
+            weight: 5
+            additional: {  }
+        third_party_settings: {  }
+  layout_builder_restrictions:
+    allowed_block_categories: {  }
+    entity_view_mode_restriction:
+      allowed_layouts:
+        - dhp_one_col
+        - dhp_two_col
+      denylisted_blocks: {  }
+      allowlisted_blocks:
+        DHP:
+          - dhp_product_section
+        'Inline blocks':
+          - 'inline_block:callout'
+          - 'inline_block:cta_band'
+          - 'inline_block:faq'
+          - 'inline_block:text_media'
+          - 'inline_block:stat_strip'
+        Help: {  }
+        System: {  }
+        '@entity fields': {  }
+        Navigation: {  }
+        'Menus (Navigation)': {  }
+        Menus: {  }
+        Forms: {  }
+        Block: {  }
+        core: {  }
+        'Content fields': {  }
+        'Chaos Tools': {  }
+        'Lists (Views)': {  }
+        User: {  }
+        Views: {  }
+        'Reusable blocks': {  }
+        Custom: {  }
+        Metatag: {  }
+      restricted_categories: {  }
+id: node.equipment.default
+targetEntityType: node
+bundle: equipment
+mode: default
+content: {  }
+hidden:
+  field_applications: true
+  field_badge: true
+  field_benefits: true
+  field_category: true
+  field_choose_intake: true
+  field_choose_when: true
+  field_closing: true
+  field_compatible_parts: true
+  field_extra_sections: true
+  field_gallery: true
+  field_key_specs: true
+  field_lead: true
+  field_popular: true
+  field_powder_intake: true
+  field_price_note: true
+  field_related: true
+  field_series: true
+  field_specs: true
+  field_subtitle: true
+  field_summary: true
+  field_tip: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

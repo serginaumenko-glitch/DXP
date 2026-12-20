@@ -1,0 +1,23 @@
+uuid: 7cc7ad97-379d-46dd-9296-9fb8d30dc0d4
+langcode: uk
+status: true
+dependencies:
+  config:
+    - node.type.powder_paint
+  module:
+    - node
+id: powder_paint
+label: 'Порошкова фарба'
+type: 'canonical_entities:node'
+pattern: '/powder-paints/ral-[node:field_ral_code]'
+selection_criteria:
+  fa6248d0-5e33-4d06-adb0-9a11faccab86:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      powder_paint: powder_paint
+selection_logic: and
+weight: 0
+relationships: {  }

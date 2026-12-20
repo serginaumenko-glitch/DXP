@@ -1,0 +1,21 @@
+uuid: 89f285cf-cf0e-47bb-9d1b-bc02d5e4a9f2
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.product_rail
+    - field.storage.block_content.field_subsection
+id: block_content.product_rail.field_subsection
+field_name: field_subsection
+entity_type: block_content
+bundle: product_rail
+label: 'Продовження попередньої секції'
+description: 'Без окремого фону й відступу, з меншим заголовком: як «Запчастини» під «Популярним обладнанням».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Увімкнено
+  off_label: Вимкнено
+field_type: boolean

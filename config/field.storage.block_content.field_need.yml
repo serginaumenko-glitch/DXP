@@ -1,0 +1,39 @@
+uuid: 788769bf-9781-4be9-97f0-9ebf461e502b
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_need
+field_name: field_need
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: equipment
+      label: 'Обладнання Gema'
+    -
+      value: parts
+      label: Запчастини
+    -
+      value: chemistry
+      label: Хімія
+    -
+      value: paint
+      label: 'Порошкова фарба'
+    -
+      value: service
+      label: Сервіс
+    -
+      value: other
+      label: Інше
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

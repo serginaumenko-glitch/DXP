@@ -1,0 +1,33 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Paint card'
+status: stable
+description: 'Priced powder paint: image, RAL swatch, finish, title, bullets, price per kg, order button.'
+props:
+  type: object
+  properties:
+    title:
+      type: [string, "null"]
+    ral:
+      type: [string, "null"]
+    finish:
+      type: [string, "null"]
+    hex:
+      type: [string, "null"]
+    image:
+      type: [string, "null"]
+    image_alt:
+      type: [string, "null"]
+    variant:
+      type: [string, "null"]
+    summary:
+      type: [string, "null"]
+    bullets:
+      type: array
+      items:
+        type: object
+    price:
+      type: [string, "null"]
+    unit:
+      type: [string, "null"]
+    order_url:
+      type: [string, "null"]

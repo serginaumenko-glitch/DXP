@@ -1,0 +1,23 @@
+uuid: c7bc4d6b-b327-40f3-8fed-4752e94ed7b9
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.metal_tiles
+    - field.storage.block_content.field_background
+  module:
+    - options
+id: block_content.metal_tiles.field_background
+field_name: field_background
+entity_type: block_content
+bundle: metal_tiles
+label: Фон
+description: 'Фон розділу.'
+required: false
+translatable: true
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {  }
+field_type: list_string

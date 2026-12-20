@@ -1,0 +1,20 @@
+uuid: 47893973-29f6-4ee1-b2b2-5ec09abb96ab
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - media
+id: block_content.field_images
+field_name: field_images
+entity_type: block_content
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 3
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

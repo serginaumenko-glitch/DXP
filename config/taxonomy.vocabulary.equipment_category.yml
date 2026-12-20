@@ -1,0 +1,9 @@
+uuid: 0a707764-7632-4bd1-bffd-660ca7d8b42d
+langcode: uk
+status: true
+dependencies: {  }
+name: 'Розділи обладнання'
+vid: equipment_category
+description: null
+weight: 0
+new_revision: false

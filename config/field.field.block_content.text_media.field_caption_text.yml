@@ -1,0 +1,19 @@
+uuid: 00f7d958-34b1-447a-8c66-faf1490dbc77
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.text_media
+    - field.storage.block_content.field_caption_text
+id: block_content.text_media.field_caption_text
+field_name: field_caption_text
+entity_type: block_content
+bundle: text_media
+label: 'Темна картка праворуч: текст'
+description: 'До 120 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

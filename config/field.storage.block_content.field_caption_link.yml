@@ -1,0 +1,19 @@
+uuid: e3fd89ee-9f1d-41a3-913a-93a8e95f51b2
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - link
+id: block_content.field_caption_link
+field_name: field_caption_link
+entity_type: block_content
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

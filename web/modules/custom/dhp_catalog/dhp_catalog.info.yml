@@ -1,0 +1,13 @@
+name: 'DHP Catalog'
+type: module
+description: 'DHP products: product types, page sections and structured data, catalog filters, spec-row field, editor field rules (length limits, unique articles).'
+package: DHP
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - drupal:field
+  - drupal:layout_builder
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:views
+  - dhp_site:dhp_site
+  - pathauto:pathauto

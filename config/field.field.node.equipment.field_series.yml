@@ -1,0 +1,25 @@
+uuid: ac452d3a-8c09-4c36-a37b-773423a4240e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_series
+    - node.type.equipment
+    - taxonomy.vocabulary.equipment_series
+id: node.equipment.field_series
+field_name: field_series
+entity_type: node
+bundle: equipment
+label: Серія
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      equipment_series: equipment_series
+    auto_create: false
+field_type: entity_reference

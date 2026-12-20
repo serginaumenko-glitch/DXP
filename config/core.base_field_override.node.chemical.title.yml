@@ -1,0 +1,18 @@
+uuid: 1811f2c7-8c9a-450f-95f8-e5bd7c46172a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - node.type.chemical
+id: node.chemical.title
+field_name: title
+entity_type: node
+bundle: chemical
+label: 'Код препарату'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

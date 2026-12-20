@@ -1,0 +1,35 @@
+uuid: 104c1cf4-e640-4144-904d-f265cffa067f
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stat_item.field_label
+    - field.field.paragraph.stat_item.field_note
+    - field.field.paragraph.stat_item.field_value
+    - paragraphs.paragraphs_type.stat_item
+id: paragraph.stat_item.default
+targetEntityType: paragraph
+bundle: stat_item
+mode: default
+content:
+  field_label:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_value:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_note: true
+  search_api_excerpt: true

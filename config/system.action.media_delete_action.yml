@@ -1,0 +1,13 @@
+uuid: 4f219014-a2bc-48e5-8d1c-c9ac4e049743
+langcode: uk
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: FrZy1tmuXJcOxhXlBoI1Hsnen5TT-9OCC1iolWH84go
+id: media_delete_action
+label: 'Видалити медіа'
+type: media
+plugin: 'entity:delete_action:media'
+configuration: {  }

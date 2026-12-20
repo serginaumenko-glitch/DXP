@@ -1,0 +1,15 @@
+uuid: d47a7f60-e3c1-47dc-bced-d47e9fa7977d
+langcode: uk
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: database
+name: 'База даних'
+description: ''
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 2
+  matching: partial
+  phrase: bigram

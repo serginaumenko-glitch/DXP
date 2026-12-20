@@ -1,0 +1,11 @@
+uuid: 1aabd92c-5bb4-48d7-b962-6df168c0a693
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+id: node.search_result
+label: 'Результат пошуку'
+description: null
+targetEntityType: node
+cache: true

@@ -1,0 +1,16 @@
+uuid: 4810f7fa-8cbd-4008-b1c8-01dd5c8996c6
+langcode: uk
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: eJw8n6Tk2tO3ZysuEeGR1gZa1yRffaZzR4t0Q7iNurs
+id: audio
+label: Аудіо
+description: 'Локально розміщуваний аудіофайл.'
+source: audio_file
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_audio_file
+field_map:
+  name: name

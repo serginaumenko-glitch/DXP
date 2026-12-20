@@ -1,0 +1,21 @@
+uuid: 1b59afb2-f8cc-4391-ac43-9f1453fd33c5
+langcode: uk
+status: true
+dependencies: {  }
+name: og_image
+label: 'Соцмережі (1200×630, JPEG)'
+effects:
+  ceaf4c7f-231d-4125-9d8e-51316b857551:
+    uuid: ceaf4c7f-231d-4125-9d8e-51316b857551
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1200
+      height: 630
+      anchor: center-center
+  70b36b66-09ff-4979-96a8-93f53f4a012c:
+    uuid: 70b36b66-09ff-4979-96a8-93f53f4a012c
+    id: image_convert
+    weight: 2
+    data:
+      extension: jpg

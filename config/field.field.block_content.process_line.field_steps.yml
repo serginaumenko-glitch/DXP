@@ -1,0 +1,27 @@
+uuid: 19e597c4-a902-40d6-abdf-3522dbbc04f0
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - field.storage.block_content.field_steps
+    - paragraphs.paragraphs_type.line_step
+  module:
+    - entity_reference_revisions
+id: block_content.process_line.field_steps
+field_name: field_steps
+entity_type: block_content
+bundle: process_line
+label: Кроки
+description: 'Етапи лінії. Порожньо: кроки з блоку бібліотеки нижче, або стандартні.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      line_step: line_step
+    negate: 0
+field_type: entity_reference_revisions

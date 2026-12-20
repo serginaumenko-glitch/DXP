@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Request card
+description: Dashed card next to priced products, for things made to order.
+props:
+  type: object
+  properties:
+    eyebrow: { type: [string, 'null'] }
+    title: { type: string }
+    text: { type: [string, 'null'] }
+    link_title: { type: [string, 'null'] }
+    url: { type: [string, 'null'] }

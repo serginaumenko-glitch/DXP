@@ -1,0 +1,24 @@
+uuid: 19a4dd1b-7480-4ff3-9d3d-a00948c55e1d
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.text_media
+    - field.storage.block_content.field_text
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 1500
+id: block_content.text_media.field_text
+field_name: field_text
+entity_type: block_content
+bundle: text_media
+label: Текст
+description: 'Порожній рядок — новий абзац.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

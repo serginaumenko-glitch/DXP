@@ -1,0 +1,21 @@
+uuid: e881e2d3-f144-49e2-a6fd-64730fe3f2f9
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_choose_intake
+field_name: field_choose_intake
+entity_type: node
+type: string
+settings:
+  max_length: 60
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

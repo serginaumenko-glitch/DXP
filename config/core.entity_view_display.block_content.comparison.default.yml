@@ -1,0 +1,28 @@
+uuid: 54272fc8-3e2b-4a5d-8757-bbd20b72a4ef
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.comparison
+    - field.field.block_content.comparison.field_anchor
+    - field.field.block_content.comparison.field_background
+    - field.field.block_content.comparison.field_eyebrow
+    - field.field.block_content.comparison.field_heading
+    - field.field.block_content.comparison.field_intro
+    - field.field.block_content.comparison.field_nodes
+    - field.field.block_content.comparison.field_tip
+id: block_content.comparison.default
+targetEntityType: block_content
+bundle: comparison
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_background: true
+  field_eyebrow: true
+  field_heading: true
+  field_intro: true
+  field_nodes: true
+  field_tip: true
+  langcode: true
+  search_api_excerpt: true

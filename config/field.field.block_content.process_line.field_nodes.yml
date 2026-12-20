@@ -1,0 +1,24 @@
+uuid: c6077bab-ead9-4e19-b39f-a15bc8f0a969
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - field.storage.block_content.field_nodes
+    - node.type.chemical
+id: block_content.process_line.field_nodes
+field_name: field_nodes
+entity_type: block_content
+bundle: process_line
+label: 'Препарати етапів'
+description: 'Куди веде кожен етап: по одному препарату на етап. Без вибору етап веде на перший препарат за назвою.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      chemical: chemical
+field_type: entity_reference

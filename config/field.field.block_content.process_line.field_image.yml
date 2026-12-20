@@ -1,0 +1,24 @@
+uuid: 933aa20e-d5d5-4717-81ea-dbaf52d402a6
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - field.storage.block_content.field_image
+    - media.type.image
+id: block_content.process_line.field_image
+field_name: field_image
+entity_type: block_content
+bundle: process_line
+label: 'Зображення для кроку «Фарбування»'
+description: 'Лише в детальному вигляді: мініатюра в темній картці останнього кроку.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

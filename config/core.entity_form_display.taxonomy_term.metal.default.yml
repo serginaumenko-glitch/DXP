@@ -1,0 +1,66 @@
+uuid: a08473c5-fc0e-4607-a1da-6dd82a646d60
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.metal.field_short_text
+    - field.field.taxonomy_term.metal.field_symbol
+    - taxonomy.vocabulary.metal
+  module:
+    - path
+id: taxonomy_term.metal.default
+targetEntityType: taxonomy_term
+bundle: metal
+mode: default
+content:
+  field_short_text:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_symbol:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  description: true

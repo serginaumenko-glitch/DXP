@@ -1,0 +1,19 @@
+uuid: 2fb26ed8-e5da-46e7-ac67-23c925539f4f
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: line_step
+label: 'Назва етапу'
+description: 'Наприклад «Знежирення». Номер (01, 02…) додається сам.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

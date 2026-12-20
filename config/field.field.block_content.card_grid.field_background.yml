@@ -1,0 +1,23 @@
+uuid: c32a7869-ea4d-4521-a28e-343da1075721
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.card_grid
+    - field.storage.block_content.field_background
+  module:
+    - options
+id: block_content.card_grid.field_background
+field_name: field_background
+entity_type: block_content
+bundle: card_grid
+label: Фон
+description: 'Фон розділу.'
+required: false
+translatable: true
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {  }
+field_type: list_string

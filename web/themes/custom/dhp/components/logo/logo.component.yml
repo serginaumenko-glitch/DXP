@@ -1,0 +1,16 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Logo
+status: stable
+description: 'ДХП hexagon logo mark (SVG). Colours follow the active palette.'
+props:
+  type: object
+  properties:
+    variant:
+      type: string
+      title: Variant
+      enum: [header, footer]
+      default: header
+    size:
+      type: integer
+      title: Size (px)
+      default: 40

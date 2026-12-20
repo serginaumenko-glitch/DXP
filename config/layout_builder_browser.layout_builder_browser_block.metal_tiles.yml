@@ -1,0 +1,11 @@
+uuid: 83e2509e-ad47-4560-a4cb-ac7a1d628e85
+langcode: uk
+status: true
+dependencies: {  }
+id: metal_tiles
+block_id: 'inline_block:metal_tiles'
+category: dhp_cards
+label: 'Плитки металів'
+image_path: /themes/custom/dhp/images/blocks/metal_tiles.png
+image_alt: 'Плитки металів'
+weight: 3

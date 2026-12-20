@@ -1,0 +1,24 @@
+uuid: 8a3f0db1-a329-4e53-a22d-8099e3ef5186
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_image
+    - media.type.image
+id: block_content.hero.field_image
+field_name: field_image
+entity_type: block_content
+bundle: hero
+label: Зображення
+description: 'Необов’язково. Праворуч від тексту.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

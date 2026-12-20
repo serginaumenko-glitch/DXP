@@ -1,0 +1,28 @@
+uuid: 2acc3883-0927-49c6-81d4-9e1262068e00
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.catalog
+    - field.field.block_content.catalog.field_caption
+    - field.field.block_content.catalog.field_caption_link
+    - field.field.block_content.catalog.field_caption_text
+    - field.field.block_content.catalog.field_catalog
+    - field.field.block_content.catalog.field_heading
+    - field.field.block_content.catalog.field_link
+    - field.field.block_content.catalog.field_text
+id: block_content.catalog.default
+targetEntityType: block_content
+bundle: catalog
+mode: default
+content: {  }
+hidden:
+  field_caption: true
+  field_caption_link: true
+  field_caption_text: true
+  field_catalog: true
+  field_heading: true
+  field_link: true
+  field_text: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,8 @@
+uuid: 1c28a477-0798-4e09-ab72-fb913eb98262
+langcode: uk
+status: true
+dependencies: {  }
+id: catalog
+label: Каталог
+revision: true
+description: 'DHP: Каталог'

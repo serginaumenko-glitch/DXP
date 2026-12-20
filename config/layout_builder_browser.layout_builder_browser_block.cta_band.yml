@@ -1,0 +1,11 @@
+uuid: 43d3bf3c-d698-45f3-9609-1edfbef49cc4
+langcode: uk
+status: true
+dependencies: {  }
+id: cta_band
+block_id: 'inline_block:cta_band'
+category: dhp_contact
+label: 'Заклик до дії'
+image_path: /themes/custom/dhp/images/blocks/cta_band.png
+image_alt: 'Заклик до дії'
+weight: 0

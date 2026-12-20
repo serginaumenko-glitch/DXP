@@ -1,0 +1,11 @@
+uuid: 2b7c7074-9081-46dc-845a-ffa5748aab0f
+langcode: uk
+status: true
+dependencies: {  }
+id: process_line
+block_id: 'inline_block:process_line'
+category: dhp_content
+label: 'Лінія підготовки'
+image_path: /themes/custom/dhp/images/blocks/process_line.png
+image_alt: 'Лінія підготовки'
+weight: 4

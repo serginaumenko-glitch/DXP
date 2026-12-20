@@ -1,0 +1,16 @@
+uuid: f2cb383d-13d0-4ce3-bcbd-ccda04f76b53
+langcode: uk
+status: true
+dependencies:
+  config:
+    - user.role.content_editor
+  module:
+    - user
+_core:
+  default_config_hash: 8NHYBPczOfDXdAXX1CFFrmRaT8g5GAw12UMda3Pj3yM
+id: user_add_role_action.content_editor
+label: 'Додати роль редактора вмісту до вибраних користувачів'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: content_editor

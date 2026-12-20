@@ -1,0 +1,19 @@
+uuid: 75ec6429-6aa0-4496-9813-e8f775d7b20e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_eyebrow
+id: block_content.paint_showcase.field_eyebrow
+field_name: field_eyebrow
+entity_type: block_content
+bundle: paint_showcase
+label: Надзаголовок
+description: 'Коротка мітка над заголовком секції, до 60 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

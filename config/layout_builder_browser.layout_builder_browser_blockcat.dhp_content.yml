@@ -1,0 +1,10 @@
+uuid: e215fbf2-5313-490b-994f-1c6c2933f542
+langcode: uk
+status: true
+dependencies: {  }
+id: dhp_content
+label: 'Текст і пояснення'
+weight: 1
+opened: true
+image_path: null
+image_alt: null

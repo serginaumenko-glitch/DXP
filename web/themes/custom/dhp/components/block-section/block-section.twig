@@ -1,0 +1,15 @@
+{#
+  background: none | surface | dark. subsection: continues the previous
+  section (no top padding, smaller heading). compact: less padding (a strip
+  of figures). Two sections in a row on the same background share one gap
+  (see .dhp-section in dhp.css).
+#}
+{% set dark = background == 'dark' %}
+<section{% if id %} id="{{ id }}"{% endif %} data-bg="{{ dark ? 'dark' : (background == 'surface' ? 'surface' : 'none') }}" class="dhp-section scroll-mt-28 {{ subsection ? 'pb-12 lg:pb-16' : (compact ? 'py-12' : 'py-12 lg:py-16') }}{{ background == 'surface' ? ' bg-surface border-y border-line' }}{{ dark ? ' bg-hero text-hero-ink' }}">
+  <div class="wrap">
+    {% if heading %}
+      <div class="{{ subsection ? 'mb-4' : 'mb-8' }}">{{ include('dhp:section-heading', { eyebrow: eyebrow, title: heading, intro: intro, link_title: link.title, link_url: link.url, level: subsection ? 3 : 2, tone: dark ? 'dark' : 'light' }, with_context = false) }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</section>

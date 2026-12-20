@@ -1,0 +1,19 @@
+uuid: e93f9519-aeb5-465b-a2f6-27a9ee28b3c2
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_subtitle
+    - node.type.chemical
+id: node.chemical.field_subtitle
+field_name: field_subtitle
+entity_type: node
+bundle: chemical
+label: 'Назва / підзаголовок'
+description: 'Наприклад «Універсальний препарат для фосфатування».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

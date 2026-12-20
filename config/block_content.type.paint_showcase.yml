@@ -1,0 +1,8 @@
+uuid: 8819c92e-c736-47cf-b949-7a3d535af330
+langcode: uk
+status: true
+dependencies: {  }
+id: paint_showcase
+label: 'Порошкові фарби'
+revision: true
+description: 'DHP: Порошкові фарби'

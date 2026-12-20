@@ -1,0 +1,27 @@
+uuid: f4628251-6c63-45b8-bcec-6533eb38d208
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_catalog
+field_name: field_catalog
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: catalog_equipment
+      label: 'Обладнання Gema і запчастини'
+    -
+      value: catalog_chemistry
+      label: Хімія
+  allowed_values_function: 'Drupal\dhp_blocks\BlockData::catalogOptions'
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

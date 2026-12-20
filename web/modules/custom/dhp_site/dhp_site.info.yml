@@ -1,0 +1,17 @@
+name: 'DHP Site'
+type: module
+description: 'Site-wide parts of the DHP site: contacts, header and footer, layouts, the lead form and its submissions (Заявки), Organization structured data, sitemap tweaks.'
+package: DHP
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - drupal:block
+  - drupal:file
+  - drupal:image
+  - drupal:link
+  - drupal:media
+  - drupal:menu_link_content
+  - drupal:node
+  - drupal:options
+  - drupal:taxonomy
+  - simple_sitemap:simple_sitemap
+configure: dhp_site.contacts

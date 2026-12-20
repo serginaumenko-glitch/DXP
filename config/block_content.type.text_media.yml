@@ -1,0 +1,8 @@
+uuid: 1e0d673d-3703-437c-8c9a-feae981a9e2f
+langcode: uk
+status: true
+dependencies: {  }
+id: text_media
+label: 'Текст і фото'
+revision: true
+description: 'DHP: Текст і фото'

@@ -1,0 +1,8 @@
+uuid: a4fcc121-d05f-47d6-9928-32995ded8a1e
+langcode: uk
+status: true
+dependencies: {  }
+id: lead_form
+label: 'Форма заявки'
+revision: true
+description: 'DHP: Форма заявки'

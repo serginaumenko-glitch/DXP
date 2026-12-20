@@ -1,0 +1,31 @@
+uuid: 60830591-d22d-42dd-b6da-c880c285a686
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.step_item.field_text
+    - field.field.paragraph.step_item.field_title
+    - paragraphs.paragraphs_type.step_item
+id: paragraph.step_item.default
+targetEntityType: paragraph
+bundle: step_item
+mode: default
+content:
+  field_text:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

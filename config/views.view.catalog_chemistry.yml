@@ -1,0 +1,265 @@
+uuid: e68a5bdc-4e1b-4c3b-9769-7c48304f8971
+langcode: uk
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.catalog
+    - node.type.chemical
+    - taxonomy.vocabulary.chem_direction
+    - taxonomy.vocabulary.chem_process
+    - taxonomy.vocabulary.metal
+  module:
+    - better_exposed_filters
+    - dhp_blocks
+    - node
+    - taxonomy
+    - user
+third_party_settings:
+  dhp_blocks:
+    catalog:
+      noun: препаратів
+      empty:
+        title: 'Немає препаратів з таким поєднанням'
+        text: 'Змініть метал чи процес або запитайте технолога.'
+        link_title: 'Запитати технолога'
+        link_url: '/contacts#request'
+      filters:
+        direction:
+          all: 'Усі напрямки'
+id: catalog_chemistry
+label: 'Каталог хімії'
+module: views
+description: ''
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Каталог хімії'
+      pager:
+        type: mini
+        options:
+          offset: 0
+          items_per_page: 24
+      exposed_form:
+        type: bef
+        options:
+          submit_button: Застосувати
+          reset_button: true
+          reset_button_label: 'Скинути фільтри'
+          exposed_sorts_label: Сортування
+          expose_sort_order: false
+          bef:
+            general:
+              autosubmit: true
+              autosubmit_hide: true
+              reset_button_always_show: true
+            sort:
+              plugin_id: default
+            filter:
+              field_direction_target_id:
+                plugin_id: bef_links
+              field_metals_target_id:
+                plugin_id: bef_links
+              field_process_target_id:
+                plugin_id: bef_links
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      empty:
+        empty:
+          id: empty
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<div class="rounded-card border border-line bg-surface p-10 text-center"><p class="font-display text-xl font-semibold">Немає препаратів з таким поєднанням</p><p class="mt-2 text-muted">Спробуйте інший фільтр або <a class="text-primary underline" href="?">скиньте фільтри</a>.</p></div>'
+          tokenize: false
+      sorts:
+        field_direction_target_id:
+          id: field_direction_target_id
+          table: node__field_direction
+          field: field_direction_target_id
+          plugin_id: standard
+          order: ASC
+          expose:
+            label: 'За напрямком'
+            field_identifier: direction_sort
+          exposed: true
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          entity_type: node
+          entity_field: title
+          plugin_id: standard
+          order: ASC
+          expose:
+            label: 'За кодом'
+            field_identifier: code
+          exposed: true
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          entity_type: node
+          entity_field: nid
+          plugin_id: standard
+          order: ASC
+          exposed: false
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            chemical: chemical
+          group: 1
+        field_direction_target_id:
+          id: field_direction_target_id
+          table: node__field_direction
+          field: field_direction_target_id
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_direction_target_id_op
+            label: Напрямок
+            identifier: direction
+            required: false
+            remember: false
+            multiple: false
+            reduce: false
+          vid: chem_direction
+          type: select
+          hierarchy: false
+          limit: true
+        field_metals_target_id:
+          id: field_metals_target_id
+          table: node__field_metals
+          field: field_metals_target_id
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_metals_target_id_op
+            label: Метал
+            identifier: metal
+            required: false
+            remember: false
+            multiple: false
+            reduce: false
+          vid: metal
+          type: select
+          hierarchy: false
+          limit: true
+        field_process_target_id:
+          id: field_process_target_id
+          table: node__field_process
+          field: field_process_target_id
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_process_target_id_op
+            label: Процес
+            identifier: process
+            required: false
+            remember: false
+            multiple: false
+            reduce: false
+          vid: chem_process
+          type: select
+          hierarchy: false
+          limit: true
+      style:
+        type: html_list
+        options:
+          grouping: {  }
+          row_class: ''
+          type: ul
+          wrapper_class: ''
+          class: 'dhp-grid dhp-grid--catalog'
+      row:
+        type: 'entity:node'
+        options:
+          view_mode: catalog
+      query:
+        type: views_query
+        options:
+          distinct: true
+      css_class: dhp-catalog
+      use_ajax: true
+      header:
+        result:
+          id: result
+          table: views
+          field: result
+          plugin_id: result
+          content: '<h2 class="sr-only">Результати</h2><p class="text-sm text-muted">Показано @total препаратів</p>'
+      footer:
+        footer:
+          id: footer
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<div class="mt-8 flex flex-col gap-3 rounded-card border border-dashed border-line p-6 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-semibold">Не знайшли потрібний препарат?</p><p class="text-sm text-muted">Опишіть метал і процес — технолог ДХП підбере рішення.</p></div><a href="/contacts#request" class="shrink-0 rounded-card border border-line px-5 py-3 font-semibold hover:border-ink">Запитати технолога</a></div>'
+          tokenize: false
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'url.query_args:sort_by'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  catalog:
+    id: catalog
+    display_title: Каталог
+    display_plugin: block
+    position: 1
+    display_options:
+      display_extenders: {  }
+      block_description: 'Каталог хімії'
+      block_hide_empty: false
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'url.query_args:sort_by'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }

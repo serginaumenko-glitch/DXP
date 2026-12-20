@@ -1,0 +1,41 @@
+dhp_site.contacts:
+  type: config_object
+  label: 'Company contacts'
+  mapping:
+    main_phone:
+      type: label
+      label: 'Main phone'
+    extra_phones:
+      type: sequence
+      label: 'Extra phones'
+      sequence:
+        type: string
+        label: 'Phone'
+    email:
+      type: email
+      label: 'Email'
+    viber:
+      type: uri
+      label: 'Viber link'
+    telegram:
+      type: uri
+      label: 'Telegram link'
+    locations:
+      type: sequence
+      label: 'Locations'
+      sequence:
+        type: mapping
+        label: 'Location'
+        mapping:
+          label:
+            type: label
+            label: 'Address'
+          map_url:
+            type: uri
+            label: 'Map link'
+    footer_text:
+      type: text
+      label: 'Footer description'
+    trademark_text:
+      type: label
+      label: 'Trademark line'

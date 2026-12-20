@@ -1,0 +1,22 @@
+uuid: b5155c8f-2298-4c5d-baaa-f9a42e8d05bb
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_color
+    - node.type.powder_paint
+  module:
+    - color_field
+id: node.powder_paint.field_color
+field_name: field_color
+entity_type: node
+bundle: powder_paint
+label: 'Колір для зразка'
+description: 'Колір зразка на сайті (відтінок на екрані наближений).'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  opacity: 0
+field_type: color_field_type

@@ -1,0 +1,25 @@
+uuid: a69e9890-e968-4c77-ae98-a060f18f7c0e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_application
+    - node.type.chemical
+    - taxonomy.vocabulary.application_method
+id: node.chemical.field_application
+field_name: field_application
+entity_type: node
+bundle: chemical
+label: 'Спосіб нанесення'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      application_method: application_method
+    auto_create: false
+field_type: entity_reference

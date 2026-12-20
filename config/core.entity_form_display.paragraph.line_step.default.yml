@@ -1,0 +1,90 @@
+uuid: b51bf63b-319c-4cf1-b124-7892a2365af7
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.line_step.field_answer
+    - field.field.paragraph.line_step.field_image
+    - field.field.paragraph.line_step.field_link
+    - field.field.paragraph.line_step.field_nodes
+    - field.field.paragraph.line_step.field_note
+    - field.field.paragraph.line_step.field_text
+    - field.field.paragraph.line_step.field_title
+    - field.field.paragraph.line_step.field_value
+    - paragraphs.paragraphs_type.line_step
+  module:
+    - link
+    - media_library
+id: paragraph.line_step.default
+targetEntityType: paragraph
+bundle: line_step
+mode: default
+content:
+  field_answer:
+    type: string_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  field_image:
+    type: media_library_widget
+    weight: 7
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 5
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_nodes:
+    type: entity_reference_autocomplete
+    weight: 3
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_note:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_value:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

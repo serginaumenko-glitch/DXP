@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Admin tabs (View / Edit / Layout …), styled like Gin's tabs. In the
+ * content gutter (.wrap): node pages are full width.
+ */
+#}
+{% if primary %}
+  <h2 class="visually-hidden">{{ 'Primary tabs'|t }}</h2>
+  <nav class="dhp-tabs wrap" aria-label="{{ 'Primary tabs'|t }}"><ul class="dhp-tabs__list">{{ primary }}</ul></nav>
+{% endif %}
+{% if secondary %}
+  <h2 class="visually-hidden">{{ 'Secondary tabs'|t }}</h2>
+  <nav class="dhp-tabs dhp-tabs--secondary wrap" aria-label="{{ 'Secondary tabs'|t }}"><ul class="dhp-tabs__list">{{ secondary }}</ul></nav>
+{% endif %}

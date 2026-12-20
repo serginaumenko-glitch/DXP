@@ -1,0 +1,24 @@
+uuid: edd4e9a1-8577-45a2-9d81-498c9a6df11e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.metal_tiles
+    - field.storage.block_content.field_intro
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 300
+id: block_content.metal_tiles.field_intro
+field_name: field_intro
+entity_type: block_content
+bundle: metal_tiles
+label: Вступ
+description: 'Короткий текст під заголовком, 1–2 речення.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

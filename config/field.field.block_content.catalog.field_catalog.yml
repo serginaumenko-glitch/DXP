@@ -1,0 +1,21 @@
+uuid: 141c8bec-04b0-46f5-99cf-cde0e1f635c0
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.catalog
+    - field.storage.block_content.field_catalog
+  module:
+    - options
+id: block_content.catalog.field_catalog
+field_name: field_catalog
+entity_type: block_content
+bundle: catalog
+label: Каталог
+description: 'Які товари показати з фільтрами.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

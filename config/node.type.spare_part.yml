@@ -1,0 +1,11 @@
+uuid: 065649bb-6946-4f3c-8aa6-090cc1d5b87e
+langcode: uk
+status: true
+dependencies: {  }
+name: 'Запчастина Gema'
+type: spare_part
+description: 'Запчастина з артикулом.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

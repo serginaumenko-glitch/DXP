@@ -1,0 +1,11 @@
+uuid: 4580b07c-0f5a-4285-9e96-d850152329db
+langcode: uk
+status: true
+dependencies: {  }
+id: catalog
+block_id: 'inline_block:catalog'
+category: dhp_products
+label: Каталог
+image_path: /themes/custom/dhp/images/blocks/catalog.png
+image_alt: Каталог
+weight: 3

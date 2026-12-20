@@ -1,0 +1,27 @@
+uuid: 477ecf97-5333-4973-952b-d054d5fe8afe
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_nodes
+    - node.type.chemical
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.field_nodes
+field_name: field_nodes
+entity_type: paragraph
+bundle: line_step
+label: Препарати
+description: 'Картки препаратів на цьому етапі, в цьому порядку. У компактному вигляді етап веде на перший з них.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      chemical: chemical
+    sort:
+      field: title
+      direction: ASC
+field_type: entity_reference

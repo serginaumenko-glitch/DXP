@@ -1,0 +1,8 @@
+uuid: 43d1e962-ca8a-4877-88ff-882bb6a63a4d
+langcode: uk
+status: true
+dependencies: {  }
+id: image_banner
+label: Банер-зображення
+revision: true
+description: 'DHP: Банер-зображення'

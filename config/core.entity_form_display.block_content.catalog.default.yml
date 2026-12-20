@@ -1,0 +1,69 @@
+uuid: 9da346dc-8677-4af2-885c-921e7eea2f29
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.catalog
+    - field.field.block_content.catalog.field_caption
+    - field.field.block_content.catalog.field_caption_link
+    - field.field.block_content.catalog.field_caption_text
+    - field.field.block_content.catalog.field_catalog
+    - field.field.block_content.catalog.field_heading
+    - field.field.block_content.catalog.field_link
+    - field.field.block_content.catalog.field_text
+id: block_content.catalog.default
+targetEntityType: block_content
+bundle: catalog
+mode: default
+content:
+  field_caption:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_caption_link:
+    type: link_default
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_caption_text:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_catalog:
+    type: options_select
+    weight: -20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_heading:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: -8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_text:
+    type: string_textarea
+    weight: -9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden:
+  info: true

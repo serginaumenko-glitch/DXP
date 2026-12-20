@@ -1,0 +1,360 @@
+<?php
+
+/**
+ * @file
+ * Theme functions for DHP.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Extension\ThemeSettingsProvider;
+use Drupal\Core\Template\Attribute;
+use Drupal\views\ViewExecutable;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Menu\MenuTreeParameters;
+use Drupal\Core\Url;
+use Drupal\dhp_site\SiteData;
+use Drupal\dhp_catalog\MetalName;
+
+/**
+ * Palettes defined in src/css/tokens.css, keyed by data-palette value.
+ *
+ * @return array<string, string>
+ *   Palette labels keyed by id.
+ */
+function dhp_palettes(): array {
+  return [
+    'steel' => 'Сталь Gema (RAL 5017)',
+    'signal' => 'Сигнал (RAL 1023)',
+    'petrol' => 'Фосфат і мідь (RAL 5021)',
+    'oxide' => 'Оксидний ґрунт (RAL 3009)',
+    'night' => 'Нічна зміна (RAL 2004)',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ */
+function dhp_preprocess_html(array &$variables): void {
+  // Connect to the font host early (fonts are in the dhp/fonts library).
+  foreach (['https://fonts.googleapis.com' => FALSE, 'https://fonts.gstatic.com' => TRUE] as $href => $crossorigin) {
+    $variables['#attached']['html_head'][] = [[
+      '#tag' => 'link',
+      '#attributes' => ['rel' => 'preconnect', 'href' => $href] + ($crossorigin ? ['crossorigin' => ''] : []),
+    ], 'dhp_preconnect_' . md5($href),
+    ];
+  }
+  $settings = \Drupal::service(ThemeSettingsProvider::class);
+  $palette = $settings->getSetting('palette', 'dhp') ?? 'steel';
+  if (!isset(dhp_palettes()[$palette])) {
+    $palette = 'steel';
+  }
+  $switcher = (bool) ($settings->getSetting('palette_switcher', 'dhp') ?? TRUE);
+
+  $variables['html_attributes']->setAttribute('data-palette', $palette);
+
+  // Apply the visitor's saved palette before CSS loads, so the page does not
+  // flash in the default palette. Only known palette ids are accepted.
+  if ($switcher) {
+    $allowed = json_encode(array_keys(dhp_palettes()));
+    $variables['#attached']['html_head'][] = [
+      [
+        '#tag' => 'script',
+        '#value' => Markup::create("try{var p=localStorage.getItem('dhp-palette');if(p&&{$allowed}.indexOf(p)>-1)document.documentElement.setAttribute('data-palette',p)}catch(e){}"),
+        '#weight' => -1000,
+      ],
+      'dhp_palette_early',
+    ];
+  }
+
+  $variables['#attached']['drupalSettings']['dhp']['palette'] = [
+    'default' => $palette,
+    'switcher' => $switcher,
+  ];
+  $variables['#cache']['tags'][] = 'config:dhp.settings';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.html.twig.
+ */
+function dhp_preprocess_page(array &$variables): void {
+  $route = \Drupal::routeMatch()->getRouteName();
+  // Node pages are Layout Builder pages: sections set their own width.
+  // The search page has its own header band.
+  $variables['full_width'] = in_array($route, [
+    'entity.node.canonical',
+    'view.search.page',
+  ], TRUE);
+  // Log in, password reset and registration: a narrow centred card.
+  $variables['auth_page'] = in_array($route, [
+    'user.login',
+    'user.pass',
+    'user.register',
+    'user.reset',
+    'user.reset.form',
+  ], TRUE);
+  // 403/404 (core error routes): the dhp:error-page component.
+  $code = ['system.403' => 403, 'system.404' => 404][$route] ?? NULL;
+  $variables['error_page'] = $code ? _dhp_error_page($code) : NULL;
+}
+
+/**
+ * The 403/404 page: message, actions and the main menu sections.
+ */
+function _dhp_error_page(int $code): array {
+  $cache = (new CacheableMetadata())->addCacheTags(['config:system.menu.main']);
+  $home = ['title' => t('На головну'), 'url' => Url::fromRoute('<front>')->toString()];
+  $consult = ['title' => t('Консультація'), 'url' => SiteData::requestUrl()];
+  $props = ['code' => $code, 'search_url' => NULL];
+  if ($code === 404) {
+    $props += [
+      'title' => t('Сторінку не знайдено'),
+      'lead' => t('Можливо, посилання застаріло або сторінку перенесли. Знайдіть потрібне в каталозі або оберіть розділ нижче.'),
+      'actions' => [['primary' => TRUE] + $home, $consult],
+    ];
+    if (\Drupal::service('router.route_provider')->getRoutesByNames(['view.search.page'])) {
+      $props['search_url'] = Url::fromRoute('view.search.page')->toString();
+    }
+  }
+  else {
+    $cache->addCacheContexts(['user.roles:authenticated']);
+    // The 403 subrequest carries the requested page as ?destination.
+    $login = Url::fromRoute('user.login', [], ['query' => \Drupal::destination()->getAsArray()]);
+    $props += \Drupal::currentUser()->isAnonymous() ? [
+      'title' => t('Потрібно увійти'),
+      'lead' => t('Ця сторінка доступна лише після входу на сайт.'),
+      'actions' => [['title' => t('Увійти'), 'url' => $login->toString(), 'primary' => TRUE], $home],
+    ] : [
+      'title' => t('Немає доступу'),
+      'lead' => t('Ваш обліковий запис не має прав на перегляд цієї сторінки.'),
+      'actions' => [['primary' => TRUE] + $home, $consult],
+    ];
+  }
+  $props['links'] = _dhp_menu_sections($cache);
+  $build = ['#type' => 'component', '#component' => 'dhp:error-page', '#props' => $props];
+  $cache->applyTo($build);
+  return $build;
+}
+
+/**
+ * Top-level main menu links, each with its first submenu titles as a hint.
+ *
+ * @return list<array{title: string, url: string, text: string}>
+ *   Links the current user may open.
+ */
+function _dhp_menu_sections(CacheableMetadata $cache): array {
+  $tree = \Drupal::menuTree();
+  $parameters = (new MenuTreeParameters())->setMaxDepth(2)->onlyEnabledLinks();
+  $elements = $tree->transform($tree->load('main', $parameters), [
+    ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+    ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+  ]);
+  $links = [];
+  foreach ($elements as $element) {
+    if ($element->access) {
+      $cache->addCacheableDependency($element->access);
+    }
+    if (!$element->access?->isAllowed()) {
+      continue;
+    }
+    $children = array_filter($element->subtree, fn($child) => $child->access?->isAllowed());
+    $links[] = [
+      'title' => (string) $element->link->getTitle(),
+      'url' => $element->link->getUrlObject()->toString(),
+      'text' => implode(' · ', array_map(fn($child) => (string) $child->link->getTitle(), array_slice($children, 0, 3))),
+    ];
+  }
+  return $links;
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page_title.
+ *
+ * Landing and product pages print their H1 in the hero; the core page title
+ * would be a second H1.
+ */
+function dhp_preprocess_page_title(array &$variables): void {
+  $variables['#cache']['contexts'][] = 'route';
+  if (\Drupal::routeMatch()->getRouteName() === 'view.search.page') {
+    $variables['title'] = NULL;
+    return;
+  }
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (\Drupal::routeMatch()->getRouteName() === 'entity.node.canonical' && $node instanceof
+  NodeInterface    && in_array($node->bundle(), ['landing_page', 'equipment', 'chemical', 'spare_part', 'powder_paint'], TRUE)) {
+    $variables['title'] = NULL;
+  }
+}
+
+/**
+ * Catalog texts set by the DHP «Каталог» block (BlockData::catalog()).
+ */
+function _dhp_catalog(?ViewExecutable $view): ?array {
+  return $view?->element['#dhp_catalog'] ?? NULL;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for views_view.
+ */
+function dhp_theme_suggestions_views_view_alter(array &$suggestions, array $variables): void {
+  if (_dhp_catalog($variables['view'] ?? NULL)) {
+    $suggestions[] = 'views_view__dhp_catalog';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_view: catalog header data.
+ */
+function dhp_preprocess_views_view(array &$variables): void {
+  if ($variables['view']->id() === 'search') {
+    $variables['keys'] = trim((string) ($variables['view']->getExposedInput()['keys'] ?? ''));
+    $variables['total'] = (int) ($variables['view']->total_rows ?? count($variables['view']->result));
+  }
+  if ($catalog = _dhp_catalog($variables['view'])) {
+    $variables['catalog'] = $catalog + ['total' => (int) ($variables['view']->total_rows ?? count($variables['view']->result))];
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for views_exposed_form.
+ *
+ * Catalog filters: labels become eyebrows in the template, «all» options get
+ * readable names, metals show their symbol, chips get their style.
+ */
+function dhp_form_views_exposed_form_alter(array &$form, FormStateInterface $form_state): void {
+  // Search page: one large field with a magnifier, Enter submits.
+  if ($form_state->get('view')?->id() === 'search' && isset($form['keys'])) {
+    $form['#attributes']['class'][] = 'dhp-search-form';
+    $form['#attributes']['role'] = 'search';
+    $form['keys']['#title_display'] = 'invisible';
+    $form['keys']['#type'] = 'search';
+    $form['keys']['#attributes']['autocomplete'] = 'off';
+    $form['keys']['#attributes']['class'][] = 'w-full rounded-card border border-line bg-bg py-4 pl-12 pr-4 text-lg focus:border-primary focus:outline-none';
+    $form['actions']['#attributes']['class'][] = 'sr-only';
+    return;
+  }
+  if (!($catalog = _dhp_catalog($form_state->get('view')))) {
+    return;
+  }
+  $form['#dhp_catalog'] = $catalog;
+  // Full sidebar height, so the sticky filter panel can follow the scroll.
+  $form['#attributes']['class'][] = 'lg:h-full';
+  foreach ($catalog['filters'] as $key => $filter) {
+    if (!isset($form[$key])) {
+      continue;
+    }
+    $form[$key]['#dhp_chip'] = $filter['style'];
+    $form[$key]['#title_display'] = 'invisible';
+    // The description shows as the hint under the eyebrow (template); below
+    // the chips it stays for screen readers only (aria-describedby).
+    $form[$key]['#description_display'] = 'invisible';
+    if (isset($form[$key]['#options']['All'])) {
+      $form[$key]['#options']['All'] = $filter['all'];
+    }
+    if (!empty($filter['symbols'])) {
+      foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadMultiple(array_filter(array_keys($form[$key]['#options']), 'is_numeric')) as $tid => $term) {
+        if ($symbol = $term->get('field_symbol')->value) {
+          // «Fe · Сталь»: the short name, as on the product chips.
+          $form[$key]['#options'][$tid] = $symbol . ' · ' . MetalName::short((string) $term->label());
+        }
+      }
+    }
+  }
+  if (isset($form['sort_by'])) {
+    $form['sort_by']['#title'] = t('Сортувати');
+    $form['sort_by']['#attributes']['class'][] = 'rounded-card border border-line bg-surface px-3 py-2';
+  }
+  if (isset($form['actions']['reset'])) {
+    $form['actions']['reset']['#attributes']['class'] = [
+      'cursor-pointer',
+      'bg-transparent',
+      'p-0',
+      'text-sm',
+      'font-semibold',
+      'text-primary',
+      'hover:underline',
+    ];
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for views_exposed_form.
+ */
+function dhp_theme_suggestions_views_exposed_form_alter(array &$suggestions, array $variables): void {
+  if (!empty($variables['form']['#dhp_catalog'])) {
+    $suggestions[] = 'views_exposed_form__dhp_catalog';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views_exposed_form: filter groups.
+ */
+function dhp_preprocess_views_exposed_form(array &$variables): void {
+  if (!($catalog = $variables['form']['#dhp_catalog'] ?? NULL)) {
+    return;
+  }
+  $variables['catalog'] = $catalog;
+  $variables['filters'] = [];
+  foreach ($catalog['filters'] as $key => $filter) {
+    if (isset($variables['form'][$key])) {
+      $variables['filters'][] = [
+        'key' => $key,
+        'label' => $variables['form'][$key]['#title'] ?? '',
+        'hint' => $filter['hint'] ?? NULL,
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for bef_links: catalog chip classes.
+ */
+function dhp_preprocess_bef_links(array &$variables): void {
+  $style = $variables['element']['#dhp_chip'] ?? NULL;
+  if (!$style) {
+    return;
+  }
+  $chip = $style === 'stack'
+    ? [
+      'f-chip',
+      'shrink-0',
+      'cursor-pointer',
+      'rounded-card',
+      'border',
+      'border-line',
+      'bg-surface',
+      'px-3',
+      'py-2',
+      'text-left',
+      'text-sm',
+      'font-medium',
+    ]
+    : [
+      'f-chip',
+      'shrink-0',
+      'cursor-pointer',
+      'rounded-full',
+      'border',
+      'border-line',
+      'bg-surface',
+      'px-3',
+      'py-1.5',
+      'text-sm',
+    ];
+  foreach ($variables['children'] ?? [] as $child) {
+    if (isset($variables['element'][$child])) {
+      $variables['element'][$child]['#attributes']['class'] = array_merge($variables['element'][$child]['#attributes']['class'] ?? [], $chip);
+    }
+  }
+  // Full class names: Tailwind keeps only classes it finds written out.
+  $class = $style === 'stack' ? 'dhp-filter dhp-filter--stack' : 'dhp-filter dhp-filter--pills';
+  if ($variables['attributes'] instanceof Attribute) {
+    $variables['attributes']->addClass($class);
+  }
+  else {
+    $variables['attributes']['class'][] = $class;
+  }
+}

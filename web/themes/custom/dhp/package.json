@@ -1,0 +1,12 @@
+{
+  "name": "dhp-theme",
+  "private": true,
+  "description": "Tailwind build for the DHP Drupal theme.",
+  "scripts": {
+    "build": "tailwindcss -i ./src/css/dhp.css -o ./dist/dhp.css --minify",
+    "watch": "tailwindcss -i ./src/css/dhp.css -o ./dist/dhp.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

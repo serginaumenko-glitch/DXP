@@ -1,0 +1,30 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'contacts-panel'
+status: stable
+description: 'Main phone, other numbers, email, locations; optionally the request form beside them.'
+props:
+  type: object
+  properties:
+    main_phone:
+      type: [object, "null"]
+    phones:
+      type: array
+    email:
+      type: [string, "null"]
+    viber:
+      type: [string, "null"]
+    telegram:
+      type: [string, "null"]
+    locations:
+      type: array
+    form_id:
+      type: [string, "null"]
+    eyebrow:
+      type: [string, "null"]
+    heading:
+      type: [string, "null"]
+    text:
+      type: [string, "null"]
+slots:
+  form:
+    title: Form

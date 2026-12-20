@@ -1,0 +1,24 @@
+uuid: 10af40eb-921d-4de0-bca6-7e6dd44eaae7
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_image
+    - media.type.image
+    - node.type.spare_part
+id: node.spare_part.field_image
+field_name: field_image
+entity_type: node
+bundle: spare_part
+label: Фото
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

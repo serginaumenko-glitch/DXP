@@ -15,11 +15,27 @@
         }
     ],
     "require": {
-        "composer/installers": "^2.3",
-        "drupal/core-composer-scaffold": "^12",
-        "drupal/core-recipe-unpack": "^12",
-        "drupal/core-project-message": "^12",
-        "drupal/core-recommended": "^12"
+        "composer/installers": "^2.4",
+        "drupal/admin_toolbar": "^3.8",
+        "drupal/better_exposed_filters": "^8.0",
+        "drupal/color_field": "^3.0",
+        "drupal/core-composer-scaffold": "^11",
+        "drupal/core-project-message": "^11",
+        "drupal/core-recipe-unpack": "^11",
+        "drupal/core-recommended": "^11",
+        "drupal/entity_reference_revisions": "^1.15",
+        "drupal/gin": "^5.0",
+        "drupal/layout_builder_browser": "^1.9",
+        "drupal/layout_builder_modal": "^2.0",
+        "drupal/layout_builder_restrictions": "^3.0",
+        "drupal/metatag": "^2.2",
+        "drupal/paragraphs": "^1.19",
+        "drupal/pathauto": "^1.16",
+        "drupal/redirect": "^1.11",
+        "drupal/search_api": "^1.44",
+        "drupal/simple_sitemap": "^4.2",
+        "drupal/token": "^1.18",
+        "drupal/toolbar": "^2.0"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -29,14 +45,15 @@
     "config": {
         "allow-plugins": {
             "composer/installers": true,
-            "drupal/core-composer-scaffold": true,
-            "drupal/core-recipe-unpack": true,
-            "drupal/core-project-message": true,
-            "phpstan/extension-installer": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
+            "drupal/core-composer-scaffold": true,
+            "drupal/core-project-message": true,
+            "drupal/core-recipe-unpack": true,
             "php-http/discovery": true,
             "php-tuf/composer-integration": true,
-            "symfony/runtime": true
+            "phpstan/extension-installer": true,
+            "symfony/runtime": true,
+            "tbachert/spi": true
         },
         "sort-packages": true
     },
@@ -44,6 +61,11 @@
         "drupal-scaffold": {
             "locations": {
                 "web-root": "web/"
+            },
+            "file-mapping": {
+                "[web-root]/robots.txt": {
+                    "append": "assets/scaffold/robots-append.txt"
+                }
             }
         },
         "installer-paths": {
@@ -99,5 +121,20 @@
                 "      composer remove drupal/core-project-message"
             ]
         }
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "drupal/coder": "^9",
+        "drupal/core-dev": "^11",
+        "drush/drush": "^13.6",
+        "mglaman/phpstan-drupal": "^2.5",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "weitzman/drupal-test-traits": "^2"
+    },
+    "scripts": {
+        "phpcs": "phpcs",
+        "phpstan": "phpstan analyse --memory-limit=1G"
     }
 }

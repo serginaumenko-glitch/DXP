@@ -1,0 +1,33 @@
+# Optional texts of a catalog view (a view with a «catalog» display), read
+# by CatalogBuilder::settings(). Everything else comes from the view.
+views.view.*.third_party.dhp_blocks:
+  type: mapping
+  label: 'DHP catalog'
+  mapping:
+    catalog:
+      type: mapping
+      label: 'Catalog texts'
+      mapping:
+        noun:
+          type: label
+          label: 'Counter noun («Показано N …»)'
+        empty:
+          type: mapping
+          label: 'No results'
+          mapping:
+            title: { type: label, label: Title }
+            text: { type: label, label: Text }
+            link_title: { type: label, label: 'Link title' }
+            link_url: { type: path, label: 'Link URL' }
+        filters:
+          type: sequence
+          label: 'Filters by identifier'
+          sequence:
+            type: mapping
+            mapping:
+              all: { type: label, label: '«All» option' }
+              style:
+                type: string
+                label: 'stack or pills'
+                constraints:
+                  Choice: [stack, pills]

@@ -1,0 +1,12 @@
+<a href="{{ url }}" class="flex items-center gap-4 rounded-card border border-line bg-surface p-3 hover:border-primary">
+  {% if image %}
+    <img src="{{ image }}" alt="" loading="lazy" class="h-16 w-20 shrink-0 rounded-card bg-plate object-contain">
+  {% else %}
+    <span class="grid h-16 w-20 shrink-0 place-items-center rounded-card bg-surface2 font-mono text-xs text-muted">{{ kind }}</span>
+  {% endif %}
+  <span class="min-w-0">
+    <span class="block text-xs text-muted">{{ kind }}</span>
+    <span class="block font-semibold">{{ title }}</span>
+    {% if text %}<span class="block truncate text-sm text-muted">{{ text }}</span>{% endif %}
+  </span>
+</a>

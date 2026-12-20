@@ -1,0 +1,21 @@
+uuid: 37b893fb-2e52-48fe-8446-3d939a05e8c5
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_params
+    - node.type.chemical
+  module:
+    - dhp_catalog
+id: node.chemical.field_params
+field_name: field_params
+entity_type: node
+bundle: chemical
+label: 'Параметри процесу'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: spec_row

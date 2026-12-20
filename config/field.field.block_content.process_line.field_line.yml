@@ -1,0 +1,23 @@
+uuid: a70c9ef1-8336-4094-a1bb-9c107e14580a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+    - field.storage.block_content.field_line
+id: block_content.process_line.field_line
+field_name: field_line
+entity_type: block_content
+bundle: process_line
+label: 'Кроки з бібліотеки'
+description: 'Коли власних кроків немає: взяти кроки з блоку «Технологічна лінія» в бібліотеці блоків. Зміни там видно всюди.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:block_content'
+  handler_settings:
+    target_bundles:
+      process_line: process_line
+field_type: entity_reference

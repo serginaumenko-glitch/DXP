@@ -1,0 +1,19 @@
+uuid: a142d554-7e1b-4671-9f6c-77a9c199e3d3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_subtitle
+    - node.type.powder_paint
+id: node.powder_paint.field_subtitle
+field_name: field_subtitle
+entity_type: node
+bundle: powder_paint
+label: 'Короткий опис'
+description: 'Одне-два речення для картки на головній, наприклад «Матова муарова фактура з ефектом «наждачки». Для зовнішніх і внутрішніх робіт.» До 160 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: 129de69e-ac77-49b0-8de8-dd7637c460c7
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.catalog
+    - field.storage.block_content.field_caption_text
+id: block_content.catalog.field_caption_text
+field_name: field_caption_text
+entity_type: block_content
+bundle: catalog
+label: 'Плашка під фільтрами: текст'
+description: 'До 120 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

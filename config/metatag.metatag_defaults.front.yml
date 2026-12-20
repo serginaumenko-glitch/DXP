@@ -1,0 +1,16 @@
+uuid: 142d17c4-ff05-436f-8a5b-a401a27cdd5a
+langcode: uk
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1noCXlegCr5HFehQRF1ViXy1jhU1jZ_sNN99a8Sj5jo
+id: front
+label: 'Головна сторінка'
+tags:
+  title: '[site:name] — хімія для підготовки металу та обладнання Gema'
+  description: 'Хімія для підготовки поверхні металу власних рецептур ДХП, гальваніка, порошкові фарби та обладнання Gema для порошкового фарбування.'
+  canonical_url: '[site:url]'
+  og_title: '[site:name]'
+  og_description: 'Хімія для підготовки поверхні металу, порошкові фарби та обладнання Gema.'
+  og_type: website
+  og_url: '[site:url]'

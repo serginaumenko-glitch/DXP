@@ -1,0 +1,27 @@
+uuid: b7200a0a-9cdd-4339-888f-87e35c0548ad
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_image_side
+field_name: field_image_side
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: right
+      label: Праворуч
+    -
+      value: left
+      label: Ліворуч
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

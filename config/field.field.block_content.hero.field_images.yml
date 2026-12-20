@@ -1,0 +1,24 @@
+uuid: 3483e1a3-0ad8-4a3f-b9db-e85438afb207
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_images
+    - media.type.image
+id: block_content.hero.field_images
+field_name: field_images
+entity_type: block_content
+bundle: hero
+label: 'Мозаїка фото'
+description: 'Замість одного фото: перше широке, наступні два квадратні.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

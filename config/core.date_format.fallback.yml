@@ -1,0 +1,10 @@
+uuid: 9d70f9ce-e49f-43c8-b404-ab3db76a0640
+langcode: uk
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: iIBLu1j9n6Oo5PW-wpu5gdyNs9Kvv4LMRqtQUdJjRz8
+id: fallback
+label: 'Резервний формат дати'
+locked: true
+pattern: 'D, j M Y - H:i'

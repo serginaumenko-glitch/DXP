@@ -1,0 +1,23 @@
+uuid: ab588236-0d74-484b-af21-dbec27f7b5d4
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_show_ral
+id: block_content.paint_showcase.field_show_ral
+field_name: field_show_ral
+entity_type: block_content
+bundle: paint_showcase
+label: 'Показувати кольори RAL'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: Увімкнено
+  off_label: Вимкнено
+field_type: boolean

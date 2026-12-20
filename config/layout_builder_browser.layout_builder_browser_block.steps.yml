@@ -1,0 +1,11 @@
+uuid: ce16b05c-15d1-44f4-871c-6615b4020165
+langcode: uk
+status: true
+dependencies: {  }
+id: steps
+block_id: 'inline_block:steps'
+category: dhp_content
+label: Кроки
+image_path: /themes/custom/dhp/images/blocks/steps.png
+image_alt: Кроки
+weight: 3

@@ -1,0 +1,27 @@
+uuid: 46624cd5-540c-47b7-b007-bcc468d49d0e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_extra_sections
+    - node.type.equipment
+    - paragraphs.paragraphs_type.bullet_section
+  module:
+    - entity_reference_revisions
+id: node.equipment.field_extra_sections
+field_name: field_extra_sections
+entity_type: node
+bundle: equipment
+label: 'Додаткові розділи'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      bullet_section: bullet_section
+    negate: 0
+field_type: entity_reference_revisions

@@ -1,0 +1,19 @@
+uuid: ed4e19cd-2151-49f5-9592-97aa929b825d
+langcode: uk
+status: true
+dependencies:
+  module:
+    - dhp_catalog
+    - node
+id: node.field_key_specs
+field_name: field_key_specs
+entity_type: node
+type: spec_row
+settings: {  }
+module: dhp_catalog
+locked: false
+cardinality: 6
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

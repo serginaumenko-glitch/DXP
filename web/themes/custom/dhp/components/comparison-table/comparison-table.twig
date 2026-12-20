@@ -1,0 +1,28 @@
+<div class="relative overflow-x-auto rounded-card border border-line">
+  <table class="w-full min-w-[720px] text-left text-sm">
+    <thead class="bg-surface2 text-xs uppercase tracking-wide text-muted">
+      <tr><th class="px-4 py-3 font-medium">{{ 'Модель'|t }}</th><th class="px-4 py-3 font-medium">{{ 'Забір порошку'|t }}</th><th class="px-4 py-3 font-medium">{{ 'Коли обирати'|t }}</th><th class="px-4 py-3"><span class="sr-only">{{ 'Деталі'|t }}</span></th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr class="border-t border-line">
+          <td class="px-4 py-3">
+            <a href="{{ r.url }}" class="flex items-center gap-3 font-semibold hover:text-primary">
+              {% if r.image %}<img src="{{ r.image }}" alt="" loading="lazy" class="h-12 w-16 shrink-0 rounded bg-plate object-contain">{% endif %}
+              {{ r.model }}
+            </a>
+          </td>
+          <td class="px-4 py-3">{% if r.intake %}<span class="whitespace-nowrap rounded-full bg-surface2 px-2.5 py-1 text-xs font-medium">{{ r.intake }}</span>{% endif %}</td>
+          <td class="px-4 py-3 text-muted">{{ r.when }}</td>
+          <td class="px-4 py-3 text-right"><a href="{{ r.url }}" class="font-semibold text-primary hover:underline" aria-label="{{ 'Деталі'|t }}: {{ r.model }}">{{ 'Деталі'|t }}</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if tip %}
+  <blockquote class="m-0 mt-8 max-w-3xl border-l-4 border-accent pl-5 text-lg">
+    {{ tip|nl2br }}
+    {% if tip_source %}<footer class="mt-2 text-sm text-muted">{{ tip_source }}</footer>{% endif %}
+  </blockquote>
+{% endif %}

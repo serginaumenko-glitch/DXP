@@ -1,0 +1,16 @@
+uuid: eb8d92ea-8b60-4776-9f49-356874a41d9c
+langcode: uk
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: hzgvcRgZHltqWf8hBmttoWh95tCJoPL25lPq9YSIRsY
+id: video
+label: Відео
+description: 'Локально розміщуваний відеофайл.'
+source: video_file
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_video_file
+field_map:
+  name: name

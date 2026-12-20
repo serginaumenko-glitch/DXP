@@ -1,0 +1,15 @@
+uuid: 5c11cdab-8d6a-4674-8425-b193d26d7248
+langcode: uk
+status: true
+dependencies: {  }
+id: node__equipment
+label: 'Вміст: Обладнання'
+tags:
+  title: '[node:title] — [node:field_subtitle] | [site:name]'
+  description: '[node:title]: [node:field_subtitle]. Обладнання Gema (Швейцарія), ціна під комплектацію — надішлемо пропозицію.'
+  canonical_url: '[node:url]'
+  og_title: '[node:title] — Gema'
+  og_description: '[node:field_subtitle]'
+  og_image: '[node:field_gallery:0:entity:field_media_image:og_image:url]'
+  og_type: website
+  og_url: '[current-page:url:absolute]'

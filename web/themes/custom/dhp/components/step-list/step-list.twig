@@ -1,0 +1,9 @@
+<ol class="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 {{ items|length >= 4 ? 'lg:grid-cols-4' : (items|length == 3 ? 'lg:grid-cols-3' : '') }}">
+  {% for s in items %}
+    <li class="bg-bg p-6">
+      <span class="num font-mono text-xs text-muted">{{ '%02d'|format(loop.index) }}</span>
+      <h3 class="mt-2 font-semibold">{{ s.title }}</h3>
+      {% if s.text %}<p class="mt-1 text-sm text-muted">{{ s.text }}</p>{% endif %}
+    </li>
+  {% endfor %}
+</ol>

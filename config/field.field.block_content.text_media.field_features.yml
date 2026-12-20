@@ -1,0 +1,27 @@
+uuid: 348b4b43-7441-49dd-9a3e-6b9a6512669d
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.text_media
+    - field.storage.block_content.field_features
+    - paragraphs.paragraphs_type.feature_item
+  module:
+    - entity_reference_revisions
+id: block_content.text_media.field_features
+field_name: field_features
+entity_type: block_content
+bundle: text_media
+label: Переваги
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      feature_item: feature_item
+    negate: 0
+field_type: entity_reference_revisions

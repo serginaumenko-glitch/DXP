@@ -1,0 +1,19 @@
+uuid: acbbd0a7-b9fd-4ce9-aa21-fe4d7480bbf3
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.bullet_section
+id: paragraph.bullet_section.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: bullet_section
+label: Заголовок
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

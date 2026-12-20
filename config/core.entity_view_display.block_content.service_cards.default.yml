@@ -1,0 +1,24 @@
+uuid: 74684c02-d863-4dbf-9576-e98afc32eedf
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.service_cards
+    - field.field.block_content.service_cards.field_background
+    - field.field.block_content.service_cards.field_eyebrow
+    - field.field.block_content.service_cards.field_heading
+    - field.field.block_content.service_cards.field_intro
+    - field.field.block_content.service_cards.field_items
+id: block_content.service_cards.default
+targetEntityType: block_content
+bundle: service_cards
+mode: default
+content: {  }
+hidden:
+  field_background: true
+  field_eyebrow: true
+  field_heading: true
+  field_intro: true
+  field_items: true
+  langcode: true
+  search_api_excerpt: true

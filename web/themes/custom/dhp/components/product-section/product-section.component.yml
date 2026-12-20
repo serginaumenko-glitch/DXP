@@ -1,0 +1,22 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Product section'
+status: stable
+description: 'Detail page section: anchor id, optional H2, content slot.'
+props:
+  type: object
+  properties:
+    id:
+      type: [string, "null"]
+    title:
+      type: [string, "null"]
+    inline:
+      type: [boolean, "null"]
+    band:
+      type: [string, "null"]
+    eyebrow:
+      type: [string, "null"]
+    link:
+      type: [object, "null"]
+slots:
+  content:
+    title: Content

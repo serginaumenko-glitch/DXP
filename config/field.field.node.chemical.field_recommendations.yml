@@ -1,0 +1,19 @@
+uuid: 26ab158e-31fc-4ec2-9ba6-585a8fd93191
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_recommendations
+    - node.type.chemical
+id: node.chemical.field_recommendations
+field_name: field_recommendations
+entity_type: node
+bundle: chemical
+label: 'Рекомендації щодо використання'
+description: 'Жирний початок пункту: **Меблі та фурнітура**: … або коротке перше речення «Мобільність. …».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

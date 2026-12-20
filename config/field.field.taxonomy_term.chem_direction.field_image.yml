@@ -1,0 +1,24 @@
+uuid: 280b1337-29d0-4ec8-bfe6-c496e55b5cb9
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_image
+    - media.type.image
+    - taxonomy.vocabulary.chem_direction
+id: taxonomy_term.chem_direction.field_image
+field_name: field_image
+entity_type: taxonomy_term
+bundle: chem_direction
+label: Зображення
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

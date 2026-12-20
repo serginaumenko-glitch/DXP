@@ -1,0 +1,23 @@
+uuid: aa8b8622-4751-477c-a47c-85c07ae4651e
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.paint_showcase
+    - field.storage.block_content.field_background
+  module:
+    - options
+id: block_content.paint_showcase.field_background
+field_name: field_background
+entity_type: block_content
+bundle: paint_showcase
+label: Фон
+description: 'Фон розділу.'
+required: false
+translatable: true
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {  }
+field_type: list_string

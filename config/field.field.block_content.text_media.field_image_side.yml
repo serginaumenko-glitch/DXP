@@ -1,0 +1,23 @@
+uuid: 61e6599d-ee92-4984-a0b8-241d3b2242af
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.text_media
+    - field.storage.block_content.field_image_side
+  module:
+    - options
+id: block_content.text_media.field_image_side
+field_name: field_image_side
+entity_type: block_content
+bundle: text_media
+label: Зображення
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: right
+default_value_callback: ''
+settings: {  }
+field_type: list_string

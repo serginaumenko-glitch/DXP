@@ -1,0 +1,104 @@
+/* ДХП design tokens — 5 palettes.
+   Values are RGB triplets so Tailwind opacity modifiers work: bg-primary/10, text-ink/70.
+   Switch palette with <html data-palette="steel|signal|petrol|oxide|night">.
+   In Drupal: attach as a global library; set data-palette from theme settings. */
+
+:root,
+[data-palette="steel"] {
+  /* 01 · Сталь Gema — RAL 5017 + RAL 5012 */
+  --bg: 244 246 249;
+  --surface: 255 255 255;
+  --surface-2: 232 237 243;
+  --ink: 14 27 43;
+  --muted: 84 98 117;
+  --line: 214 221 230;
+  --primary: 10 77 140;
+  --primary-ink: 255 255 255;
+  --accent: 0 122 172;
+  --accent-ink: 255 255 255;
+  --hero: 9 34 64;
+  --hero-ink: 233 241 250;
+  --radius: 10px;
+  color-scheme: light;
+  --accent-on-hero: 110 196 236;
+}
+
+[data-palette="signal"] {
+  /* 02 · Сигнал — RAL 7016 + RAL 1023 */
+  --bg: 238 239 238;
+  --surface: 255 255 255;
+  --surface-2: 226 228 228;
+  --ink: 30 33 36;
+  --muted: 90 96 101;
+  --line: 206 209 210;
+  --primary: 56 62 66;
+  --primary-ink: 255 255 255;
+  --accent: 247 181 0;
+  --accent-ink: 30 33 36;
+  --hero: 41 45 49;
+  --hero-ink: 244 245 245;
+  --radius: 4px;
+  color-scheme: light;
+  --accent-on-hero: 247 181 0;
+}
+
+[data-palette="petrol"] {
+  /* 03 · Фосфат і мідь — RAL 5021 + Cu */
+  --bg: 241 246 246;
+  --surface: 255 255 255;
+  --surface-2: 223 235 235;
+  --ink: 16 38 42;
+  --muted: 74 99 103;
+  --line: 203 221 222;
+  --primary: 21 101 112;
+  --primary-ink: 255 255 255;
+  --accent: 166 84 34;
+  --accent-ink: 255 255 255;
+  --hero: 12 52 58;
+  --hero-ink: 230 244 244;
+  --radius: 14px;
+  color-scheme: light;
+  --accent-on-hero: 240 168 120;
+}
+
+[data-palette="oxide"] {
+  /* 04 · Оксидний ґрунт — RAL 3009 + RAL 7035 */
+  --bg: 239 241 239;
+  --surface: 255 255 255;
+  --surface-2: 222 226 223;
+  --ink: 33 30 30;
+  --muted: 95 91 91;
+  --line: 205 209 206;
+  --primary: 128 46 38;
+  --primary-ink: 255 255 255;
+  --accent: 54 70 82;
+  --accent-ink: 255 255 255;
+  --hero: 56 29 26;
+  --hero-ink: 246 236 233;
+  --radius: 6px;
+  color-scheme: light;
+  --accent-on-hero: 184 204 218;
+}
+
+[data-palette="night"] {
+  /* 05 · Нічна зміна — RAL 7016 + RAL 2004 */
+  --bg: 22 26 30;
+  --surface: 32 37 42;
+  --surface-2: 43 49 55;
+  --ink: 232 235 238;
+  --muted: 152 160 168;
+  --line: 58 65 72;
+  --primary: 240 100 30;
+  --primary-ink: 24 16 10;
+  --accent: 104 178 212;
+  --accent-ink: 14 20 26;
+  --hero: 14 17 20;
+  --hero-ink: 240 242 244;
+  --radius: 8px;
+  color-scheme: dark;
+  --accent-on-hero: 104 178 212;
+}
+
+/* Product photos are shot on white; this plate keeps them consistent in every palette. */
+:root { --photo-plate: 255 255 255; }
+[data-palette="night"] { --photo-plate: 255 255 255; }

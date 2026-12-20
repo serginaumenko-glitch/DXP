@@ -1,0 +1,51 @@
+# Each DHP block type is rendered by one builder: a service tagged
+# dhp_blocks.builder with the block type as «bundle». BlockData collects them.
+services:
+  _defaults:
+    autowire: true
+
+  Drupal\dhp_blocks\BlockData:
+    tags:
+      - { name: service_collector, tag: dhp_blocks.builder, call: addBuilder }
+  Drupal\dhp_blocks\BlockFields: ~
+
+  Drupal\dhp_blocks\Builder\HeroBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: hero }]
+  Drupal\dhp_blocks\Builder\ImageBannerBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: image_banner }]
+  Drupal\dhp_blocks\Builder\CardGridBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: card_grid }]
+  Drupal\dhp_blocks\Builder\CategoryCardsBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: category_cards }]
+  Drupal\dhp_blocks\Builder\ProcessLineBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: process_line }]
+  Drupal\dhp_blocks\Builder\ProductRailBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: product_rail }]
+  Drupal\dhp_blocks\Builder\MetalTilesBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: metal_tiles }]
+  Drupal\dhp_blocks\Builder\TextMediaBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: text_media }]
+  Drupal\dhp_blocks\Builder\StatStripBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: stat_strip }]
+  Drupal\dhp_blocks\Builder\ComparisonBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: comparison }]
+  Drupal\dhp_blocks\Builder\CalloutBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: callout }]
+  Drupal\dhp_blocks\Builder\FaqBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: faq }]
+  Drupal\dhp_blocks\Builder\ServiceCardsBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: service_cards }]
+  Drupal\dhp_blocks\Builder\StepsBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: steps }]
+  Drupal\dhp_blocks\Builder\PaintShowcaseBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: paint_showcase }]
+  Drupal\dhp_blocks\Builder\CtaBandBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: cta_band }]
+  Drupal\dhp_blocks\Builder\LocationsBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: locations }]
+  Drupal\dhp_blocks\Builder\ContactsBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: contacts }]
+  Drupal\dhp_blocks\Builder\LeadFormBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: lead_form }]
+  Drupal\dhp_blocks\Builder\CatalogBuilder:
+    tags: [{ name: dhp_blocks.builder, bundle: catalog }]

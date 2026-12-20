@@ -1,0 +1,19 @@
+uuid: 18fd30b7-0ade-473f-8cee-7492e968b67f
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - link
+id: block_content.field_button
+field_name: field_button
+entity_type: block_content
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

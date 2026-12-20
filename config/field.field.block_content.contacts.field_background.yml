@@ -1,0 +1,23 @@
+uuid: a906db17-8ab5-40f4-a787-85db18a78d09
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.contacts
+    - field.storage.block_content.field_background
+  module:
+    - options
+id: block_content.contacts.field_background
+field_name: field_background
+entity_type: block_content
+bundle: contacts
+label: Фон
+description: 'Фон розділу.'
+required: false
+translatable: true
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {  }
+field_type: list_string

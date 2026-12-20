@@ -4,6 +4,7 @@
 /web/core/
 /web/modules/contrib/
 /web/themes/contrib/
+node_modules/
 /web/profiles/contrib/
 /web/libraries/
 /recipes
@@ -16,6 +17,7 @@
 /web/sites/*/*services*.yml
 !/web/sites/*/default.settings.php
 !/web/sites/*/default.services.yml
+!/web/sites/default/settings.ddev.php
 
 # Ignore user-generated files and private storage
 /web/sites/*/files
@@ -34,3 +36,7 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# Ignore database dumps
+*.sql
+*.sql.gz

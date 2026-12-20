@@ -1,0 +1,8 @@
+uuid: cbdf85c8-b524-4d7e-8492-0233fcde429b
+langcode: uk
+status: true
+dependencies: {  }
+id: process_line
+label: 'Технологічна лінія'
+revision: true
+description: 'DHP: Лінія підготовки'

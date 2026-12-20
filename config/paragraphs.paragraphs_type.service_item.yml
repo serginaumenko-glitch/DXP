@@ -1,0 +1,10 @@
+uuid: 5c27f11e-f915-422d-8ccd-cde6115be4a2
+langcode: uk
+status: true
+dependencies: {  }
+id: service_item
+label: Послуга
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

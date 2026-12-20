@@ -1,0 +1,19 @@
+uuid: eb7e4ab1-fdf6-43eb-8ca2-788d0120d765
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.contacts
+    - field.storage.block_content.field_text
+id: block_content.contacts.field_text
+field_name: field_text
+entity_type: block_content
+bundle: contacts
+label: 'Текст форми'
+description: 'Підказка під заголовком форми.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

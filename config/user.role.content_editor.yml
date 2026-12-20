@@ -1,0 +1,36 @@
+uuid: 82c2e61e-635c-4a33-8aa9-5c19251ea5cb
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.process_line
+  module:
+    - block_content
+    - contextual
+    - file
+    - node
+    - path
+    - system
+_core:
+  default_config_hash: uxipD1lJlegfp7danqbu2GDmZ7JNY5-HlXc3RfIdd2I
+id: content_editor
+label: 'Редактор вмісту'
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access block library'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'administer url aliases'
+  - 'create process_line block content'
+  - 'create url aliases'
+  - 'delete any process_line block content'
+  - 'delete own files'
+  - 'edit any process_line block content'
+  - 'revert all revisions'
+  - 'view all revisions'
+  - 'view any process_line block content history'
+  - 'view own unpublished content'
+  - 'view the administration theme'

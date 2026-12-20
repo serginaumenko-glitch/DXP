@@ -1,0 +1,20 @@
+uuid: bac8723f-a099-4d37-b1ce-eb8749f578ff
+langcode: uk
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_line_step
+field_name: field_line_step
+entity_type: taxonomy_term
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

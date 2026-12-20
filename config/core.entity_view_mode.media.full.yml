@@ -1,0 +1,13 @@
+uuid: 9e842515-7900-4e73-931a-cee6590ab9fc
+langcode: uk
+status: false
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: dTfAUHooYV0uOVPO3saGpgv-c5PppJXDwxvwRTJOycM
+id: media.full
+label: 'Повний вміст'
+description: ''
+targetEntityType: media
+cache: true

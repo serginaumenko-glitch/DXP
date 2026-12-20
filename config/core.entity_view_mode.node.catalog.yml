@@ -1,0 +1,11 @@
+uuid: 192c7ba4-1d4b-4cf7-8f0e-2e204a462c45
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+id: node.catalog
+label: 'Картка в каталозі'
+description: null
+targetEntityType: node
+cache: true

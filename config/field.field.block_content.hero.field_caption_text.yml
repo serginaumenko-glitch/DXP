@@ -1,0 +1,19 @@
+uuid: 303f5501-dace-41f2-95d3-5a6cb24441c6
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_caption_text
+id: block_content.hero.field_caption_text
+field_name: field_caption_text
+entity_type: block_content
+bundle: hero
+label: 'Підпис до фото: текст'
+description: 'Другий рядок плашки. До 120 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

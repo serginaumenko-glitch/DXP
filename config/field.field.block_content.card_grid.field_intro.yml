@@ -1,0 +1,24 @@
+uuid: 33e57cdd-814e-4b59-9460-9e8af000dea6
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.card_grid
+    - field.storage.block_content.field_intro
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 300
+id: block_content.card_grid.field_intro
+field_name: field_intro
+entity_type: block_content
+bundle: card_grid
+label: Вступ
+description: 'Короткий текст під заголовком, 1–2 речення.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,13 @@
+uuid: d2b557c8-0348-42cb-9b41-cede95a64a6d
+langcode: uk
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: xDfeiFFeEk7pSx4hiO6AeSyWaaVTX9_FgiQZ1x-jiVc
+id: node_promote_action
+label: 'Вивести матеріал'
+type: node
+plugin: node_promote_action
+configuration: {  }

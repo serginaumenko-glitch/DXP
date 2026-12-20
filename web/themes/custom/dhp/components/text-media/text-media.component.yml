@@ -1,0 +1,34 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'text-media'
+status: stable
+description: 'Text (paragraphs, bullets or features) beside up to 3 images; image side left/right; optional heading in the text column; light or dark tone.'
+props:
+  type: object
+  properties:
+    card:
+      type: [object, 'null']
+    eyebrow:
+      type: [string, "null"]
+    heading:
+      type: [string, "null"]
+    intro:
+      type: [string, "null"]
+    link:
+      type: [object, "null"]
+    tone:
+      type: [string, "null"]
+    paragraphs:
+      type: array
+    bullets:
+      type: array
+    features:
+      type: array
+    images:
+      type: array
+    side:
+      type: [string, "null"]
+    button:
+      type: [object, "null"]
+    links:
+      type: array
+      description: 'Link buttons under the text, two in a row: {title, url}.'

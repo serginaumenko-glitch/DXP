@@ -1,0 +1,27 @@
+uuid: 4d857d2e-1bf7-4890-b688-2846eb589859
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.stat_strip
+    - field.storage.block_content.field_items
+    - paragraphs.paragraphs_type.stat_item
+  module:
+    - entity_reference_revisions
+id: block_content.stat_strip.field_items
+field_name: field_items
+entity_type: block_content
+bundle: stat_strip
+label: Показники
+description: 'До 6 показників.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      stat_item: stat_item
+    negate: 0
+field_type: entity_reference_revisions

@@ -1,0 +1,19 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'FAQ'
+status: stable
+description: 'Accordion of question/answer items (details/summary).'
+props:
+  type: object
+  properties:
+    eyebrow:
+      type: [string, 'null']
+    heading:
+      type: [string, 'null']
+    intro:
+      type: [string, 'null']
+    link:
+      type: [object, 'null']
+    items:
+      type: array
+      items:
+        type: object

@@ -1,0 +1,191 @@
+uuid: 4737507d-a728-4d3c-a8c9-5ad6deb9648a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.field.node.chemical.field_application
+    - field.field.node.chemical.field_benefits
+    - field.field.node.chemical.field_closing
+    - field.field.node.chemical.field_direction
+    - field.field.node.chemical.field_extra_sections
+    - field.field.node.chemical.field_image
+    - field.field.node.chemical.field_lead
+    - field.field.node.chemical.field_metals
+    - field.field.node.chemical.field_params
+    - field.field.node.chemical.field_process
+    - field.field.node.chemical.field_recommendations
+    - field.field.node.chemical.field_subtitle
+    - field.field.node.chemical.field_summary
+    - field.field.node.chemical.field_tip
+    - field.field.node.chemical.field_works_with
+    - node.type.chemical
+  module:
+    - dhp_catalog
+    - dhp_site
+    - layout_builder
+    - layout_builder_restrictions
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: dhp_one_col
+        layout_settings:
+          label: ''
+          background: none
+          width: full
+          split: '60_40'
+          spacing: none
+        components:
+          b8322ce2-c8dd-4131-b4f5-b4b115c1c0f0:
+            uuid: b8322ce2-c8dd-4131-b4f5-b4b115c1c0f0
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: hero'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: hero
+            weight: 0
+            additional: {  }
+          99ccc6bc-0fcb-41b6-8051-b18b9d8de4d9:
+            uuid: 99ccc6bc-0fcb-41b6-8051-b18b9d8de4d9
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: tabs'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: tabs
+            weight: 1
+            additional: {  }
+          5f21ff8b-6afa-4e80-8c90-6bfb5e74268a:
+            uuid: 5f21ff8b-6afa-4e80-8c90-6bfb5e74268a
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: line'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: line
+            weight: 2
+            additional: {  }
+          c8ca8a1b-0e53-4985-977c-abf6de0adcf1:
+            uuid: c8ca8a1b-0e53-4985-977c-abf6de0adcf1
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: body'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: body
+            weight: 3
+            additional: {  }
+          80ebfdcd-1f94-4a00-a248-e5ada509fb1e:
+            uuid: 80ebfdcd-1f94-4a00-a248-e5ada509fb1e
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: specs'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: specs
+            weight: 4
+            additional: {  }
+          f394f270-2831-4d8e-8a73-d4f05b33153c:
+            uuid: f394f270-2831-4d8e-8a73-d4f05b33153c
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: related'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: related
+            weight: 5
+            additional: {  }
+          f43b0253-89ec-4267-9c22-d410a2ec8502:
+            uuid: f43b0253-89ec-4267-9c22-d410a2ec8502
+            region: content
+            configuration:
+              id: dhp_product_section
+              label: 'Товар: cta'
+              label_display: '0'
+              provider: dhp_catalog
+              context_mapping:
+                node: layout_builder.entity
+              section: cta
+            weight: 6
+            additional: {  }
+        third_party_settings: {  }
+  layout_builder_restrictions:
+    allowed_block_categories: {  }
+    entity_view_mode_restriction:
+      allowed_layouts:
+        - dhp_one_col
+        - dhp_two_col
+      denylisted_blocks: {  }
+      allowlisted_blocks:
+        DHP:
+          - dhp_product_section
+        'Inline blocks':
+          - 'inline_block:callout'
+          - 'inline_block:cta_band'
+          - 'inline_block:faq'
+          - 'inline_block:text_media'
+          - 'inline_block:stat_strip'
+        Help: {  }
+        System: {  }
+        '@entity fields': {  }
+        Navigation: {  }
+        'Menus (Navigation)': {  }
+        Menus: {  }
+        Forms: {  }
+        Block: {  }
+        core: {  }
+        'Content fields': {  }
+        'Chaos Tools': {  }
+        'Lists (Views)': {  }
+        User: {  }
+        Views: {  }
+        'Reusable blocks': {  }
+        Custom: {  }
+        Metatag: {  }
+      restricted_categories: {  }
+id: node.chemical.default
+targetEntityType: node
+bundle: chemical
+mode: default
+content: {  }
+hidden:
+  field_application: true
+  field_benefits: true
+  field_closing: true
+  field_direction: true
+  field_extra_sections: true
+  field_image: true
+  field_lead: true
+  field_metals: true
+  field_params: true
+  field_process: true
+  field_recommendations: true
+  field_subtitle: true
+  field_summary: true
+  field_tip: true
+  field_works_with: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

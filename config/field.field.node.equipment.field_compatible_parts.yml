@@ -1,0 +1,24 @@
+uuid: 05316841-6932-430a-b200-df886ebee9e5
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_compatible_parts
+    - node.type.equipment
+    - node.type.spare_part
+id: node.equipment.field_compatible_parts
+field_name: field_compatible_parts
+entity_type: node
+bundle: equipment
+label: 'Сумісні запчастини'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      spare_part: spare_part
+field_type: entity_reference

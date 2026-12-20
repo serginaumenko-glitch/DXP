@@ -1,0 +1,21 @@
+uuid: 0d82c589-b004-43ff-b270-ac8b6c842eec
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_background
+  module:
+    - options
+id: block_content.hero.field_background
+field_name: field_background
+entity_type: block_content
+bundle: hero
+label: Фон
+description: 'Темний (за замовчуванням) або світлий: білий перший екран із хлібними крихтами й фото праворуч, як на сторінці «Порошкові фарби».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

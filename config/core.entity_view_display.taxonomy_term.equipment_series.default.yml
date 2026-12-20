@@ -1,0 +1,15 @@
+uuid: 89e4ed1e-c2f2-484a-8531-e7024bb28a58
+langcode: uk
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.equipment_series
+id: taxonomy_term.equipment_series.default
+targetEntityType: taxonomy_term
+bundle: equipment_series
+mode: default
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true

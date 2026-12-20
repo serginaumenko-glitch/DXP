@@ -1,0 +1,24 @@
+uuid: 94217320-d0e5-4dae-9b97-edf897bb2d52
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.metal_tiles
+    - field.storage.block_content.field_nodes
+    - node.type.chemical
+id: block_content.metal_tiles.field_nodes
+field_name: field_nodes
+entity_type: block_content
+bundle: metal_tiles
+label: 'Препарати поруч із плитками'
+description: 'Картки праворуч від плиток металів. Без вибору показуються лише плитки.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      chemical: chemical
+field_type: entity_reference

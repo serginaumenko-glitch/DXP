@@ -1,0 +1,9 @@
+uuid: 0073ba6f-078c-4c58-9866-e956163e5c08
+langcode: uk
+status: true
+dependencies: {  }
+id: uk
+label: Українська
+direction: ltr
+weight: 0
+locked: false

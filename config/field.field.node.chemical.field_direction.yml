@@ -1,0 +1,25 @@
+uuid: 19d55422-445b-4ef2-b161-5a63b0560905
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_direction
+    - node.type.chemical
+    - taxonomy.vocabulary.chem_direction
+id: node.chemical.field_direction
+field_name: field_direction
+entity_type: node
+bundle: chemical
+label: Напрямок
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      chem_direction: chem_direction
+    auto_create: false
+field_type: entity_reference

@@ -1,0 +1,15 @@
+uuid: 2b1ad726-3513-495c-8b6c-9121f1474cc4
+langcode: uk
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.application_method
+id: taxonomy_term.application_method.default
+targetEntityType: taxonomy_term
+bundle: application_method
+mode: default
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,10 @@
+{#
+  Inline (Layout Builder) blocks: no wrapper box; the component frames itself.
+  In the Layout Builder UI the wrapper keeps a box: the block outline and the
+  contextual links need one (display: contents has none).
+#}
+<div{{ attributes.addClass(attributes.hasClass('layout-builder-block') ? 'relative' : 'contents') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ content }}
+</div>

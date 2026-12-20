@@ -1,0 +1,8 @@
+uuid: 6a394d12-02a2-4927-8778-baf4486ce9e8
+langcode: uk
+status: true
+dependencies: {  }
+id: category_cards
+label: 'Розділи каталогу'
+revision: true
+description: 'DHP: Розділи каталогу'

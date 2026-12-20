@@ -1,0 +1,19 @@
+uuid: 6c0be29f-0d63-4dc8-8581-e1a111cd899f
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.locations
+    - field.storage.block_content.field_heading
+id: block_content.locations.field_heading
+field_name: field_heading
+entity_type: block_content
+bundle: locations
+label: Заголовок
+description: 'Адреси беруться з налаштувань «Контакти».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,22 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: 'Product main'
+status: stable
+description: 'Product detail main column beside a sticky consultation card.'
+props:
+  type: object
+  properties:
+    aside_title:
+      type: [string, "null"]
+    phone:
+      type: [object, "null"]
+    messengers:
+      type: [string, "null"]
+    aside_note:
+      type: [string, "null"]
+    wide_aside:
+      type: [boolean, "null"]
+slots:
+  content:
+    title: Content
+  aside:
+    title: 'Aside (instead of the consultation card)'

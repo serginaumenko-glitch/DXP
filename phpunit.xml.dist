@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tests of the custom modules. Run inside DDEV:
+    ddev exec vendor/bin/phpunit                       (all)
+    ddev exec vendor/bin/phpunit &#45;&#45;testsuite unit    (no database)
+  Needs the dev packages drupal/core-dev and weitzman/drupal-test-traits.
+  ExistingSite tests run against the DDEV site and its content.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/weitzman/drupal-test-traits/src/bootstrap.php"
+         colors="true"
+         cacheResult="false"
+         failOnRisky="true"
+         failOnWarning="true">
+  <php>
+    <ini name="error_reporting" value="E_ALL"/>
+    <ini name="memory_limit" value="-1"/>
+    <env name="DTT_BASE_URL" value="https://dxp.ddev.site"/>
+    <env name="SIMPLETEST_BASE_URL" value="https://dxp.ddev.site"/>
+  </php>
+  <testsuites>
+    <testsuite name="unit">
+      <directory>web/modules/custom/*/tests/src/Unit</directory>
+    </testsuite>
+    <testsuite name="existing-site">
+      <directory>web/modules/custom/*/tests/src/ExistingSite</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

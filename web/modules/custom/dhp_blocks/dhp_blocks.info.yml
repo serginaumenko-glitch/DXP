@@ -1,0 +1,17 @@
+name: 'DHP Blocks'
+type: module
+description: 'Layout Builder block types for DHP landing pages: plain fields only, rendered with the dhp components.'
+package: DHP
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - drupal:block_content
+  - drupal:file
+  - drupal:image
+  - drupal:layout_builder
+  - drupal:link
+  - drupal:media
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:views
+  - dhp_catalog:dhp_catalog
+  - dhp_site:dhp_site

@@ -1,0 +1,14 @@
+uuid: 486f9c3d-ead1-4330-acf5-f4d710ddb402
+langcode: uk
+status: true
+dependencies: {  }
+id: node__landing_page
+label: 'Вміст: Лендінг'
+tags:
+  title: '[node:title] | [site:name]'
+  description: '[node:field_description]'
+  canonical_url: '[node:url]'
+  og_title: '[node:title]'
+  og_description: '[node:field_description]'
+  og_type: website
+  og_url: '[current-page:url:absolute]'

@@ -1,0 +1,20 @@
+uuid: 396fd94a-c345-496c-b7bc-acf767b154c5
+langcode: uk
+status: true
+dependencies:
+  module:
+    - block_content
+    - taxonomy
+id: block_content.field_terms
+field_name: field_terms
+entity_type: block_content
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

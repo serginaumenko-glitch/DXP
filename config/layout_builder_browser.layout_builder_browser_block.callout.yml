@@ -1,0 +1,11 @@
+uuid: cff44bcf-297f-403a-9442-966752f254a6
+langcode: uk
+status: true
+dependencies: {  }
+id: callout
+block_id: 'inline_block:callout'
+category: dhp_content
+label: Порада
+image_path: /themes/custom/dhp/images/blocks/callout.png
+image_alt: Порада
+weight: 1

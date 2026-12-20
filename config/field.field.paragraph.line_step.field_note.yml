@@ -1,0 +1,19 @@
+uuid: e3d90eae-3f2a-435b-a58c-12ccb8abc6b1
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_note
+    - paragraphs.paragraphs_type.line_step
+id: paragraph.line_step.field_note
+field_name: field_note
+entity_type: paragraph
+bundle: line_step
+label: 'Темна картка: текст'
+description: 'Рядок під заголовком картки. До 120 символів.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

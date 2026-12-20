@@ -1,0 +1,24 @@
+uuid: 95a6b1b5-f9cb-48be-98f2-6401abb46f6a
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead
+    - node.type.equipment
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 800
+id: node.equipment.field_lead
+field_name: field_lead
+entity_type: node
+bundle: equipment
+label: Опис
+description: 'Порожній рядок починає новий абзац. Без HTML.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

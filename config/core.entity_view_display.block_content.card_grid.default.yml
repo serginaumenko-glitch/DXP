@@ -1,0 +1,26 @@
+uuid: e7776cbe-d282-4428-a3ee-e41faadf79ad
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.card_grid
+    - field.field.block_content.card_grid.field_background
+    - field.field.block_content.card_grid.field_columns
+    - field.field.block_content.card_grid.field_eyebrow
+    - field.field.block_content.card_grid.field_heading
+    - field.field.block_content.card_grid.field_intro
+    - field.field.block_content.card_grid.field_items
+id: block_content.card_grid.default
+targetEntityType: block_content
+bundle: card_grid
+mode: default
+content: {  }
+hidden:
+  field_background: true
+  field_columns: true
+  field_eyebrow: true
+  field_heading: true
+  field_intro: true
+  field_items: true
+  langcode: true
+  search_api_excerpt: true

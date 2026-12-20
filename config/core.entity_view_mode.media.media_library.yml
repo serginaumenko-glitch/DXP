@@ -1,0 +1,16 @@
+uuid: c9c0f14b-09dd-484e-a1e7-2a03477c4be6
+langcode: uk
+status: true
+dependencies:
+  module:
+    - media
+  enforced:
+    module:
+      - media_library
+_core:
+  default_config_hash: 04_dAqpWYP1WmsXZ7IXJ7-yarCvNddD10EUkBDtIFy4
+id: media.media_library
+label: Медіатека
+description: ''
+targetEntityType: media
+cache: true

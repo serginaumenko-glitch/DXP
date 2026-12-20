@@ -1,0 +1,23 @@
+uuid: 050d9538-678a-4582-9f71-3f788c6da106
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.category_cards
+    - field.storage.block_content.field_vocabulary
+  module:
+    - options
+id: block_content.category_cards.field_vocabulary
+field_name: field_vocabulary
+entity_type: block_content
+bundle: category_cards
+label: Джерело
+description: 'Фото, текст і кількість товарів беруться з каталогу.'
+required: true
+translatable: true
+default_value:
+  -
+    value: equipment_category
+default_value_callback: ''
+settings: {  }
+field_type: list_string

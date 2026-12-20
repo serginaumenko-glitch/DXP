@@ -1,0 +1,19 @@
+uuid: ee0efdba-4b9a-434f-b202-040ad46aab14
+langcode: uk
+status: true
+dependencies:
+  config:
+    - block_content.type.locations
+    - field.storage.block_content.field_eyebrow
+id: block_content.locations.field_eyebrow
+field_name: field_eyebrow
+entity_type: block_content
+bundle: locations
+label: Надзаголовок
+description: 'Дрібний текст над заголовком, наприклад «Де ми».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

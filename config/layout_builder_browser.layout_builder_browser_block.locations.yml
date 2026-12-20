@@ -1,0 +1,11 @@
+uuid: 4ed6b631-e0f3-460a-bc84-69dfe43a2652
+langcode: uk
+status: true
+dependencies: {  }
+id: locations
+block_id: 'inline_block:locations'
+category: dhp_contact
+label: Адреси
+image_path: /themes/custom/dhp/images/blocks/locations.png
+image_alt: Адреси
+weight: 3
