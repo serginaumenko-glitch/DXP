@@ -10,7 +10,7 @@ use Drupal\dhp_blocks\Builder\BlockBuilderInterface;
 use Drupal\dhp_blocks\Builder\CatalogBuilder;
 
 /**
- * Turns DHP block_content entities into dxp component render arrays.
+ * Turns DHP block_content entities into dhp component render arrays.
  *
  * Editors fill plain fields; all markup comes from the components. Each
  * block type has a builder: a service tagged dhp_blocks.builder with its
@@ -72,7 +72,7 @@ final class BlockData {
     if ($content && ($section = $builder->section($block, $cache)) !== NULL) {
       $content = [
         '#type' => 'component',
-        '#component' => 'dxp:block-section',
+        '#component' => 'dhp:block-section',
         '#props' => $section,
         '#slots' => ['content' => $content],
       ];

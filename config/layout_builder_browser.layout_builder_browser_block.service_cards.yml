@@ -6,6 +6,6 @@ id: service_cards
 block_id: 'inline_block:service_cards'
 category: dhp_cards
 label: 'Картки послуг'
-image_path: /themes/custom/dxp/images/blocks/service_cards.png
+image_path: /themes/custom/dhp/images/blocks/service_cards.png
 image_alt: 'Картки послуг'
 weight: 2

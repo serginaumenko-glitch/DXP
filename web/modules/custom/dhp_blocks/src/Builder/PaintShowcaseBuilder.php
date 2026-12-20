@@ -62,8 +62,8 @@ final class PaintShowcaseBuilder extends BlockBuilderBase {
       }
       $chips[] = ['code' => 'RAL ' . $ral, 'hex' => $this->fields->str($node, 'field_color', 'color') ?: '#cccccc'];
     }
-    $slots = $paint ? ['featured' => $this->component('dxp:paint-card', ['variant' => 'teaser'] + $this->products->paintCard($paint, $cache))] : [];
-    return $this->component('dxp:paint-showcase', $this->fields->heading($block, $cache) + ['chips' => $chips], $slots);
+    $slots = $paint ? ['featured' => $this->component('dhp:paint-card', ['variant' => 'teaser'] + $this->products->paintCard($paint, $cache))] : [];
+    return $this->component('dhp:paint-showcase', $this->fields->heading($block, $cache) + ['chips' => $chips], $slots);
   }
 
   /**
@@ -78,7 +78,7 @@ final class PaintShowcaseBuilder extends BlockBuilderBase {
     $featured = $colours = [];
     foreach ($this->pickedPaints($block, $cache) ?: $this->publishedPaints($cache) as $node) {
       if ($this->fields->bool($node, 'field_featured')) {
-        $featured[] = $this->component('dxp:paint-card', $this->products->paintCard($node, $cache));
+        $featured[] = $this->component('dhp:paint-card', $this->products->paintCard($node, $cache));
       }
       elseif ($card = $this->products->card($node, $cache)) {
         $colours[] = $this->component($card['component'], $card['props']);
@@ -88,12 +88,12 @@ final class PaintShowcaseBuilder extends BlockBuilderBase {
     if ($this->fields->bool($block, 'field_show_featured')) {
       // Priced paints, then the «other colour» card.
       if ($card = $this->fields->captionCard($block, $cache)) {
-        $featured[] = $this->component('dxp:request-card', $card);
+        $featured[] = $this->component('dhp:request-card', $card);
       }
       $build['featured'] = $this->grid($featured, 2);
     }
     if ($this->fields->bool($block, 'field_show_ral') && $colours) {
-      $build['ral'] = ['#type' => 'html_tag', '#tag' => 'ul', '#attributes' => ['class' => ['dxp-grid', 'dxp-grid--8']]];
+      $build['ral'] = ['#type' => 'html_tag', '#tag' => 'ul', '#attributes' => ['class' => ['dhp-grid', 'dhp-grid--8']]];
       foreach ($colours as $i => $chip) {
         $build['ral'][$i] = ['#type' => 'html_tag', '#tag' => 'li', 'chip' => $chip];
       }

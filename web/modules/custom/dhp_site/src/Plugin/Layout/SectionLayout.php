@@ -9,7 +9,7 @@ use Drupal\Core\Layout\LayoutDefault;
 use Drupal\Core\Plugin\PluginFormInterface;
 
 /**
- * DXP section layout: background, width and (two columns) column split.
+ * DHP section layout: background, width and (two columns) column split.
  *
  * Editors only pick options; spacing and typography come from the theme.
  */
@@ -61,7 +61,7 @@ final class SectionLayout extends LayoutDefault implements PluginFormInterface {
       ],
       '#default_value' => $this->configuration['spacing'],
     ];
-    if ($this->getPluginId() === 'dxp_two_col') {
+    if ($this->getPluginId() === 'dhp_two_col') {
       $form['split'] = [
         '#type' => 'select',
         '#title' => $this->t('Співвідношення колонок'),

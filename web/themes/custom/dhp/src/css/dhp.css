@@ -1,0 +1,274 @@
+/* DHP theme entry point. Build: `npm run build` → dist/dhp.css */
+
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base rules ported from the prototype (assets/css/app.css). */
+@layer base {
+  [hidden] { display: none !important; }
+
+  html, body { background: rgb(var(--bg)); color: rgb(var(--ink)); }
+  /* Smooth scrolling to #anchors; off for people who prefer reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    margin: 0;
+    font-family: Onest, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  img { max-width: 100%; height: auto; }
+
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 2px; }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .rot { transform: rotate(45deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+/* Shared helpers and component styles from the prototype. */
+@layer components {
+  /* Side gutter: one place, safe-area aware. */
+  .wrap {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  /* A block that frames itself inside a framed section: no second gutter. */
+  .wrap .wrap { padding-left: 0; padding-right: 0; }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-left: max(32px, env(safe-area-inset-left, 0px));
+      padding-right: max(32px, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; }
+
+  /* Mega menu (desktop) */
+  .mega { visibility: hidden; opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s ease, visibility .15s; }
+  .has-mega:hover > .mega,
+  .has-mega:focus-within > .mega,
+  .has-mega.is-open > .mega { visibility: visible; opacity: 1; transform: none; }
+
+  /* Mobile drawer */
+  .drawer { transform: translateX(100%); transition: transform .2s ease; }
+  .drawer.is-open { transform: none; }
+
+  /* Long-form product copy */
+  .prose-dhp { max-width: 68ch; }
+  .prose-dhp > * + * { margin-top: 1em; }
+  .prose-dhp h2 { font-family: Geologica, Onest, sans-serif; font-weight: 600; font-size: 1.5rem; line-height: 1.2; margin-top: 2.2em; }
+  .prose-dhp h3 { font-weight: 600; font-size: 1.1rem; margin-top: 1.8em; }
+  .prose-dhp ul { padding-left: 0; list-style: none; display: grid; gap: .75em; }
+  .prose-dhp ul li { position: relative; padding-left: 1.4em; }
+  .prose-dhp ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: .55em; height: .55em; border-radius: 2px; background: rgb(var(--accent)); }
+  .prose-dhp strong { font-weight: 600; }
+  /* Text links; buttons (.not-prose) keep their own colours. */
+  .prose-dhp a:not(.not-prose) { color: rgb(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Spec table */
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .spec-table th, .spec-table td { text-align: left; padding: .7rem .9rem; border-top: 1px solid rgb(var(--line)); vertical-align: top; }
+  .spec-table th { width: 40%; font-weight: 500; color: rgb(var(--muted)); }
+  .spec-table tr:first-child th, .spec-table tr:first-child td { border-top: 0; }
+
+  /* Horizontal chip rows scroll on phones instead of widening the page */
+  .chip-row { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+
+  /* Catalog filters (BEF links): stacked buttons scroll sideways on phones
+     and stack on desktop; pills wrap. */
+  .dhp-filter ul { display: flex; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .dhp-filter li { margin: 0; flex-shrink: 0; }
+  .dhp-filter--stack ul { overflow-x: auto; scrollbar-width: none; }
+  .dhp-filter--stack ul::-webkit-scrollbar { display: none; }
+  @media (min-width: 1024px) {
+    .dhp-filter--stack ul { flex-direction: column; overflow: visible; }
+    .dhp-filter--stack button { width: 100%; }
+  }
+  .dhp-filter--pills ul { flex-wrap: wrap; }
+  .dhp-catalog-sort label { color: rgb(var(--muted)); }
+  .dhp-catalog-sort .form-item { display: flex; align-items: center; gap: .75rem; margin: 0; }
+
+  /* Filter chip state */
+  .f-chip[aria-pressed="true"] { background: rgb(var(--ink)); color: rgb(var(--bg)); border-color: rgb(var(--ink)); }
+
+  /* Palette switcher */
+  .pal-fab {
+    position: fixed; z-index: 50;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .pal-opt[aria-checked="true"] { border-color: rgb(var(--ink)); }
+
+  /* Grid children may shrink below their content width. */
+  .grid > * { min-width: 0; }
+}
+
+/* Card grids for Views listings (Views strips ":" from classes; outside @layer so Tailwind keeps them). */
+.dhp-grid { @apply grid list-none gap-4 p-0; }
+/* Cards fill their grid cell, so every card in a row has the same height. */
+.dhp-grid > li { @apply m-0 flex min-w-0 flex-col; }
+.dhp-grid > li > * { @apply w-full flex-1; }
+.dhp-grid--2 { @apply lg:grid-cols-2; }
+.dhp-grid--3 { @apply sm:grid-cols-2 xl:grid-cols-3; }
+.dhp-grid--catalog { @apply gap-5 sm:grid-cols-2 xl:grid-cols-3; }
+.dhp-grid--4 { @apply sm:grid-cols-2 lg:grid-cols-4; }
+.dhp-grid--8 { @apply grid-cols-2 sm:grid-cols-4 lg:grid-cols-8; }
+
+/* Form fields of the lead form and the user forms: Drupal form markup. */
+:is(.dhp-lead-form, .dhp-auth) .form-item { @apply m-0 grid gap-1.5 text-sm; }
+:is(.dhp-lead-form, .dhp-auth) label { @apply font-medium; }
+:is(.dhp-lead-form, .dhp-auth) :is(input[type="text"], input[type="tel"], input[type="email"], input[type="password"], select, textarea) {
+  @apply w-full rounded-card border border-line bg-bg px-3 py-2.5 focus:border-primary focus:outline-none;
+}
+:is(.dhp-lead-form, .dhp-auth) .error { @apply border-red-600; }
+:is(.dhp-lead-form, .dhp-auth) .description { @apply text-xs text-muted; }
+:is(.dhp-lead-form, .dhp-auth) .form-submit { @apply cursor-pointer rounded-card bg-primary px-6 py-3 font-semibold text-primary-ink hover:opacity-90; }
+
+/* Lead form (dhp_site). */
+.dhp-lead-form { @apply grid gap-4 sm:grid-cols-2; }
+.dhp-lead-form .form-item-need, .dhp-lead-form .form-item-message, .dhp-lead-form .form-item-product, .dhp-lead-form .form-actions { @apply sm:col-span-2; }
+.dhp-lead-form .form-actions { @apply flex flex-wrap items-center gap-4; }
+.dhp-lead-note { @apply m-0 text-xs text-muted; }
+.dhp-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Admin tabs (local tasks) in the palette's colours. Text lines up with the
+   content edge: no side padding, gaps between tabs, underline = text width. */
+.dhp-tabs { @apply mb-6 mt-3 w-full; }
+.dhp-tabs__list { @apply m-0 flex list-none flex-wrap gap-x-7 border-b border-line p-0; }
+.dhp-tabs__item a {
+  @apply relative block py-3 text-[.9375rem] font-medium leading-tight text-muted no-underline transition-colors;
+}
+.dhp-tabs__item a::after {
+  content: "";
+  @apply absolute inset-x-0 -bottom-px h-[3px] rounded-t-sm bg-transparent transition-colors;
+}
+.dhp-tabs__item a:hover { @apply text-ink; }
+.dhp-tabs__item a:hover::after { @apply bg-line; }
+.dhp-tabs__item a:focus-visible { @apply rounded-sm outline outline-2 outline-offset-2 outline-primary; }
+.dhp-tabs__item.is-active a, .dhp-tabs__item a.is-active { @apply font-semibold text-ink; }
+.dhp-tabs__item.is-active a::after, .dhp-tabs__item a.is-active::after { @apply bg-primary; }
+.dhp-tabs--secondary { @apply -mt-4; }
+.dhp-tabs--secondary .dhp-tabs__list { @apply gap-x-5 border-b-0; }
+.dhp-tabs--secondary .dhp-tabs__item a { @apply py-2 text-sm; }
+
+/* Drupal messages (templates/misc/status-messages.html.twig and core JS). */
+.messages {
+  @apply my-3 rounded-card border border-l-4 border-line bg-surface px-4 py-3 text-sm;
+  border-left-color: rgb(var(--accent));
+}
+.messages a { @apply font-medium underline underline-offset-2; color: rgb(var(--primary)); }
+.messages__list { @apply m-0 grid list-disc gap-1 pl-5; }
+.messages--status { @apply border-l-green-600 bg-green-50 text-green-900; }
+.messages--warning { @apply border-l-amber-500 bg-amber-50 text-amber-900; }
+.messages--error { @apply border-l-red-600 bg-red-50 text-red-900; }
+
+/* Log in, password reset, registration (page.html.twig, auth_page): the
+   title, the Вхід / Скинути пароль tabs and the form in a centred card. */
+.dhp-auth {
+  @apply mx-auto max-w-md rounded-card border border-line bg-surface p-6 shadow-sm sm:p-8;
+}
+.dhp-auth h1 { @apply m-0 font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl; }
+.dhp-auth .dhp-tabs { @apply mb-6 mt-4; }
+.dhp-auth form { @apply grid gap-5; }
+.dhp-auth form > p, .dhp-auth form .form-item > p { @apply m-0 text-sm text-muted; }
+.dhp-auth .form-actions { @apply m-0 pt-1; }
+.dhp-auth .form-submit { @apply w-full; }
+.dhp-auth .messages { @apply mb-5 mt-0; }
+
+/* 403/404 (components/error-page): the status code as an outline numeral. */
+.dhp-error-code {
+  font-size: clamp(9rem, 16vw, 15rem);
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(var(--primary) / .35);
+}
+
+/* Confirmation forms (ConfirmFormBase), e.g. Layout Builder "Revert to
+   defaults" (/node/N/layout/revert) and "Discard changes": a centred card
+   with the page title, question text and actions. */
+.wrap:has(form.confirmation) { @apply py-16; }
+main:has(form.confirmation) .contextual-region:has(> h1),
+main:has(form.confirmation) form.confirmation { @apply mx-auto max-w-xl; }
+main:has(form.confirmation) .contextual-region > h1 { @apply mb-4 font-display text-2xl font-semibold text-ink; }
+form.confirmation {
+  @apply block rounded-card border border-line bg-surface p-6 leading-relaxed text-ink shadow-sm sm:p-8;
+}
+form.confirmation em.placeholder { @apply font-semibold not-italic; }
+form.confirmation .form-actions { @apply mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-6; }
+form.confirmation .button {
+  @apply inline-flex min-h-[2.75rem] cursor-pointer items-center justify-center rounded-card border border-line bg-surface px-5 font-semibold text-ink no-underline transition hover:border-ink;
+}
+form.confirmation .button--primary { @apply border-primary bg-primary text-primary-ink hover:border-primary hover:opacity-90; }
+/* Layout Builder revert and other destructive confirmations: red action. */
+form.confirmation:is(.layout-builder-revert-overrides, [class*="-delete-"], [class*="delete-form"]) .button--primary {
+  @apply border-red-600 bg-red-600 text-white;
+}
+
+/*
+ * Blocks in a row on the same background: one gap between them, not two
+ * paddings stacked. Each block sits in its own wrapper (inline block div).
+ */
+:has(> .dhp-section[data-bg="none"]) + * > .dhp-section[data-bg="none"],
+:has(> .dhp-section[data-bg="surface"]) + * > .dhp-section[data-bg="surface"],
+:has(> .dhp-section[data-bg="dark"]) + * > .dhp-section[data-bg="dark"] { padding-top: 0; }
+
+/*
+ * AJAX progress (core markup from misc/ajax.js). Throbber: a small ring after
+ * the element that started the request; fullscreen: a ring in a card.
+ */
+.ajax-progress-throbber { @apply ml-2 inline-flex items-center gap-2 align-middle text-sm text-muted; }
+.ajax-progress-throbber .throbber {
+  @apply inline-block h-4 w-4 shrink-0 rounded-full border-2 border-line border-t-primary motion-safe:animate-spin;
+  font-size: 0;
+}
+.ajax-progress-throbber .message { @apply m-0; }
+.ajax-progress-fullscreen {
+  @apply fixed left-1/2 top-1/2 z-[1000] h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-card border border-line bg-surface shadow-lg;
+  font-size: 0;
+}
+.ajax-progress-fullscreen::after {
+  content: "";
+  @apply absolute inset-0 m-auto h-7 w-7 rounded-full border-[3px] border-line border-t-primary motion-safe:animate-spin;
+}
+.ajax-progress-bar { @apply mt-2 w-full max-w-xs; }
+.ajax-progress-bar .progress__track { @apply h-1.5 overflow-hidden rounded-full bg-line; }
+.ajax-progress-bar .progress__bar { @apply h-full bg-primary transition-[width]; }
+
+/* Catalog while filters, sort or pager load: results fade under a ring. */
+.dhp-results { @apply transition-opacity duration-200; }
+[data-dhp-catalog].is-loading .dhp-results { @apply pointer-events-none; }
+[data-dhp-catalog].is-loading .dhp-results > * { @apply opacity-40 transition-opacity duration-200; }
+[data-dhp-catalog].is-loading .dhp-results::after {
+  content: "";
+  @apply absolute left-1/2 top-24 z-10 -ml-5 h-10 w-10 rounded-full border-[3px] border-line border-t-primary motion-safe:animate-spin lg:top-40;
+}
+[data-dhp-catalog].is-loading [data-dhp-filters] { @apply cursor-progress; }
+
+/* Search page box: magnifier inside the field (views-view--search.html.twig). */
+.dhp-search-form .form-item-keys { @apply relative m-0; }
+.dhp-search-form .form-item-keys::before {
+  content: ""; @apply pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 bg-muted;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}

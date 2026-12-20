@@ -9,7 +9,7 @@ use Drupal\Core\Field\FormatterBase;
 use Drupal\dhp_catalog\Plugin\Field\FieldType\SpecRowItem;
 
 /**
- * Renders all spec rows of a field with one dxp component.
+ * Renders all spec rows of a field with one dhp component.
  */
 abstract class SpecRowFormatterBase extends FormatterBase {
 

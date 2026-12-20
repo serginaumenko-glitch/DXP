@@ -28,7 +28,7 @@ final class FaqBuilder extends BlockBuilderBase {
     foreach ($f->paragraphs($block, 'field_items', $cache) as $p) {
       $items[] = ['question' => $f->str($p, 'field_question'), 'answer' => $f->str($p, 'field_answer')];
     }
-    return $items ? $this->component('dxp:faq', $f->heading($block, $cache) + ['items' => $items]) : [];
+    return $items ? $this->component('dhp:faq', $f->heading($block, $cache) + ['items' => $items]) : [];
   }
 
 }

@@ -17,7 +17,6 @@ module:
   dblog: 0
   dhp_blocks: 0
   dhp_catalog: 0
-  dhp_content: 0
   dhp_site: 0
   dynamic_page_cache: 0
   editor: 0
@@ -67,7 +66,7 @@ module:
   minimal: 1000
 theme:
   default_admin: 0
-  dxp: 0
   claro: 0
   gin: 0
+  dhp: 0
 profile: minimal

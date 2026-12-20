@@ -10,7 +10,7 @@ use Drupal\Component\Utility\UrlHelper;
  * Links to the catalog pages, their filters and the section hubs.
  *
  * These are landing pages (aliases below); old aliases are kept as
- * redirects (dhp_content deploy hooks). One place to change them.
+ * redirects. One place to change them.
  */
 final class CatalogUrl {
 

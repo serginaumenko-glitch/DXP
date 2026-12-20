@@ -26,12 +26,12 @@ final class PowderPaintType extends ProductTypeBase {
   public function card(NodeInterface $node, CacheableMetadata $cache, string $view_mode = 'card'): array {
     $cache->addCacheableDependency($node);
     return $this->fields->bool($node, 'field_featured')
-      ? ['component' => 'dxp:paint-card', 'props' => $this->paintCard($node, $cache)]
-      : ['component' => 'dxp:ral-chip', 'props' => $this->chip($node)];
+      ? ['component' => 'dhp:paint-card', 'props' => $this->paintCard($node, $cache)]
+      : ['component' => 'dhp:ral-chip', 'props' => $this->chip($node)];
   }
 
   /**
-   * Props of dxp:paint-card (any paint, with or without a price).
+   * Props of dhp:paint-card (any paint, with or without a price).
    *
    * @return array<string, mixed>
    *   Props.
@@ -107,11 +107,11 @@ final class PowderPaintType extends ProductTypeBase {
     $chips = [];
     foreach ($this->others($node, 8, $cache) as $other) {
       $chips[] = [
-        'component' => 'dxp:ral-chip',
+        'component' => 'dhp:ral-chip',
         'props' => $this->chip($other) + ['url' => $this->fields->entityUrl($other, $cache)],
       ];
     }
-    return $chips ? $this->component('dxp:product-section', [
+    return $chips ? $this->component('dhp:product-section', [
       'id' => 'other-colours',
       'title' => 'Інші кольори',
       'band' => 'surface',
@@ -135,7 +135,7 @@ final class PowderPaintType extends ProductTypeBase {
   }
 
   /**
-   * Props of dxp:ral-chip.
+   * Props of dhp:ral-chip.
    *
    * @return array{code: string, name: string, hex: string|null}
    *   Props.

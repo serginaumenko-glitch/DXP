@@ -1,8 +1,0 @@
-name: 'DHP Content'
-type: module
-description: 'Initial DHP content (products, paints) shipped with the code and imported idempotently.'
-package: DHP
-core_version_requirement: ^11.5 || ^12
-dependencies:
-  - color_field:color_field
-  - dhp_catalog:dhp_catalog

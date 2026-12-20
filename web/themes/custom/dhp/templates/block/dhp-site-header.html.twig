@@ -1,0 +1,9 @@
+{# Renders the dhp_site_header block data with the dhp:site-header component. #}
+{{ include('dhp:site-header', {
+  branding: branding,
+  contacts: contacts,
+  menu: menu,
+  front_url: front_url,
+  search_url: search_url,
+  consult_url: consult_url,
+}, with_context = false) }}

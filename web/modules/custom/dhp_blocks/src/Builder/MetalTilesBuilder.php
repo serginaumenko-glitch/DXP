@@ -59,7 +59,7 @@ final class MetalTilesBuilder extends BlockBuilderBase {
       ];
     }
     $products = $this->productCards($f->references($block, 'field_nodes', $cache), $this->products, $cache);
-    return $this->component('dxp:metal-tiles', [
+    return $this->component('dhp:metal-tiles', [
       'items' => $items,
       'label' => $products ? ($f->str($block, 'field_intro') ?: NULL) : NULL,
     ], $products ? ['products' => $products] : []);

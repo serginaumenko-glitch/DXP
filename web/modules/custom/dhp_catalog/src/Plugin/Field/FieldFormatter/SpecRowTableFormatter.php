@@ -8,7 +8,7 @@ use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**
- * Renders all spec rows with the dxp:spec-table component.
+ * Renders all spec rows with the dhp:spec-table component.
  */
 #[FieldFormatter(
   id: 'spec_row_table',
@@ -21,7 +21,7 @@ final class SpecRowTableFormatter extends SpecRowFormatterBase {
    * {@inheritdoc}
    */
   protected function component(): string {
-    return 'dxp:spec-table';
+    return 'dhp:spec-table';
   }
 
   /**

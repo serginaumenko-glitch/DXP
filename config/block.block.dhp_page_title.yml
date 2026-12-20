@@ -1,0 +1,18 @@
+uuid: bbbe3767-a9fc-40d7-b0d7-3311cba844ac
+langcode: uk
+status: true
+dependencies:
+  theme:
+    - dhp
+id: dhp_page_title
+theme: dhp
+region: content
+weight: -10
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Заголовок сторінки'
+  label_display: '0'
+  provider: core
+visibility: {  }

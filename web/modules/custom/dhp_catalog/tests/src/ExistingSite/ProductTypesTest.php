@@ -73,7 +73,7 @@ final class ProductTypesTest extends ExistingSiteBase {
   public function testCards(): void {
     foreach (self::BUNDLES as $bundle) {
       $card = $this->products()->card($this->product($bundle), new CacheableMetadata());
-      $this->assertStringStartsWith('dxp:', $card['component'], $bundle);
+      $this->assertStringStartsWith('dhp:', $card['component'], $bundle);
     }
     $part = $this->product('spare_part');
     $this->assertSame('tile', $this->products()->card($part, new CacheableMetadata(), 'catalog')['props']['variant'] ?? NULL);

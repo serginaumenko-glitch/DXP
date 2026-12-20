@@ -28,7 +28,7 @@ final class CardGridBuilder extends BlockBuilderBase {
     if (!array_filter($items, $has_image)) {
       $cards = [];
       foreach ($items as $p) {
-        $cards[] = $this->component('dxp:direction-card', [
+        $cards[] = $this->component('dhp:direction-card', [
           'variant' => 'text',
           'url' => $f->link($p, 'field_link', $cache)['url'] ?? NULL,
           'title' => $f->str($p, 'field_title'),
@@ -49,7 +49,7 @@ final class CardGridBuilder extends BlockBuilderBase {
 
     $cards = [];
     foreach ($items as $p) {
-      $cards[] = $this->component('dxp:direction-card', [
+      $cards[] = $this->component('dhp:direction-card', [
         'url' => $f->link($p, 'field_link', $cache)['url'] ?? NULL,
         'title' => $f->str($p, 'field_title'),
         'text' => $f->str($p, 'field_text'),

@@ -1,0 +1,20 @@
+uuid: ba0ca4fa-0098-4321-bb68-1e2dbfa924ec
+langcode: uk
+status: true
+dependencies:
+  module:
+    - dhp_site
+  theme:
+    - dhp
+id: dhp_site_header
+theme: dhp
+region: header
+weight: 0
+provider: null
+plugin: dhp_site_header
+settings:
+  id: dhp_site_header
+  label: 'DHP: шапка сайту'
+  label_display: '0'
+  provider: dhp_site
+visibility: {  }

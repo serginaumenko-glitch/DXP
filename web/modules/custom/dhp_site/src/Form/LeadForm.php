@@ -139,7 +139,7 @@ final class LeadForm extends FormBase implements BaseFormIdInterface {
       '#attributes' => ['placeholder' => $this->t('Метал, розміри деталей, обсяг на місяць, артикул')],
     ];
 
-    // Trap: hidden from people (dxp.css), filled in by bots.
+    // Trap: hidden from people (dhp.css), filled in by bots.
     $form['website'] = [
       '#type' => 'textfield',
       '#title' => 'Website',

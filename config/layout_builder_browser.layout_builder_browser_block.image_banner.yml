@@ -6,6 +6,6 @@ id: image_banner
 block_id: 'inline_block:image_banner'
 category: dhp_intro
 label: Банер-зображення
-image_path: /themes/custom/dxp/images/blocks/image_banner.png
+image_path: /themes/custom/dhp/images/blocks/image_banner.png
 image_alt: Банер-зображення
 weight: 1

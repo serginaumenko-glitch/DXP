@@ -25,7 +25,7 @@ final class ProductViewHooks {
    * Implements hook_node_view().
    *
    * View modes card (rails), catalog (catalog grids) and search_result
-   * render the product's dxp component.
+   * render the product's dhp component.
    */
   #[Hook('node_view')]
   public function nodeView(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, string $view_mode): void {
@@ -35,7 +35,7 @@ final class ProductViewHooks {
     }
     $cache = new CacheableMetadata();
     if ($view_mode === 'search_result') {
-      $card = ['component' => 'dxp:search-result', 'props' => $type->searchResult($node, $cache)];
+      $card = ['component' => 'dhp:search-result', 'props' => $type->searchResult($node, $cache)];
     }
     else {
       $card = $type->card($node, $cache, $view_mode);

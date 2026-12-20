@@ -23,7 +23,7 @@ third_party_settings:
     allow_custom: false
     sections:
       -
-        layout_id: dxp_one_col
+        layout_id: dhp_one_col
         layout_settings:
           label: ''
           background: none

@@ -50,7 +50,7 @@ abstract class BlockBuilderBase implements BlockBuilderInterface {
    * Component render array.
    *
    * @param string $id
-   *   Component ID, e.g. dxp:faq.
+   *   Component ID, e.g. dhp:faq.
    * @param array<string, mixed> $props
    *   Props.
    * @param array<string, mixed> $slots

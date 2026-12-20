@@ -6,6 +6,6 @@ id: paint_showcase
 block_id: 'inline_block:paint_showcase'
 category: dhp_products
 label: 'Порошкові фарби'
-image_path: /themes/custom/dxp/images/blocks/paint_showcase.png
+image_path: /themes/custom/dhp/images/blocks/paint_showcase.png
 image_alt: 'Порошкові фарби'
 weight: 1

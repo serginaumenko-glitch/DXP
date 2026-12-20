@@ -46,7 +46,7 @@ final class EquipmentType extends ProductTypeBase {
   public function card(NodeInterface $node, CacheableMetadata $cache, string $view_mode = 'card'): array {
     $cache->addCacheableDependency($node);
     return [
-      'component' => 'dxp:product-card',
+      'component' => 'dhp:product-card',
       'props' => [
         'url' => $this->fields->entityUrl($node, $cache),
         'title' => (string) $node->label(),
@@ -132,7 +132,7 @@ final class EquipmentType extends ProductTypeBase {
       }
     }
     $tabs[] = ['title' => 'Запит ціни', 'anchor' => 'quote'];
-    return $this->component('dxp:anchor-tabs', ['items' => $tabs]);
+    return $this->component('dhp:anchor-tabs', ['items' => $tabs]);
   }
 
   /**
@@ -154,7 +154,7 @@ final class EquipmentType extends ProductTypeBase {
       return [];
     }
     $contacts = $this->siteData->contacts($cache);
-    return $this->component('dxp:product-main', [
+    return $this->component('dhp:product-main', [
       'aside_title' => 'Підберемо комплектацію ' . $node->label() . ' під вашу дільницю',
       'phone' => $contacts['main_phone'],
       'messengers' => implode(' · ', array_filter([
@@ -200,8 +200,8 @@ final class EquipmentType extends ProductTypeBase {
   private function specsTable(NodeInterface $node): array {
     $rows = $this->specRows($node, 'field_specs');
     $title = 'Технічні характеристики';
-    return $rows ? $this->component('dxp:product-section', ['id' => 'specs', 'title' => $title, 'inline' => TRUE], [
-      'content' => $this->component('dxp:spec-table', ['rows' => $rows, 'caption' => $title]),
+    return $rows ? $this->component('dhp:product-section', ['id' => 'specs', 'title' => $title, 'inline' => TRUE], [
+      'content' => $this->component('dhp:spec-table', ['rows' => $rows, 'caption' => $title]),
     ]) : [];
   }
 

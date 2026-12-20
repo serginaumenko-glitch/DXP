@@ -1,0 +1,10 @@
+dhp.settings:
+  type: theme_settings
+  label: 'DHP theme settings'
+  mapping:
+    palette:
+      type: string
+      label: 'Default palette'
+    palette_switcher:
+      type: boolean
+      label: 'Show the palette switcher to visitors'

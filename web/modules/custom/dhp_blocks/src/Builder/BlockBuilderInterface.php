@@ -8,7 +8,7 @@ use Drupal\block_content\BlockContentInterface;
 use Drupal\Core\Cache\CacheableMetadata;
 
 /**
- * Renders one DHP block type with the dxp components.
+ * Renders one DHP block type with the dhp components.
  *
  * Register an implementation as a service tagged
  * { name: dhp_blocks.builder, bundle: BLOCK_TYPE }; that is all it takes to
@@ -32,7 +32,7 @@ interface BlockBuilderInterface {
   public function build(BlockContentInterface $block, CacheableMetadata $cache, string $view_mode): array;
 
   /**
-   * Props of the dxp:block-section frame around the content.
+   * Props of the dhp:block-section frame around the content.
    *
    * @param \Drupal\block_content\BlockContentInterface $block
    *   The block.

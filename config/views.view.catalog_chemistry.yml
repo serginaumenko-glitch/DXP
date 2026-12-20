@@ -206,7 +206,7 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--catalog'
+          class: 'dhp-grid dhp-grid--catalog'
       row:
         type: 'entity:node'
         options:
@@ -215,7 +215,7 @@ display:
         type: views_query
         options:
           distinct: true
-      css_class: dxp-catalog
+      css_class: dhp-catalog
       use_ajax: true
       header:
         result:

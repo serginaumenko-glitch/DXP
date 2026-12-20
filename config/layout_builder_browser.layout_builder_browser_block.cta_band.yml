@@ -6,6 +6,6 @@ id: cta_band
 block_id: 'inline_block:cta_band'
 category: dhp_contact
 label: 'Заклик до дії'
-image_path: /themes/custom/dxp/images/blocks/cta_band.png
+image_path: /themes/custom/dhp/images/blocks/cta_band.png
 image_alt: 'Заклик до дії'
 weight: 0

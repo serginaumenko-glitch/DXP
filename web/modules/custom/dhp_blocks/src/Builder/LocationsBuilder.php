@@ -32,12 +32,12 @@ final class LocationsBuilder extends BlockBuilderBase {
    * {@inheritdoc}
    */
   public function build(BlockContentInterface $block, CacheableMetadata $cache, string $view_mode): array {
-    $cards = array_map(fn($l) => $this->component('dxp:location-card', $l), $this->siteData->contacts($cache)['locations']);
+    $cards = array_map(fn($l) => $this->component('dhp:location-card', $l), $this->siteData->contacts($cache)['locations']);
     if (!$cards) {
       return [];
     }
     // Heading on the left, cards on the right.
-    return $this->component('dxp:split-section', [
+    return $this->component('dhp:split-section', [
       'eyebrow' => $this->fields->str($block, 'field_eyebrow') ?: NULL,
       'heading' => $this->fields->str($block, 'field_heading') ?: NULL,
     ], [

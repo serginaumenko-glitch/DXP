@@ -6,6 +6,6 @@ id: contacts
 block_id: 'inline_block:contacts'
 category: dhp_contact
 label: Контакти
-image_path: /themes/custom/dxp/images/blocks/contacts.png
+image_path: /themes/custom/dhp/images/blocks/contacts.png
 image_alt: Контакти
 weight: 2

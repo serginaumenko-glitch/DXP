@@ -41,7 +41,7 @@ final class ComparisonBuilder extends BlockBuilderBase {
     if (!$rows) {
       return [];
     }
-    return $this->component('dxp:comparison-table', [
+    return $this->component('dhp:comparison-table', [
       'rows' => $rows,
       'tip' => $f->str($block, 'field_tip') ?: NULL,
       'tip_source' => self::TIP_SOURCE,

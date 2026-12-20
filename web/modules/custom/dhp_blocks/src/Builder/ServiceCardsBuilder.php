@@ -19,7 +19,7 @@ final class ServiceCardsBuilder extends BlockBuilderBase {
     $f = $this->fields;
     $cards = [];
     foreach ($f->paragraphs($block, 'field_items', $cache) as $p) {
-      $cards[] = $this->component('dxp:icon-card', [
+      $cards[] = $this->component('dhp:icon-card', [
         'icon' => $f->str($p, 'field_icon') ?: 'check',
         'title' => $f->str($p, 'field_title'),
         'text' => $f->str($p, 'field_text'),

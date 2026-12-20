@@ -118,7 +118,7 @@ abstract class ProductTypeBase implements ProductTypeInterface {
   public function section(string $section, NodeInterface $node, CacheableMetadata $cache): array {
     $cache->addCacheableDependency($node);
     return match ($section) {
-      'hero' => $this->component('dxp:product-hero', $this->hero($node, $cache)),
+      'hero' => $this->component('dhp:product-hero', $this->hero($node, $cache)),
       'tabs' => $this->tabsSection($node, $cache),
       'line' => $this->lineSection($node, $cache),
       'body' => $this->bodySection($node, $cache),
@@ -130,7 +130,7 @@ abstract class ProductTypeBase implements ProductTypeInterface {
   }
 
   /**
-   * Props of dxp:product-body, or NULL without any description.
+   * Props of dhp:product-body, or NULL without any description.
    *
    * @return array<string, mixed>|null
    *   Props.
@@ -245,11 +245,11 @@ abstract class ProductTypeBase implements ProductTypeInterface {
    */
   protected function descriptionSection(NodeInterface $node, CacheableMetadata $cache, bool $inline): array {
     $body = $this->body($node, $cache);
-    return $body ? $this->component('dxp:product-section', [
+    return $body ? $this->component('dhp:product-section', [
       'id' => 'description',
       'title' => 'Опис',
       'inline' => $inline,
-    ], ['content' => $this->component('dxp:product-body', $body)]) : [];
+    ], ['content' => $this->component('dhp:product-body', $body)]) : [];
   }
 
   /**
@@ -313,7 +313,7 @@ abstract class ProductTypeBase implements ProductTypeInterface {
     if (!$cards) {
       return [];
     }
-    return $this->component('dxp:product-section', [
+    return $this->component('dhp:product-section', [
       'id' => $anchor,
       'title' => $title,
       'inline' => $inline,
@@ -334,7 +334,7 @@ abstract class ProductTypeBase implements ProductTypeInterface {
   }
 
   /**
-   * Band style of a related section (dxp:product-section «band»).
+   * Band style of a related section (dhp:product-section «band»).
    */
   protected function relatedBand(bool $inline): ?string {
     return NULL;
@@ -401,8 +401,8 @@ abstract class ProductTypeBase implements ProductTypeInterface {
    *   Render array.
    */
   protected function leadSection(string $eyebrow, string $heading, string $text, string $need, string $product): array {
-    return $this->component('dxp:product-section', ['id' => 'quote', 'band' => 'form'], [
-      'content' => $this->component('dxp:lead-section', [
+    return $this->component('dhp:product-section', ['id' => 'quote', 'band' => 'form'], [
+      'content' => $this->component('dhp:lead-section', [
         'eyebrow' => $eyebrow,
         'heading' => $heading,
         'text' => $text,

@@ -40,7 +40,7 @@ final class ContactsBuilder extends BlockBuilderBase {
     $c = $this->siteData->contacts($cache);
     $heading = $f->str($block, 'field_heading');
     $anchor = $f->str($block, 'field_anchor') ?: SiteData::REQUEST_ANCHOR;
-    return $this->component('dxp:contacts-panel', [
+    return $this->component('dhp:contacts-panel', [
       'main_phone' => $c['main_phone'],
       'phones' => $c['extra_phones'],
       'email' => $c['email'],

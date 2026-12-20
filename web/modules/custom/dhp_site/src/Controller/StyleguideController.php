@@ -10,7 +10,7 @@ use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\dhp_site\SiteData;
 
 /**
- * Admin-only demo of every dxp component with sample data (/dxp/styleguide).
+ * Admin-only demo of every dhp component with sample data (/dhp/styleguide).
  */
 final class StyleguideController implements ContainerInjectionInterface {
 
@@ -47,7 +47,7 @@ final class StyleguideController implements ContainerInjectionInterface {
       ['title' => 'Фарбування', 'text' => 'Обладнання Gema', 'meta' => '180–200°C', 'url' => '#'],
     ];
 
-    $c = fn(string $id, array $props) => ['#type' => 'component', '#component' => 'dxp:' . $id, '#props' => $props];
+    $c = fn(string $id, array $props) => ['#type' => 'component', '#component' => 'dhp:' . $id, '#props' => $props];
     $grid = fn(string $cols, array $items) => [
       '#type' => 'container',
       '#attributes' => ['class' => ['grid', 'gap-4', ...explode(' ', $cols)]],
@@ -212,7 +212,7 @@ final class StyleguideController implements ContainerInjectionInterface {
       $build['list'][$name] = [
         '#type' => 'container',
         '#attributes' => ['id' => 'sg-' . preg_replace('/\W+/', '-', $name), 'class' => ['scroll-mt-40']],
-        'label' => ['#markup' => '<p class="eyebrow mb-4 text-muted">dxp:' . $name . '</p>'],
+        'label' => ['#markup' => '<p class="eyebrow mb-4 text-muted">dhp:' . $name . '</p>'],
         'component' => $element,
       ];
     }

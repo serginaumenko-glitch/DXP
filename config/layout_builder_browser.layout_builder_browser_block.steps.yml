@@ -6,6 +6,6 @@ id: steps
 block_id: 'inline_block:steps'
 category: dhp_content
 label: Кроки
-image_path: /themes/custom/dxp/images/blocks/steps.png
+image_path: /themes/custom/dhp/images/blocks/steps.png
 image_alt: Кроки
 weight: 3

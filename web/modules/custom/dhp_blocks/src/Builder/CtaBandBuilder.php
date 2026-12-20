@@ -37,7 +37,7 @@ final class CtaBandBuilder extends BlockBuilderBase {
     $f = $this->fields;
     $button = $f->link($block, 'field_link', $cache) ?? ['title' => 'Залишити заявку', 'url' => SiteData::requestUrl()];
     return $this->container(['wrap', 'w-full', 'py-12', 'lg:py-16'], [
-      'band' => $this->component('dxp:cta-band', [
+      'band' => $this->component('dhp:cta-band', [
         'title' => $f->str($block, 'field_heading'),
         'text' => $f->str($block, 'field_text'),
         'button_title' => $button['title'],

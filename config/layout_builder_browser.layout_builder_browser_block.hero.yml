@@ -6,6 +6,6 @@ id: hero
 block_id: 'inline_block:hero'
 category: dhp_intro
 label: 'Перший екран'
-image_path: /themes/custom/dxp/images/blocks/hero.png
+image_path: /themes/custom/dhp/images/blocks/hero.png
 image_alt: 'Перший екран'
 weight: 0

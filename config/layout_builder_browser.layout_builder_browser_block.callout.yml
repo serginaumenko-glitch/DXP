@@ -6,6 +6,6 @@ id: callout
 block_id: 'inline_block:callout'
 category: dhp_content
 label: Порада
-image_path: /themes/custom/dxp/images/blocks/callout.png
+image_path: /themes/custom/dhp/images/blocks/callout.png
 image_alt: Порада
 weight: 1

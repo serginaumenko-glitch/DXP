@@ -26,7 +26,7 @@ final class StatStripBuilder extends BlockBuilderBase {
    */
   public function build(BlockContentInterface $block, CacheableMetadata $cache, string $view_mode): array {
     $items = $this->fields->stats($block, $cache);
-    return $items ? $this->component('dxp:stat-strip', ['items' => $items]) : [];
+    return $items ? $this->component('dhp:stat-strip', ['items' => $items]) : [];
   }
 
 }

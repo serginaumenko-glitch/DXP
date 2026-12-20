@@ -123,7 +123,7 @@ final class BlockBuildersTest extends ExistingSiteBase {
    * Runs a catalog view's pre-execute with one argument; returns its texts.
    *
    * @return array<string, mixed>|null
-   *   The #dxp_catalog texts, if set.
+   *   The #dhp_catalog texts, if set.
    */
   private function catalogSettings(string $view_id, string $argument): ?array {
     $view = Views::getView($view_id);
@@ -131,7 +131,7 @@ final class BlockBuildersTest extends ExistingSiteBase {
     $this->assertTrue($view->setDisplay(CatalogBuilder::DISPLAY));
     $view->setArguments([$argument]);
     $view->preExecute();
-    return $view->element['#dxp_catalog'] ?? NULL;
+    return $view->element['#dhp_catalog'] ?? NULL;
   }
 
   /**

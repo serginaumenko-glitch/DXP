@@ -68,7 +68,7 @@ final class ProcessLineBuilder extends BlockBuilderBase {
         ];
       }, $step['products']);
     }
-    return $this->component('dxp:process-detail', ['steps' => $steps]);
+    return $this->component('dhp:process-detail', ['steps' => $steps]);
   }
 
   /**
@@ -95,7 +95,7 @@ final class ProcessLineBuilder extends BlockBuilderBase {
         'url' => $first ? $this->fields->entityUrl($first, $cache) : ($step['card']['url'] ?? $step['url'] ?? NULL),
       ];
     }
-    return $this->component('dxp:process-stepper', ['steps' => $compact, 'variant' => 'links']);
+    return $this->component('dhp:process-stepper', ['steps' => $compact, 'variant' => 'links']);
   }
 
   /**

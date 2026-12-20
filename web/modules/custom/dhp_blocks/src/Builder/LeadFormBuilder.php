@@ -36,7 +36,7 @@ final class LeadFormBuilder extends BlockBuilderBase {
   public function build(BlockContentInterface $block, CacheableMetadata $cache, string $view_mode): array {
     $f = $this->fields;
     $c = $this->siteData->contacts($cache);
-    return $this->component('dxp:lead-section', [
+    return $this->component('dhp:lead-section', [
       'eyebrow' => $f->str($block, 'field_eyebrow') ?: NULL,
       'heading' => $f->str($block, 'field_heading') ?: NULL,
       'text' => $f->str($block, 'field_text'),

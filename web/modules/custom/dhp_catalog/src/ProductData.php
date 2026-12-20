@@ -92,7 +92,7 @@ final class ProductData {
   }
 
   /**
-   * Props of dxp:paint-card for a powder paint.
+   * Props of dhp:paint-card for a powder paint.
    *
    * @return array<string, mixed>
    *   Props.
@@ -106,7 +106,7 @@ final class ProductData {
   }
 
   /**
-   * Props of dxp:product-hero, NULL for other content.
+   * Props of dhp:product-hero, NULL for other content.
    *
    * @return array<string, mixed>|null
    *   Props.
@@ -116,7 +116,7 @@ final class ProductData {
   }
 
   /**
-   * Props of dxp:search-result, NULL for other content.
+   * Props of dhp:search-result, NULL for other content.
    *
    * @return array<string, mixed>|null
    *   Props.

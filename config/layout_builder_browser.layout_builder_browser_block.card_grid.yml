@@ -6,6 +6,6 @@ id: card_grid
 block_id: 'inline_block:card_grid'
 category: dhp_cards
 label: Картки
-image_path: /themes/custom/dxp/images/blocks/card_grid.png
+image_path: /themes/custom/dhp/images/blocks/card_grid.png
 image_alt: Картки
 weight: 0

@@ -46,7 +46,7 @@ interface ProductTypeInterface {
   public function card(NodeInterface $node, CacheableMetadata $cache, string $view_mode = 'card'): array;
 
   /**
-   * Props of dxp:product-hero; also the source of the product's JSON-LD.
+   * Props of dhp:product-hero; also the source of the product's JSON-LD.
    *
    * @return array<string, mixed>
    *   Props.
@@ -67,7 +67,7 @@ interface ProductTypeInterface {
   public function schema(NodeInterface $node, array $hero): ?array;
 
   /**
-   * Props of dxp:search-result.
+   * Props of dhp:search-result.
    *
    * @return array<string, mixed>
    *   Props.

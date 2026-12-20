@@ -8,7 +8,7 @@ use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**
- * Renders all spec rows with the dxp:spec-strip component.
+ * Renders all spec rows with the dhp:spec-strip component.
  */
 #[FieldFormatter(
   id: 'spec_row_strip',
@@ -21,7 +21,7 @@ final class SpecRowStripFormatter extends SpecRowFormatterBase {
    * {@inheritdoc}
    */
   protected function component(): string {
-    return 'dxp:spec-strip';
+    return 'dhp:spec-strip';
   }
 
   /**

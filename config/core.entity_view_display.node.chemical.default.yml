@@ -31,7 +31,7 @@ third_party_settings:
     allow_custom: false
     sections:
       -
-        layout_id: dxp_one_col
+        layout_id: dhp_one_col
         layout_settings:
           label: ''
           background: none
@@ -135,8 +135,8 @@ third_party_settings:
     allowed_block_categories: {  }
     entity_view_mode_restriction:
       allowed_layouts:
-        - dxp_one_col
-        - dxp_two_col
+        - dhp_one_col
+        - dhp_two_col
       denylisted_blocks: {  }
       allowlisted_blocks:
         DHP:

@@ -6,6 +6,6 @@ id: text_media
 block_id: 'inline_block:text_media'
 category: dhp_content
 label: 'Текст і фото'
-image_path: /themes/custom/dxp/images/blocks/text_media.png
+image_path: /themes/custom/dhp/images/blocks/text_media.png
 image_alt: 'Текст і фото'
 weight: 0

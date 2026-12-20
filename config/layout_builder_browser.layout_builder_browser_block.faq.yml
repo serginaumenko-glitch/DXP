@@ -6,6 +6,6 @@ id: faq
 block_id: 'inline_block:faq'
 category: dhp_content
 label: 'Питання і відповіді'
-image_path: /themes/custom/dxp/images/blocks/faq.png
+image_path: /themes/custom/dhp/images/blocks/faq.png
 image_alt: 'Питання і відповіді'
 weight: 2

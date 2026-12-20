@@ -64,7 +64,7 @@ final class CategoryCardsBuilder extends BlockBuilderBase {
     foreach ($terms as $term) {
       $count = $counts[(int) $term->id()] ?? 0;
       $image = $f->images($term, 'field_image', 'large', $cache)[0] ?? NULL;
-      $cards[] = $this->component('dxp:direction-card', [
+      $cards[] = $this->component('dhp:direction-card', [
         'url' => ($vocabulary['url'])([$vocabulary['filter'] => $this->termSlug->of($term)]),
         'title' => (string) $term->label(),
         'text' => $f->str($term, 'field_short_text'),

@@ -21,7 +21,7 @@ final class StepsBuilder extends BlockBuilderBase {
     foreach ($f->paragraphs($block, 'field_items', $cache) as $p) {
       $items[] = ['title' => $f->str($p, 'field_title'), 'text' => $f->str($p, 'field_text')];
     }
-    return $items ? $this->component('dxp:step-list', ['items' => $items]) : [];
+    return $items ? $this->component('dhp:step-list', ['items' => $items]) : [];
   }
 
 }

@@ -17,8 +17,8 @@ use Drupal\views\ViewExecutableFactory;
  * Catalog («Каталог»): a view's «catalog» display with its filters.
  *
  * Framed by the page header (breadcrumb, H1, count) and the editor's sidebar
- * box. The views templates (dxp theme) read the texts from
- * $view->element['#dxp_catalog'], set by settings().
+ * box. The views templates (dhp theme) read the texts from
+ * $view->element['#dhp_catalog'], set by settings().
  */
 final class CatalogBuilder extends BlockBuilderBase {
 
@@ -76,7 +76,7 @@ final class CatalogBuilder extends BlockBuilderBase {
   }
 
   /**
-   * Attaches the catalog block's texts to its view (#dxp_catalog).
+   * Attaches the catalog block's texts to its view (#dhp_catalog).
    *
    * The theme reads them for the page band, sidebar and filter styles. Page
    * requests pass the block; AJAX requests (/views/ajax) pass only the view,
@@ -90,7 +90,7 @@ final class CatalogBuilder extends BlockBuilderBase {
    * {all, style}.
    */
   public function settings(ViewExecutable $view, ?BlockContentInterface $block = NULL, ?CacheableMetadata $cache = NULL): void {
-    if ($view->current_display !== self::DISPLAY || isset($view->element['#dxp_catalog'])) {
+    if ($view->current_display !== self::DISPLAY || isset($view->element['#dhp_catalog'])) {
       return;
     }
     $block ??= $this->blockFromArguments($view);
@@ -101,7 +101,7 @@ final class CatalogBuilder extends BlockBuilderBase {
     $f = $this->fields;
     $own = $view->storage->getThirdPartySetting('dhp_blocks', 'catalog', []);
     $box = $f->captionCard($block, $cache);
-    $view->element['#dxp_catalog'] = [
+    $view->element['#dhp_catalog'] = [
       'noun' => $own['noun'] ?? self::DEFAULTS['noun'],
       'empty' => ($own['empty'] ?? []) + self::DEFAULTS['empty'],
       'filters' => $this->filters($view, $own['filters'] ?? []),

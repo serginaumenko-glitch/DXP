@@ -6,6 +6,6 @@ id: product_rail
 block_id: 'inline_block:product_rail'
 category: dhp_products
 label: 'Добірка товарів'
-image_path: /themes/custom/dxp/images/blocks/product_rail.png
+image_path: /themes/custom/dhp/images/blocks/product_rail.png
 image_alt: 'Добірка товарів'
 weight: 0

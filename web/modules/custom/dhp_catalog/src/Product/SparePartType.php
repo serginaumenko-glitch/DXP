@@ -56,7 +56,7 @@ final class SparePartType extends ProductTypeBase {
     if ($view_mode === 'catalog') {
       $props['variant'] = 'tile';
     }
-    return ['component' => 'dxp:part-card', 'props' => $props];
+    return ['component' => 'dhp:part-card', 'props' => $props];
   }
 
   /**
@@ -138,7 +138,7 @@ final class SparePartType extends ProductTypeBase {
   protected function moreProductsSection(NodeInterface $node, CacheableMetadata $cache): array {
     // Catalog order (creation order), as in the prototype.
     $cards = $this->products->cards($this->others($node, self::OTHERS, $cache, 'nid'), $cache);
-    return $cards ? $this->component('dxp:product-section', [
+    return $cards ? $this->component('dhp:product-section', [
       'id' => 'other-parts',
       'title' => 'Інші запчастини Gema',
       'band' => 'surface',

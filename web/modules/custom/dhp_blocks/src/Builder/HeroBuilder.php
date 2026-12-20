@@ -38,7 +38,7 @@ final class HeroBuilder extends BlockBuilderBase {
     $f = $this->fields;
     $image = $f->images($block, 'field_image', 'wide', $cache)[0] ?? NULL;
     $caption = $f->captionCard($block, $cache);
-    return $this->component('dxp:hero', [
+    return $this->component('dhp:hero', [
       'tone' => in_array($f->str($block, 'field_background'), ['none', 'surface'], TRUE) ? 'light' : 'dark',
       'crumbs' => $this->crumbs($block, $cache),
       'eyebrow' => $f->str($block, 'field_eyebrow'),

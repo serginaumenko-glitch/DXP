@@ -6,6 +6,6 @@ id: catalog
 block_id: 'inline_block:catalog'
 category: dhp_products
 label: Каталог
-image_path: /themes/custom/dxp/images/blocks/catalog.png
+image_path: /themes/custom/dhp/images/blocks/catalog.png
 image_alt: Каталог
 weight: 3

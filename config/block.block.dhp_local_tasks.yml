@@ -1,0 +1,20 @@
+uuid: 2920da78-d2d3-44d1-a691-7a022acd9f0d
+langcode: uk
+status: true
+dependencies:
+  theme:
+    - dhp
+id: dhp_local_tasks
+theme: dhp
+region: content
+weight: -9
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Вкладки
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

@@ -9,7 +9,7 @@ dependencies:
 _core:
   default_config_hash: DexqLBdD7TB7piALIPEvcHI9NvY1BNibYaTSF-aJWUw
 id: redirect
-label: Redirect
+label: Переспрямувати
 module: views
 description: 'List of redirects'
 tag: ''
@@ -18,11 +18,11 @@ base_field: rid
 display:
   default:
     id: default
-    display_title: Master
+    display_title: Головне
     display_plugin: default
     position: 0
     display_options:
-      title: Redirect
+      title: Переспрямувати
       fields:
         redirect_bulk_form:
           id: redirect_bulk_form
@@ -441,7 +441,7 @@ display:
           exposed: true
           expose:
             operator_id: status_code_op
-            label: 'Status code'
+            label: 'Код стану'
             description: ''
             use_operator: false
             operator: status_code_op
@@ -455,7 +455,7 @@ display:
               authenticated: authenticated
           is_grouped: true
           group_info:
-            label: 'Status code'
+            label: 'Код стану'
             description: ''
             identifier: status_code
             optional: true
@@ -466,49 +466,49 @@ display:
             default_group_multiple: {  }
             group_items:
               1:
-                title: '300 Multiple Choices'
+                title: '300 Безліч Виборів'
                 operator: '='
                 value:
                   min: ''
                   max: ''
                   value: '300'
               2:
-                title: '301 Moved Permanently'
+                title: '301 Переміщене Остаточно'
                 operator: '='
                 value:
                   min: ''
                   max: ''
                   value: '301'
               3:
-                title: '302 Found'
+                title: '302 Знайдене'
                 operator: '='
                 value:
                   min: ''
                   max: ''
                   value: '302'
               4:
-                title: '303 See Other'
+                title: '303 Дивитися Інше'
                 operator: '='
                 value:
                   min: ''
                   max: ''
                   value: '303'
               5:
-                title: '304 Not Modified'
+                title: '304 Не Змінювалося'
                 operator: '='
                 value:
                   min: ''
                   max: ''
                   value: '304'
               6:
-                title: '305 Use Proxy'
+                title: '305 Використовувати Проксі'
                 operator: '='
                 value:
                   min: ''
                   max: ''
                   value: '305'
               7:
-                title: '307 Temporary Redirect'
+                title: '307 - Тимчасово переміщене'
                 operator: '='
                 value:
                   min: ''

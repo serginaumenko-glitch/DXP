@@ -6,6 +6,6 @@ id: comparison
 block_id: 'inline_block:comparison'
 category: dhp_products
 label: 'Порівняння моделей'
-image_path: /themes/custom/dxp/images/blocks/comparison.png
+image_path: /themes/custom/dhp/images/blocks/comparison.png
 image_alt: 'Порівняння моделей'
 weight: 2

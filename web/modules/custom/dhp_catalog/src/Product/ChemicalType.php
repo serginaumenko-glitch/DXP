@@ -62,7 +62,7 @@ final class ChemicalType extends ProductTypeBase {
   public function card(NodeInterface $node, CacheableMetadata $cache, string $view_mode = 'card'): array {
     $cache->addCacheableDependency($node);
     return [
-      'component' => 'dxp:chemical-card',
+      'component' => 'dhp:chemical-card',
       'props' => [
         'url' => $this->fields->entityUrl($node, $cache),
         'code' => (string) $node->label(),
@@ -150,8 +150,8 @@ final class ChemicalType extends ProductTypeBase {
     }
     $steps = array_map(fn($title) => ['title' => $title], ProcessLine::STEPS);
     $steps[$step - 1]['product'] = (string) $node->label();
-    return $this->component('dxp:product-section', ['id' => 'liniya', 'band' => 'top'], [
-      'content' => $this->component('dxp:process-stepper', [
+    return $this->component('dhp:product-section', ['id' => 'liniya', 'band' => 'top'], [
+      'content' => $this->component('dhp:process-stepper', [
         'steps' => $steps,
         'variant' => 'position',
         'active' => $step,
@@ -169,13 +169,13 @@ final class ChemicalType extends ProductTypeBase {
     // The manufacturer once, even when a parameter row names it.
     $rows = array_values(array_filter($this->specRows($node, 'field_params'), fn($r) => $r['label'] !== self::MANUFACTURER['label']));
     $rows[] = self::MANUFACTURER;
-    return $this->component('dxp:product-main', [
+    return $this->component('dhp:product-main', [
       'aside_title' => 'Параметри процесу',
       'aside_note' => 'Точні концентрації залежать від обладнання й води. Технолог підбере режим під вашу лінію.',
       'wide_aside' => TRUE,
     ], array_filter([
       'content' => $this->descriptionSection($node, $cache, TRUE) ?: NULL,
-      'aside' => $this->component('dxp:spec-table', ['rows' => $rows, 'caption' => 'Параметри процесу']),
+      'aside' => $this->component('dhp:spec-table', ['rows' => $rows, 'caption' => 'Параметри процесу']),
     ]));
   }
 

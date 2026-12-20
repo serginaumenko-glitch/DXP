@@ -30,7 +30,7 @@ final class TextMediaBuilder extends BlockBuilderBase {
     foreach ($f->paragraphs($block, 'field_features', $cache) as $p) {
       $features[] = ['lead' => $f->str($p, 'field_feature_lead'), 'text' => $f->str($p, 'field_text')];
     }
-    return $this->component('dxp:text-media', ($this->ownsHeading($block) ? $f->heading($block, $cache) : []) + [
+    return $this->component('dhp:text-media', ($this->ownsHeading($block) ? $f->heading($block, $cache) : []) + [
       'tone' => $f->str($block, 'field_background') === 'dark' ? 'dark' : 'light',
       'paragraphs' => $f->textParagraphs($block, 'field_text'),
       'bullets' => $f->strs($block, 'field_bullets'),

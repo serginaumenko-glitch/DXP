@@ -6,6 +6,6 @@ id: locations
 block_id: 'inline_block:locations'
 category: dhp_contact
 label: Адреси
-image_path: /themes/custom/dxp/images/blocks/locations.png
+image_path: /themes/custom/dhp/images/blocks/locations.png
 image_alt: Адреси
 weight: 3

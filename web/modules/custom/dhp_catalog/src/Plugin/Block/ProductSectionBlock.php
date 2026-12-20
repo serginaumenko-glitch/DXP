@@ -16,7 +16,7 @@ use Drupal\node\NodeInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * One section of a product page, rendered with the dxp components.
+ * One section of a product page, rendered with the dhp components.
  *
  * Placed in the Layout Builder default layouts of the product types; what a
  * section shows is up to the type (Product\ProductTypeInterface::section()).

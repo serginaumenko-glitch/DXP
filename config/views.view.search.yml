@@ -93,7 +93,7 @@ display:
       query:
         type: search_api_query
         options: {  }
-      css_class: 'dxp-catalog dxp-search'
+      css_class: 'dhp-catalog dhp-search'
       header: {  }
       display_extenders: {  }
     cache_metadata:

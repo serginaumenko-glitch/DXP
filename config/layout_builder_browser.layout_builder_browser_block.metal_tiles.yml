@@ -6,6 +6,6 @@ id: metal_tiles
 block_id: 'inline_block:metal_tiles'
 category: dhp_cards
 label: 'Плитки металів'
-image_path: /themes/custom/dxp/images/blocks/metal_tiles.png
+image_path: /themes/custom/dhp/images/blocks/metal_tiles.png
 image_alt: 'Плитки металів'
 weight: 3

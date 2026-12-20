@@ -1,0 +1,18 @@
+uuid: 2e7c4dad-31be-4547-a628-79461a7b2751
+langcode: uk
+status: true
+dependencies:
+  theme:
+    - dhp
+id: dhp_local_actions
+theme: dhp
+region: content
+weight: -8
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Основні дії'
+  label_display: '0'
+  provider: core
+visibility: {  }

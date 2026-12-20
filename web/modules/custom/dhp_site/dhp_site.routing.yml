@@ -7,10 +7,10 @@ dhp_site.contacts:
     _permission: 'administer dhp contacts'
 
 dhp_site.styleguide:
-  path: '/dxp/styleguide'
+  path: '/dhp/styleguide'
   defaults:
     _controller: '\Drupal\dhp_site\Controller\StyleguideController'
-    _title: 'Компоненти DXP'
+    _title: 'Компоненти DHP'
   requirements:
     _permission: 'administer site configuration'
   options:

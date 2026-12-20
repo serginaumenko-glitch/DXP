@@ -49,7 +49,7 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--4'
+          class: 'dhp-grid dhp-grid--4'
       row:
         type: 'entity:node'
         options:
@@ -122,7 +122,7 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--3'
+          class: 'dhp-grid dhp-grid--3'
       row:
         type: 'entity:node'
         options:
@@ -202,7 +202,7 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--2'
+          class: 'dhp-grid dhp-grid--2'
       row:
         type: 'entity:node'
         options:
@@ -290,7 +290,7 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--4'
+          class: 'dhp-grid dhp-grid--4'
       row:
         type: 'entity:node'
         options:
@@ -363,7 +363,7 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--8'
+          class: 'dhp-grid dhp-grid--8'
       row:
         type: 'entity:node'
         options:
@@ -444,7 +444,7 @@ display:
           row_class: ''
           type: ul
           wrapper_class: ''
-          class: 'dxp-grid dxp-grid--4'
+          class: 'dhp-grid dhp-grid--4'
       row:
         type: 'entity:node'
         options:

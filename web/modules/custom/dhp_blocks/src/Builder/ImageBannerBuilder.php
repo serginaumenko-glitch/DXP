@@ -24,7 +24,7 @@ final class ImageBannerBuilder extends BlockBuilderBase {
    */
   public function build(BlockContentInterface $block, CacheableMetadata $cache, string $view_mode): array {
     $image = $this->fields->images($block, 'field_image', 'wide', $cache)[0] ?? NULL;
-    return $image ? $this->component('dxp:image-banner', [
+    return $image ? $this->component('dhp:image-banner', [
       'image' => $image['src'],
       'alt' => $image['alt'],
       'caption' => $this->fields->str($block, 'field_caption'),
