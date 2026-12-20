@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.chemical.field_application
     - field.field.node.chemical.field_benefits
+    - field.field.node.chemical.field_closing
     - field.field.node.chemical.field_direction
     - field.field.node.chemical.field_extra_sections
     - field.field.node.chemical.field_image
@@ -57,6 +58,14 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
+    third_party_settings: {  }
+  field_closing:
+    type: string_textarea
+    weight: 17
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
     third_party_settings: {  }
   field_direction:
     type: options_select
@@ -167,6 +176,11 @@ content:
   path:
     type: path
     weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }

@@ -11,7 +11,7 @@ use Drupal\dhp_site\LeadForms;
 use Drupal\dhp_site\SiteData;
 
 /**
- * Request form («Форма заявки»): the lead form beside the phone and email.
+ * Request form («Форма заявки»): the lead form beside the phone.
  */
 final class LeadFormBuilder extends BlockBuilderBase {
 
@@ -40,8 +40,8 @@ final class LeadFormBuilder extends BlockBuilderBase {
       'eyebrow' => $f->str($block, 'field_eyebrow') ?: NULL,
       'heading' => $f->str($block, 'field_heading') ?: NULL,
       'text' => $f->str($block, 'field_text'),
+      // The phone only, as in the prototype: the email is on Contacts.
       'phone' => $c['main_phone'],
-      'email' => $c['email'],
     ], [
       'form' => $this->leadForms->build(
         $f->str($block, 'field_anchor') ?: SiteData::REQUEST_ANCHOR,

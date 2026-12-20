@@ -181,7 +181,8 @@ function dhp_content_deploy_english_urls(): string {
     '/katalog-khimiyi' => '/chemistry-catalog',
     '#zayavka-servis' => '#service-request',
     '#zayavka' => '#request',
-    '#pidbir' => '#compare',
+    // «Яку OptiFlex Pro обрати» (field_anchor «choose»).
+    '#pidbir' => '#choose',
   ];
   $fix = function (?string $uri) use ($pages, $replace): ?string {
     if ($uri === NULL || !str_starts_with($uri, 'internal:')) {
@@ -392,6 +393,134 @@ function dhp_content_deploy_gema_prototype(): string {
 }
 
 /**
+ * Content as in the prototype, after a page-by-page comparison.
+ *
+ * The mega menu link to «Яку OptiFlex Pro обрати», the process filter order
+ * and FLUPASS on the line, OptiFlex Pro C/CF under «З коробки», the texts
+ * after the lists (OptiFlex Pro B, FLUTEC 2100), bold leads in the Pro B
+ * applications, the models of the nozzle pages. Each change is skipped when
+ * already made, so the hook is safe to run on any site.
+ */
+function dhp_content_deploy_prototype_parity(): string {
+  if ($skip = _dhp_content_skip(__FUNCTION__)) {
+    return $skip;
+  }
+  $etm = \Drupal::entityTypeManager();
+  $nodes = $etm->getStorage('node');
+  $terms = $etm->getStorage('taxonomy_term');
+  $log = [];
+  $node = function (string $type, string $title) use ($nodes) {
+    $found = $nodes->loadByProperties(['type' => $type, 'title' => $title]);
+    return $found ? reset($found) : NULL;
+  };
+
+  // Mega menu «Порівняти моделі OptiFlex»: the section's anchor is «choose».
+  foreach ($etm->getStorage('menu_link_content')->loadMultiple() as $link) {
+    if ($link->hasField('dhp_promo_link') && ($item = $link->get('dhp_promo_link')->first()) && $item->get('uri')->getValue() === 'internal:/gema-equipment#compare') {
+      $item->set('uri', 'internal:/gema-equipment#choose');
+      $link->save();
+      $log[] = "Menu «{$link->label()}»: #compare -> #choose";
+    }
+  }
+
+  // Processes in the prototype's filter order; activation on the
+  // phosphating step (FLUPASS 3000/3003).
+  $order = [
+    'Фосфатування', 'Пасивація', 'Активація', 'Знежирення',
+    'Цинкування', 'Анодування', 'Травлення', 'Зняття фарб',
+  ];
+  foreach ($terms->loadByProperties(['vid' => 'chem_process']) as $term) {
+    $weight = array_search($term->label(), $order, TRUE);
+    $changed = FALSE;
+    if ($weight !== FALSE && (int) $term->getWeight() !== $weight) {
+      $term->setWeight($weight);
+      $changed = TRUE;
+    }
+    if ($term->label() === 'Активація' && $term->get('field_line_step')->isEmpty()) {
+      $term->set('field_line_step', 3);
+      $changed = TRUE;
+    }
+    if ($changed) {
+      $term->save();
+      $log[] = "Process «{$term->label()}» updated";
+    }
+  }
+
+  // No «З контейнера»: the container units are under «З коробки».
+  $box = $terms->loadByProperties(['vid' => 'powder_intake', 'name' => 'З коробки']);
+  $box = $box ? reset($box) : NULL;
+  foreach ($terms->loadByProperties(['vid' => 'powder_intake', 'name' => 'З контейнера']) as $container) {
+    foreach ($nodes->loadByProperties(['field_powder_intake' => $container->id()]) as $unit) {
+      $unit->set('field_powder_intake', $box?->id());
+      $unit->save();
+      $log[] = "{$unit->label()}: З коробки";
+    }
+    $container->delete();
+    $log[] = 'Term «З контейнера» deleted';
+  }
+
+  // Texts that follow the lists on the prototype pages.
+  $closing = [
+    ['equipment', 'OptiFlex Pro B', 'Для роботи на стіні зверніть увагу на модель OptiFlex Pro W.'],
+    [
+      'chemical',
+      'FLUTEC 2100',
+      'Один продукт для миття й фосфатування знижує витрати на хімію, воду та енергію і забезпечує довговічність фінішного покриття.',
+    ],
+  ];
+  foreach ($closing as [$type, $title, $text]) {
+    $product = $node($type, $title);
+    if (!$product || !$product->get('field_closing')->isEmpty()) {
+      continue;
+    }
+    $paragraphs = array_map('trim', preg_split('/\R\s*\R/', (string) $product->get('field_lead')->value) ?: []);
+    $rest = array_values(array_filter($paragraphs, fn($p) => $p !== '' && $p !== $text));
+    if (count($rest) === count(array_filter($paragraphs))) {
+      continue;
+    }
+    $product->set('field_lead', implode("\n\n", $rest));
+    $product->set('field_closing', $text);
+    $product->save();
+    $log[] = "$title: text after the lists";
+  }
+
+  // OptiFlex Pro B applications with bold leads (**…**).
+  if ($pro_b = $node('equipment', 'OptiFlex Pro B')) {
+    $leads = ['Контрактне фарбування', 'Меблі та фурнітура', 'Дільниці з високою інтенсивністю роботи'];
+    $items = array_column($pro_b->get('field_applications')->getValue(), 'value');
+    $marked = array_map(function (string $item) use ($leads): string {
+      foreach ($leads as $lead) {
+        if (str_starts_with($item, $lead)) {
+          return '**' . $lead . '**' . mb_substr($item, mb_strlen($lead));
+        }
+      }
+      return $item;
+    }, $items);
+    if ($marked !== $items) {
+      $pro_b->set('field_applications', $marked);
+      $pro_b->save();
+      $log[] = 'OptiFlex Pro B: bold leads in «Сфери застосування»';
+    }
+  }
+
+  // Nozzles: the models of the prototype's nozzle page.
+  $models = array_values(array_filter(array_map(fn($t) => $node('equipment', $t), ContentImporter::NOZZLE_EQUIPMENT)));
+  $nozzle = $terms->loadByProperties(['vid' => 'part_type', 'name' => 'Форсунки']);
+  if ($models && $nozzle) {
+    $ids = array_map(fn($n) => ['target_id' => (int) $n->id()], $models);
+    foreach ($nodes->loadByProperties(['type' => 'spare_part', 'field_part_type' => reset($nozzle)->id()]) as $part) {
+      if (array_map('intval', array_column($part->get('field_compatible_equipment')->getValue(), 'target_id')) !== array_column($ids, 'target_id')) {
+        $part->set('field_compatible_equipment', $ids);
+        $part->save();
+        $log[] = "{$part->label()}: " . count($ids) . ' models';
+      }
+    }
+  }
+
+  return $log ? implode("\n", $log) : 'Nothing to change';
+}
+
+/**
  * The homepage as node/1: created first, before any product.
  *
  * Config sets the front page to /node/1 (system.site). 40_pages.php fills
@@ -445,5 +574,6 @@ function _dhp_content_steps(): array {
     'dhp_content_deploy_term_slugs',
     'dhp_content_deploy_comparison_models',
     'dhp_content_deploy_gema_prototype',
+    'dhp_content_deploy_prototype_parity',
   ];
 }

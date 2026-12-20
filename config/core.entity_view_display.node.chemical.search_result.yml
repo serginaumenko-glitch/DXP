@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_mode.node.search_result
     - field.field.node.chemical.field_application
     - field.field.node.chemical.field_benefits
+    - field.field.node.chemical.field_closing
     - field.field.node.chemical.field_direction
     - field.field.node.chemical.field_extra_sections
     - field.field.node.chemical.field_image
@@ -19,6 +20,8 @@ dependencies:
     - field.field.node.chemical.field_tip
     - field.field.node.chemical.field_works_with
     - node.type.chemical
+  module:
+    - user
 id: node.chemical.search_result
 targetEntityType: node
 bundle: chemical
@@ -27,6 +30,7 @@ content: {  }
 hidden:
   field_application: true
   field_benefits: true
+  field_closing: true
   field_direction: true
   field_extra_sections: true
   field_image: true

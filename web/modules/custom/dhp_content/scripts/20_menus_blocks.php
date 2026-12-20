@@ -53,7 +53,7 @@ else {
     'dhp_overview_label' => 'Усе обладнання',
     'dhp_promo_eyebrow' => 'Gema · Швейцарія',
     'dhp_promo_title' => 'Не знаєте, яку установку обрати?',
-    'dhp_promo_link' => ['uri' => 'internal:/gema-equipment#compare', 'title' => 'Порівняти моделі OptiFlex'],
+    'dhp_promo_link' => ['uri' => 'internal:/gema-equipment#choose', 'title' => 'Порівняти моделі OptiFlex'],
   ]);
   $equipment = [
     ['Ручні установки', 'OptiFlex Pro: забір з коробки, з бака, настінні та лабораторні версії'],

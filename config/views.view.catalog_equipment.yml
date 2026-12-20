@@ -39,7 +39,7 @@ display:
         type: mini
         options:
           offset: 0
-          items_per_page: 24
+          items_per_page: 48
       exposed_form:
         type: bef
         options:
@@ -52,6 +52,7 @@ display:
             general:
               autosubmit: true
               autosubmit_hide: true
+              reset_button_always_show: true
             sort:
               plugin_id: default
             filter:
@@ -76,12 +77,14 @@ display:
           content: '<div class="rounded-card border border-line bg-surface p-10 text-center"><p class="font-display text-xl font-semibold">Нічого не знайдено</p><p class="mt-2 text-muted">Спробуйте інший фільтр або <a class="text-primary underline" href="?">скиньте фільтри</a>.</p></div>'
           tokenize: false
       sorts:
-        field_popular_value:
-          id: field_popular_value
-          table: node__field_popular
-          field: field_popular_value
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
           plugin_id: standard
-          order: DESC
+          order: ASC
           expose:
             label: 'За популярністю'
             field_identifier: popular
@@ -98,6 +101,15 @@ display:
             label: 'За назвою'
             field_identifier: name
           exposed: true
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          entity_type: node
+          entity_field: nid
+          plugin_id: standard
+          order: ASC
+          exposed: false
       filters:
         status:
           id: status

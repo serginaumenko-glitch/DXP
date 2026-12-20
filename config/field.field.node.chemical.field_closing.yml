@@ -1,0 +1,24 @@
+uuid: ae56a718-8892-4dfb-955d-a566ec5c2477
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_closing
+    - node.type.chemical
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 800
+id: node.chemical.field_closing
+field_name: field_closing
+entity_type: node
+bundle: chemical
+label: 'Текст після списків'
+description: 'Абзаци після списків опису (порожній рядок між абзацами). Назва схожого чи сумісного товару стає посиланням на нього.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

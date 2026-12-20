@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_article
     - field.storage.node.field_category
+    - field.storage.node.field_closing
     - field.storage.node.field_compatibility_text
     - field.storage.node.field_lead
     - field.storage.node.field_process
@@ -40,6 +41,14 @@ field_settings:
         - field.storage.node.field_category
       module:
         - taxonomy
+  closing:
+    label: 'Текст після списків'
+    datasource_id: 'entity:node'
+    property_path: field_closing
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_closing
   compat:
     label: Сумісність
     datasource_id: 'entity:node'
@@ -147,6 +156,7 @@ processor_settings:
     fields:
       - article
       - category
+      - closing
       - compat
       - lead
       - process

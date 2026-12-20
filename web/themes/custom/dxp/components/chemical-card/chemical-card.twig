@@ -1,4 +1,4 @@
-{# metals: [{symbol: 'Fe', name: 'Сталь'}]; methods: "розпилення · занурення". #}
+{# metals: [{symbol: 'Fe', name: 'Сталь', on: true}], every metal; methods: "розпилення · занурення". #}
 <article class="flex flex-col rounded-card border border-line bg-surface p-5 transition-colors hover:border-primary">
   <div class="flex items-start justify-between gap-3">
     <span class="font-mono text-xl font-medium leading-tight tracking-tight text-primary">{{ code }}</span>
@@ -7,8 +7,9 @@
   <h3 class="mt-3 font-semibold leading-snug"><a href="{{ url }}" class="hover:text-primary">{{ title }}</a></h3>
   {% if text %}<p class="mt-1 text-sm text-muted">{{ text }}</p>{% endif %}
   <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
-    {% for metal in metals %}
-      <span class="inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-card border border-ink/60 px-1.5 font-mono text-xs text-ink" title="{{ metal.name }}">{{ metal.symbol }}</span>
+    {# Metals the product is not for are struck through (title says so). #}
+    {% for m in metals %}
+      {% if m.on %}<span class="inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-card border border-ink/60 px-1.5 font-mono text-xs text-ink" title="{{ m.name }}">{{ m.symbol }}</span>{% else %}<span class="inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-card border border-dashed border-line px-1.5 font-mono text-xs text-muted/50 line-through" title="{{ m.name }} — {{ 'не для цього металу'|t }}">{{ m.symbol }}</span>{% endif %}
     {% endfor %}
     {% if methods %}<span class="ml-auto text-xs text-muted">{{ methods }}</span>{% endif %}
   </div>

@@ -116,9 +116,14 @@ final class ProcessLineBuilder extends BlockBuilderBase {
     foreach ($f->paragraphs($source, 'field_steps', $cache) as $i => $p) {
       $link = $f->link($p, 'field_link', $cache);
       $image = $f->images($p, 'field_image', 'thumbnail', $cache)[0] ?? NULL;
+      $title = $f->str($p, 'field_title');
+      $builtin = ProcessLine::stepOf($title);
       $steps[] = [
         'number' => sprintf('%02d', $i + 1),
-        'title' => $f->str($p, 'field_title'),
+        'title' => $title,
+        // A step with neither products nor a link (e.g. «Промивка») links
+        // where the built-in step of the same name does.
+        'url' => $builtin ? ProcessLine::NOTES[$builtin - 1]['url'] : NULL,
         'text' => $f->str($p, 'field_text') ?: NULL,
         'meta' => $f->str($p, 'field_value') ?: NULL,
         'products' => $this->products($p, $cache),
@@ -196,9 +201,17 @@ final class ProcessLineBuilder extends BlockBuilderBase {
   }
 
   /**
-   * Line step of a chemical (its process term's field_line_step), or 0.
+   * Line step of a paint preparation chemical, or 0.
+   *
+   * The step is the process term's field_line_step.
    */
   private function lineStep(FieldableEntityInterface $node): int {
+    // Process terms are shared with galvanics (BLACK PASS is «Пасивація»):
+    // only paint preparation products are on the line.
+    $direction = $node->hasField('field_direction') ? $node->get('field_direction')->entity : NULL;
+    if (!$direction || $direction->label() !== ProcessLine::DIRECTION) {
+      return 0;
+    }
     $process = $node->hasField('field_process') ? $node->get('field_process')->entity : NULL;
     return $process instanceof FieldableEntityInterface && $process->hasField('field_line_step') ? (int) $process->get('field_line_step')->value : 0;
   }

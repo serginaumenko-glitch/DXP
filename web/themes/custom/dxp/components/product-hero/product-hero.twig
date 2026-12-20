@@ -59,7 +59,7 @@
             {% if metals %}
               <div>
                 <p class="text-xs text-muted">{{ 'Метали'|t }}</p>
-                <div class="mt-2 flex gap-1.5">{% for m in metals %}<span class="inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-card border border-ink/60 px-1.5 font-mono text-xs text-ink" title="{{ m.name }}">{{ m.symbol }}</span>{% endfor %}</div>
+                <div class="mt-2 flex gap-1.5">{% for m in metals %}{% if m.on %}<span class="inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-card border border-ink/60 px-1.5 font-mono text-xs text-ink" title="{{ m.name }}">{{ m.symbol }}</span>{% else %}<span class="inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-card border border-dashed border-line px-1.5 font-mono text-xs text-muted/50 line-through" title="{{ m.name }} — {{ 'не для цього металу'|t }}">{{ m.symbol }}</span>{% endif %}{% endfor %}</div>
               </div>
             {% endif %}
             {% if application %}

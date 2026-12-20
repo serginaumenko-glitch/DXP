@@ -7,6 +7,7 @@ namespace Drupal\dhp_catalog\Product;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Url;
+use Drupal\dhp_catalog\MetalName;
 use Drupal\dhp_catalog\Plugin\Field\FieldType\SpecRowItem;
 use Drupal\dhp_catalog\ProductData;
 use Drupal\dhp_site\FieldReader;
@@ -143,7 +144,10 @@ abstract class ProductTypeBase implements ProductTypeInterface {
       }
     }
     foreach ($f->paragraphs($node, 'field_extra_sections', $cache) as $p) {
-      $lists[] = ['heading' => $f->str($p, 'field_heading'), 'items' => $f->strs($p, 'field_bullets')];
+      $lists[] = [
+        'heading' => $f->str($p, 'field_heading'),
+        'items' => array_map($this->leadItem(...), $f->strs($p, 'field_bullets')),
+      ];
     }
     $benefits = [];
     foreach ($f->paragraphs($node, 'field_benefits', $cache) as $p) {
@@ -153,11 +157,44 @@ abstract class ProductTypeBase implements ProductTypeInterface {
       'paragraphs' => $f->textParagraphs($node, 'field_lead'),
       'benefits' => $benefits,
       'lists' => $lists,
+      'closing' => $this->closing($node, $cache),
       'tip' => $f->str($node, 'field_tip'),
       'tip_accent' => static::TIP_ACCENT,
       'tip_label' => static::TIP_LABEL,
     ];
-    return ($props['paragraphs'] || $benefits || $lists || $props['tip']) ? $props : NULL;
+    return ($props['paragraphs'] || $benefits || $lists || $props['closing'] || $props['tip']) ? $props : NULL;
+  }
+
+  /**
+   * The text after the lists (field_closing), as linked pieces.
+   *
+   * A related product named in the text («зверніть увагу на модель
+   * OptiFlex Pro W») links to its page: the text stays plain, the link comes
+   * from the product reference.
+   *
+   * @return list<list<array{text: string, url?: string}>>
+   *   Paragraphs, each a list of text pieces.
+   */
+  protected function closing(NodeInterface $node, CacheableMetadata $cache): array {
+    $paragraphs = $node->hasField('field_closing') ? $this->fields->textParagraphs($node, 'field_closing') : [];
+    if (!$paragraphs) {
+      return [];
+    }
+    $links = [];
+    foreach (array_keys($this->relatedFields()) as $field) {
+      foreach ($this->fields->references($node, $field, $cache) as $related) {
+        if ($related instanceof NodeInterface && ($url = $this->fields->entityUrl($related, $cache))) {
+          $links[(string) $related->label()] = $url;
+        }
+      }
+    }
+    // Longest names first: «OptiFlex Pro CF» before «OptiFlex Pro C».
+    uksort($links, fn($a, $b) => mb_strlen($b) <=> mb_strlen($a));
+    $pattern = $links ? '/(?<![\p{L}\p{N}])(' . implode('|', array_map(fn($t) => preg_quote($t, '/'), array_keys($links))) . ')(?![\p{L}\p{N}])/u' : NULL;
+    return array_map(function (string $text) use ($links, $pattern): array {
+      $pieces = $pattern ? (preg_split($pattern, $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) ?: [$text]) : [$text];
+      return array_map(fn($piece) => isset($links[$piece]) ? ['text' => $piece, 'url' => $links[$piece]] : ['text' => $piece], $pieces);
+    }, $paragraphs);
   }
 
   /**
@@ -394,19 +431,28 @@ abstract class ProductTypeBase implements ProductTypeInterface {
   }
 
   /**
-   * Published products of the type other than $node, by title.
+   * Published products of the type other than $node.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   The product.
+   * @param int $limit
+   *   At most this many.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cache
+   *   Collects cacheability.
+   * @param string $sort
+   *   Node field to sort by: title, or nid for creation (catalog) order.
    *
    * @return list<\Drupal\node\NodeInterface>
    *   Products.
    */
-  protected function others(NodeInterface $node, int $limit, CacheableMetadata $cache): array {
+  protected function others(NodeInterface $node, int $limit, CacheableMetadata $cache, string $sort = 'title'): array {
     $cache->addCacheTags(['node_list:' . $node->bundle()]);
     $storage = $this->entityTypeManager->getStorage('node');
     $ids = $storage->getQuery()->accessCheck(TRUE)
       ->condition('type', $node->bundle())
       ->condition('status', NodeInterface::PUBLISHED)
       ->condition('nid', $node->id(), '<>')
-      ->sort('title')
+      ->sort($sort)
       ->range(0, $limit)
       ->execute();
     return array_values(array_filter($this->fields->viewable($storage->loadMultiple($ids), $cache), fn($n) => $n instanceof NodeInterface));
@@ -436,16 +482,24 @@ abstract class ProductTypeBase implements ProductTypeInterface {
   }
 
   /**
-   * Metal tags of the product.
+   * Every metal, marked on when the product is for it.
    *
-   * @return list<array{symbol: string, name: string}>
-   *   Metals.
+   * The chips show the metals a product doesn't cover too (struck through),
+   * so a reader sees at once what it is not for.
+   *
+   * @return list<array{symbol: string, name: string, on: bool}>
+   *   Metals in term order; none when the product names no metal.
    */
   protected function metals(NodeInterface $node, CacheableMetadata $cache): array {
+    $has = array_map(fn($t) => (int) $t->id(), $this->fields->terms($node, 'field_metals', $cache));
+    if (!$has) {
+      return [];
+    }
     return array_map(fn($t) => [
       'symbol' => $this->fields->str($t, 'field_symbol'),
-      'name' => (string) $t->label(),
-    ], $this->fields->terms($node, 'field_metals', $cache));
+      'name' => MetalName::short((string) $t->label()),
+      'on' => in_array((int) $t->id(), $has, TRUE),
+    ], $this->fields->topTerms('metal', $cache));
   }
 
   /**
@@ -509,15 +563,23 @@ abstract class ProductTypeBase implements ProductTypeInterface {
   }
 
   /**
-   * «Lead. Text» list items: a short first sentence is shown bold.
+   * List items with a bold lead.
+   *
+   * «**Lead**, text»: the part in double asterisks is bold (editors mark it
+   * so; the punctuation after it stays plain). Otherwise «Lead. Text»: a
+   * short first sentence is bold.
    *
    * @return array{lead: string, text: string}
-   *   Item.
+   *   Item: the text follows the lead directly.
    */
   private function leadItem(string $item): array {
+    // The text keeps what follows the lead as written: «, де …», «: …».
+    if (preg_match('/^\*\*(.+?)\*\*(.*)$/su', $item, $m)) {
+      return ['lead' => trim($m[1]), 'text' => $m[2]];
+    }
     $parts = explode('. ', $item, 2);
     return count($parts) === 2 && mb_strlen($parts[0]) <= 40
-      ? ['lead' => $parts[0] . '.', 'text' => $parts[1]]
+      ? ['lead' => $parts[0] . '.', 'text' => ' ' . $parts[1]]
       : ['lead' => '', 'text' => $item];
   }
 

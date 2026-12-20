@@ -17,6 +17,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Menu\MenuTreeParameters;
 use Drupal\Core\Url;
 use Drupal\dhp_site\SiteData;
+use Drupal\dhp_catalog\MetalName;
 
 /**
  * Palettes defined in src/css/tokens.css, keyed by data-palette value.
@@ -256,7 +257,8 @@ function dxp_form_views_exposed_form_alter(array &$form, FormStateInterface $for
     if (!empty($filter['symbols'])) {
       foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadMultiple(array_filter(array_keys($form[$key]['#options']), 'is_numeric')) as $tid => $term) {
         if ($symbol = $term->get('field_symbol')->value) {
-          $form[$key]['#options'][$tid] = $symbol . ' · ' . $term->label();
+          // «Fe · Сталь»: the short name, as on the product chips.
+          $form[$key]['#options'][$tid] = $symbol . ' · ' . MetalName::short((string) $term->label());
         }
       }
     }

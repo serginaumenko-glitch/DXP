@@ -7,8 +7,8 @@ extra_phones:
   - '+380 (63) 820-92-85'
   - '+380 (93) 503-99-70'
 email: dneprxprom@gmail.com
-viber: ''
-telegram: ''
+viber: 'viber://chat?number=%2B380681849182'
+telegram: 'https://t.me/+380681849182'
 locations:
   -
     label: 'м. Боярка, Київська обл.'

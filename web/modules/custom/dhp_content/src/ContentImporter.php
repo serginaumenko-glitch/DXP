@@ -28,10 +28,16 @@ final class ContentImporter {
   private const INTAKE = [
     'box' => 'З коробки',
     'tank' => 'З бака',
-    'container' => 'З контейнера',
+    // The prototype files the container units (OptiFlex Pro C, CF) under
+    // «З коробки»: its filter has no container option.
+    'container' => 'З коробки',
     'wall' => 'Настінна',
     'lab' => 'Лабораторна',
   ];
+  /**
+   * «Для якого обладнання» of every nozzle, as on the prototype NF27 page.
+   */
+  public const NOZZLE_EQUIPMENT = ['OptiSelect Pro', 'OptiFlex Pro B', 'OptiFlex Pro F', 'OptiFlex Pro Q'];
   private const DIRECTION = [
     'paint' => 'Підготовка під фарбування',
     'galv' => 'Гальваніка',
@@ -98,13 +104,8 @@ final class ContentImporter {
       $node->set('field_related', $by_title($equipment, $e['detail']['related'] ?? []));
       $node->save();
     }
-    // The shared nozzle page lists compatible equipment for nozzles.
-    $nozzle_equipment = [];
-    foreach ($data['equipment'] as $e) {
-      if (str_contains(json_encode($e['detail']['compatible'] ?? [], JSON_UNESCAPED_UNICODE), 'форсунка')) {
-        $nozzle_equipment[] = $equipment[$e['title']];
-      }
-    }
+    // The prototype's shared nozzle page (NF27) lists these models.
+    $nozzle_equipment = $by_title($equipment, self::NOZZLE_EQUIPMENT);
     foreach ($parts as $part) {
       $list = $part->get('field_part_type')->entity?->label() === 'Форсунки' ? $nozzle_equipment : array_filter($equipment, fn($n) => in_array($part->label(), array_map(fn($p) => $p->label(), $n->get('field_compatible_parts')->referencedEntities()), TRUE));
       $part->set('field_compatible_equipment', array_values(array_slice($list, 0, 8)))->save();
@@ -171,7 +172,9 @@ final class ContentImporter {
       $node->set('field_popular', in_array($e['title'], self::POPULAR, TRUE));
       $node->set('field_key_specs', $this->rows($e['card_specs']));
       $node->set('field_specs', $this->rows($d['specs'] ?? []));
-      $node->set('field_lead', implode("\n\n", array_merge($d['lead'] ?? [], $d['notes'] ?? [])));
+      $node->set('field_lead', implode("\n\n", $d['lead'] ?? []));
+      // Notes follow the lists on the page (field_closing).
+      $node->set('field_closing', implode("\n\n", $d['notes'] ?? []));
       $node->set('field_benefits', $this->benefits($d['benefits'] ?? []));
       $node->set('field_applications', $lists['main']);
       $node->set('field_extra_sections', $lists['extra']);
@@ -205,7 +208,8 @@ final class ContentImporter {
       $node->set('field_process', $c['process'] ? $this->term('chem_process', $c['process']) : NULL);
       $node->set('field_metals', array_map(fn($m) => $this->term('metal', NULL, self::METAL[$m] ?? $m), $c['metals']));
       $node->set('field_application', array_map(fn($m) => $this->term('application_method', $m), array_filter($c['methods'])));
-      $node->set('field_lead', implode("\n\n", array_merge($d['lead'] ?? [$c['text']], $d['notes'] ?? [])));
+      $node->set('field_lead', implode("\n\n", $d['lead'] ?? [$c['text']]));
+      $node->set('field_closing', implode("\n\n", $d['notes'] ?? []));
       $node->set('field_benefits', $this->benefits($d['benefits'] ?? []));
       $node->set('field_recommendations', $lists['main']);
       $node->set('field_extra_sections', $lists['extra']);

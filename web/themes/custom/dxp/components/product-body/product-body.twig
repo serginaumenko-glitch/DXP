@@ -7,7 +7,10 @@
     {% endif %}
     {% for list in lists %}
       <h3>{{ list.heading }}</h3>
-      <ul>{% for item in list.items %}<li>{% if item.text is defined %}{% if item.lead %}<strong>{{ item.lead }}</strong> {% endif %}{{ item.text }}{% else %}{{ item }}{% endif %}</li>{% endfor %}</ul>
+      <ul>{% for item in list.items %}<li>{% if item.text is defined %}{% if item.lead %}<strong>{{ item.lead }}</strong>{% endif %}{{ item.text }}{% else %}{{ item }}{% endif %}</li>{% endfor %}</ul>
+    {% endfor %}
+    {% for p in closing %}
+      <p>{% for piece in p %}{% if piece.url %}<a href="{{ piece.url }}">{{ piece.text }}</a>{% else %}{{ piece.text }}{% endif %}{% endfor %}</p>
     {% endfor %}
   </div>
   {% if tip %}

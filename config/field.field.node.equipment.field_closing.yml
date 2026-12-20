@@ -1,0 +1,24 @@
+uuid: e0450ade-27d2-42f9-a203-e2c7d41e2b0c
+langcode: uk
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_closing
+    - node.type.equipment
+  module:
+    - dhp_catalog
+third_party_settings:
+  dhp_catalog:
+    max_length: 800
+id: node.equipment.field_closing
+field_name: field_closing
+entity_type: node
+bundle: equipment
+label: 'Текст після списків'
+description: 'Абзаци після списків опису (порожній рядок між абзацами). Назва схожого чи сумісного товару стає посиланням на нього.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

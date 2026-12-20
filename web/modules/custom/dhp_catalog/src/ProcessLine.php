@@ -18,6 +18,22 @@ final class ProcessLine {
   public const STEPS = ['Знежирення', 'Промивка', 'Фосфатування', 'Пасивація', 'Фарбування'];
 
   /**
+   * The direction (chem_direction term) whose products belong to the line.
+   *
+   * Process terms are shared: «Пасивація» is a line step for FLUTEC-NANO but
+   * not for the galvanic BLACK PASS, so the direction decides.
+   */
+  public const DIRECTION = 'Підготовка під фарбування';
+
+  /**
+   * The step of a step title, or NULL when the title is not a line step.
+   */
+  public static function stepOf(string $title): ?int {
+    $i = array_search($title, self::STEPS, TRUE);
+    return $i === FALSE ? NULL : $i + 1;
+  }
+
+  /**
    * Per step: what does it, its key parameter and a fallback link.
    *
    * The link is used when no product is picked for the step.

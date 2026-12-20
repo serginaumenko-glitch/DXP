@@ -58,6 +58,7 @@ display:
             general:
               autosubmit: true
               autosubmit_hide: true
+              reset_button_always_show: true
             sort:
               plugin_id: default
             filter:
@@ -106,6 +107,15 @@ display:
             label: 'За кодом'
             field_identifier: code
           exposed: true
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          entity_type: node
+          entity_field: nid
+          plugin_id: standard
+          order: ASC
+          exposed: false
       filters:
         status:
           id: status

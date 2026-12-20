@@ -68,7 +68,8 @@ final class ChemicalType extends ProductTypeBase {
         'code' => (string) $node->label(),
         'process' => $this->fields->termLabel($node, 'field_process', $cache),
         'title' => $this->fields->str($node, 'field_subtitle') ?: (string) $node->label(),
-        'text' => $this->fields->textParagraphs($node, 'field_lead')[0] ?? '',
+        // The short hero text; the first description paragraph without one.
+        'text' => $this->fields->str($node, 'field_summary') ?: ($this->fields->textParagraphs($node, 'field_lead')[0] ?? ''),
         'metals' => $this->metals($node, $cache),
         'methods' => $this->application($node, $cache),
       ],
@@ -89,7 +90,10 @@ final class ChemicalType extends ProductTypeBase {
       'eyebrow' => $this->fields->termLabel($node, 'field_process', $cache) ?: $direction,
       'images' => $this->heroImages($node, 'field_image', $cache),
       'specs' => $this->filledRows([
-        ['label' => 'Метали', 'value' => implode(' · ', array_column($metals, 'symbol'))],
+        [
+          'label' => 'Метали',
+          'value' => implode(' · ', array_column(array_filter($metals, fn($m) => $m['on']), 'symbol')),
+        ],
         ['label' => 'Нанесення', 'value' => $application],
       ]),
       'cta_title' => 'Ціна та технічні дані',
@@ -136,6 +140,9 @@ final class ChemicalType extends ProductTypeBase {
    * {@inheritdoc}
    */
   protected function lineSection(NodeInterface $node, CacheableMetadata $cache): array {
+    if ($this->fields->termLabel($node, 'field_direction', $cache) !== ProcessLine::DIRECTION) {
+      return [];
+    }
     $process = $this->fields->term($node, 'field_process', $cache);
     $step = $process ? (int) $this->fields->str($process, 'field_line_step') : 0;
     if ($step < 1 || $step > count(ProcessLine::STEPS)) {

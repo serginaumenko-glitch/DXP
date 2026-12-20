@@ -10,7 +10,7 @@ field_name: field_bullets
 entity_type: paragraph
 bundle: bullet_section
 label: Пункти
-description: 'Один пункт на рядок.'
+description: 'Один пункт на рядок. Жирний початок пункту: **Меблі та фурнітура**: … або коротке перше речення «Мобільність. …».'
 required: false
 translatable: true
 default_value: {  }

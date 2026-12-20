@@ -10,7 +10,7 @@ field_name: field_recommendations
 entity_type: node
 bundle: chemical
 label: 'Рекомендації щодо використання'
-description: ''
+description: 'Жирний початок пункту: **Меблі та фурнітура**: … або коротке перше речення «Мобільність. …».'
 required: false
 translatable: true
 default_value: {  }

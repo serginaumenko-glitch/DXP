@@ -16,6 +16,21 @@ use Drupal\node\NodeInterface;
 final class SparePartType extends ProductTypeBase {
 
   /**
+   * «Which part do you need» by part type, for the hint under the buttons.
+   */
+  private const WHICH = [
+    'Форсунки' => 'яка форсунка потрібна',
+    'Шланги' => 'який шланг потрібен',
+    'Втулки' => 'яка втулка потрібна',
+    'Електроди' => 'який електрод потрібен',
+  ];
+
+  /**
+   * At most this many parts under «Інші запчастини Gema».
+   */
+  private const OTHERS = 9;
+
+  /**
    * {@inheritdoc}
    */
   public function hub(): array {
@@ -58,12 +73,12 @@ final class SparePartType extends ProductTypeBase {
       'origin' => 'Gema',
       'cta_title' => 'Перевірити наявність і ціну',
       'cta_url' => $this->requestUrl($node),
-      'note' => 'Не впевнені, яка деталь потрібна? Надішліть фото або артикул старої — підберемо відповідну.',
+      'note' => sprintf('Не впевнені, %s? Надішліть фото або артикул старої — підберемо відповідну.', self::WHICH[$this->fields->termLabel($node, 'field_part_type', $cache)] ?? 'яка деталь потрібна'),
       'spec_rows' => $this->filledRows([
         ['label' => 'Виробник', 'value' => 'Gema Switzerland GmbH'],
         ['label' => 'Артикул', 'value' => $this->fields->str($node, 'field_article')],
-        ['label' => 'Тип', 'value' => $this->fields->termLabel($node, 'field_part_type', $cache)],
         ['label' => 'Сумісність', 'value' => $this->fields->str($node, 'field_compatibility_text')],
+        ['label' => 'Тип', 'value' => $this->fields->termLabel($node, 'field_part_type', $cache)],
       ]),
     ] + parent::hero($node, $cache);
   }
@@ -121,7 +136,8 @@ final class SparePartType extends ProductTypeBase {
    * {@inheritdoc}
    */
   protected function moreProductsSection(NodeInterface $node, CacheableMetadata $cache): array {
-    $cards = $this->products->cards($this->others($node, 6, $cache), $cache);
+    // Catalog order (creation order), as in the prototype.
+    $cards = $this->products->cards($this->others($node, self::OTHERS, $cache, 'nid'), $cache);
     return $cards ? $this->component('dxp:product-section', [
       'id' => 'other-parts',
       'title' => 'Інші запчастини Gema',
