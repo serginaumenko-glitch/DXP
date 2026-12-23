@@ -1,0 +1,4 @@
+# DHP
+Sitemap: /sitemap.xml
+Disallow: /search
+Disallow: /*?keys=
